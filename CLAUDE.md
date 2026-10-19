@@ -19,7 +19,7 @@ colcon build --packages-select guide_dog_mission    # single package
 source install/setup.bash
 ```
 
-`src/guide_dog_perception/venv/` is a Python venv (gitignored) that holds `ultralytics`. It has no `COLCON_IGNORE`, so add one if colcon starts picking it up.
+`<ws>/venv/` (workspace root, outside the repo) is a Python venv with `ultralytics` and `pyttsx3`, created with `--system-site-packages`. It needs a `COLCON_IGNORE` file so colcon does not scan it.
 
 Tests are the ament lint defaults only (flake8, pep257, copyright for Python packages; `ament_lint_auto` for C++ with copyright and cpplint disabled):
 
@@ -27,7 +27,9 @@ Tests are the ament lint defaults only (flake8, pep257, copyright for Python pac
 colcon test --packages-select guide_dog_audio && colcon test-result --verbose
 ```
 
-Bringup (each in its own sourced terminal):
+`ros2 launch guide_dog_bringup bringup.launch.py` (args `auto_start:=true`, `viewer:=false`, `mission_delay:=35.0`, `venv:=`, `perception_dir:=`, plus the slam args) runs everything below in one launch. It sets the venv `PYTHONPATH` and the perception CWD itself, and delays `main_fsm` until Nav2 is up.
+
+Manual bringup (each in its own sourced terminal):
 
 ```bash
 ros2 launch unitree_go2_slam slam.launch.py          # Gazebo + CHAMP + EKF + Nav2 (with saved map) + RViz
