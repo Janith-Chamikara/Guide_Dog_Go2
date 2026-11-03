@@ -1,0 +1,12 @@
+world: w01_open_office
+world_dir: w01_open_office
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 127.9
+rtf: 0.998
+clouds: 1199

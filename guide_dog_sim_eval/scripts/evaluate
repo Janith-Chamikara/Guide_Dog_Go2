@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""(Re-)evaluate finished runs, e.g. with another range or match threshold.
+
+  ros2 run guide_dog_sim_eval evaluate RESULTS_DIR [--worlds WORLDS_DIR] [--max-range 6]
+                                       [--match-threshold 0.5] [--min-points 5]
+
+RESULTS_DIR is one run's folder or a folder of runs. Writes metrics.yaml in
+each run folder; then run `aggregate`.
+"""
+
+import argparse
+import glob
+import os
+import sys
+
+import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from guide_dog_sim_eval.metrics import DEFAULTS, evaluate_run  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('results')
+    ap.add_argument('--worlds', help='worlds folder (default: the one each run recorded)')
+    for k, v in DEFAULTS.items():
+        ap.add_argument('--' + k.replace('_', '-'), type=float, default=v)
+    a = ap.parse_args()
+    params = {k: getattr(a, k) for k in DEFAULTS}
+    params['min_points'] = int(params['min_points'])
+    root = os.path.abspath(os.path.expanduser(a.results))
+    runs = [root] if os.path.exists(os.path.join(root, 'run.yaml')) else \
+        sorted(os.path.dirname(p) for p in glob.glob(os.path.join(root, '*', 'run.yaml')))
+    for run in runs:
+        world_dir = None
+        status = os.path.join(run, 'status.yaml')
+        if os.path.exists(status):
+            with open(status) as f:
+                world_dir = (yaml.safe_load(f) or {}).get('world_dir')
+        if a.worlds:
+            world_dir = os.path.join(os.path.abspath(a.worlds), os.path.basename(run).split('__')[0])
+        m = evaluate_run(run, world_dir, **params)
+        for name, r in m['trackers'].items():
+            al = r['all']
+            print(f'{m["world"]:22s} {name:18s} MOTA {al["mota"]}  IDF1 {al["idf1"]}  recall {al["recall"]}  '
+                  f'precision {al["precision"]}  IDSW {al["id_switches"]}  FP/frame {al["fp_per_frame"]}')
+
+
+if __name__ == '__main__':
+    main()

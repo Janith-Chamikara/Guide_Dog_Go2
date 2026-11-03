@@ -1,0 +1,12 @@
+world: w05_bld_fuel_cafe
+world_dir: w05_bld_fuel_cafe
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 129.0
+rtf: 0.998
+clouds: 1199

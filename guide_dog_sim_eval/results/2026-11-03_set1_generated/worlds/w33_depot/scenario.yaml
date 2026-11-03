@@ -1,0 +1,139 @@
+world: w33_depot
+index: 33
+family: depot
+seed: 1108278916
+duration: 120.0
+factors:
+  robot_mode: static
+  density: medium
+  loc_error: low
+  map_change: none
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 0.15
+  start:
+  - 10.01
+  - 3.12
+  - 1.0199
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.696
+  max_speed: 0.35
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.839
+  max_speed: 0.3
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.683
+  max_speed: 0.29
+- name: person_04
+  role: stop_go
+  group: -1
+  height: 1.802
+  max_speed: 1.01
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.822
+  max_speed: 1.25
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.61
+  max_speed: 1.31
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.837
+  max_speed: 1.47
+- name: person_08
+  role: crosser
+  group: -1
+  height: 1.942
+  max_speed: 1.71
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.715
+  max_speed: 1.2
+- name: person_10
+  role: crosser
+  group: -1
+  height: 1.712
+  max_speed: 1.46
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.659
+  max_speed: 1.1
+- name: person_12
+  role: walker
+  group: -1
+  height: 1.819
+  max_speed: 0.79
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.848
+  max_speed: 1.11
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.783
+  max_speed: 0.71
+- name: person_15
+  role: stop_go
+  group: -1
+  height: 1.775
+  max_speed: 1.07
+counts:
+  people: 15
+  roles:
+    stander: 3
+    stop_go: 4
+    walker: 4
+    crosser: 4
+  objects: 11
+  unmapped_objects: 11
+  person_like_distractors: 5
+  moved_furniture: 0
+  walkable_area_m2: 360.8
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 1108278917
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Depot: OpenRobotics, Gazebo Fuel, CC-BY 4.0'
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -8.14
+- -8.83
+- 24.060000000000002
+- 8.520000000000001
+attrs: {}

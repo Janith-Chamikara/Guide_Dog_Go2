@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Run the tracker in one generated world and evaluate it.
+
+  ros2 run guide_dog_sim_eval run_sim WORLD_DIR [--results DIR] [--configs full,no_split]
+                                      [--rviz] [--gui] [--bag]
+
+Starts, each in its own process group and with its own Gazebo partition and
+ROS domain (so several runs can share a machine):
+  gz sim (headless rendering, paused), ros_gz_bridge (/clock, /lidar_points),
+  one lidar_tracker per variant (trk_<variant>), sim_eval_node (TF, map,
+  ground truth; unpauses Gazebo once the trackers are up),
+  and optionally rviz2, the Gazebo GUI and a rosbag.
+When sim_eval_node has written its files, everything is stopped and the run
+is evaluated into RESULTS/<world>/metrics.yaml.
+"""
+
+import argparse
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+
+
+def share(pkg):
+    from ament_index_python.packages import get_package_share_directory
+    return get_package_share_directory(pkg)
+
+
+def tracker_params(variants_file, names, out_dir):
+    """Writes one params file per variant; returns {node_name: file}."""
+    with open(variants_file) as f:
+        variants = yaml.safe_load(f)
+    with open(os.path.join(share('guide_dog_tracking'), 'config', 'lidar_tracker.yaml')) as f:
+        base = yaml.safe_load(f)['lidar_tracker']['ros__parameters']
+    os.makedirs(out_dir, exist_ok=True)
+    files = {}
+    for name in names:
+        if name not in variants['variants']:
+            raise SystemExit(f'unknown tracker variant {name} (see {variants_file})')
+        params = dict(base)
+        params.update(variants['variants'][name] or {})
+        params['use_sim_time'] = True
+        node = f'trk_{name}'
+        path = os.path.join(out_dir, f'{node}.yaml')
+        with open(path, 'w') as f:
+            yaml.safe_dump({node: {'ros__parameters': params}}, f, sort_keys=False)
+        files[node] = path
+    return files
+
+
+class Procs:
+    def __init__(self, env, log_dir):
+        self.env = env
+        self.log_dir = log_dir
+        self.procs = {}
+
+    def start(self, name, cmd, cwd=None):
+        log = open(os.path.join(self.log_dir, f'{name}.log'), 'w')
+        self.procs[name] = subprocess.Popen(cmd, env=self.env, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
+                                            start_new_session=True)
+        return self.procs[name]
+
+    def stop(self):
+        alive = {n: p for n, p in self.procs.items() if p.poll() is None}
+        for sig, wait in ((signal.SIGINT, 6.0), (signal.SIGTERM, 3.0), (signal.SIGKILL, 2.0)):
+            for p in alive.values():
+                try:
+                    os.killpg(p.pid, sig)
+                except ProcessLookupError:
+                    pass
+            end = time.monotonic() + wait
+            while time.monotonic() < end and any(p.poll() is None for p in alive.values()):
+                time.sleep(0.1)
+            alive = {n: p for n, p in alive.items() if p.poll() is None}
+            if not alive:
+                break
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('world_dir')
+    ap.add_argument('--results', default='sim_eval/results', help='results root (default %(default)s)')
+    ap.add_argument('--configs', help='comma-separated tracker variants (default: trackers.yaml "default")')
+    ap.add_argument('--variants', help='variants file (default: this package\'s config/trackers.yaml)')
+    ap.add_argument('--duration', type=float, default=0.0, help='simulated seconds (default: the scenario\'s)')
+    ap.add_argument('--domain', type=int, help='ROS_DOMAIN_ID (default: from the process id)')
+    ap.add_argument('--timeout', type=float, help='wall-clock limit (s)')
+    ap.add_argument('--rviz', action='store_true')
+    ap.add_argument('--gui', action='store_true', help='Gazebo GUI client')
+    ap.add_argument('--bag', action='store_true', help='record a rosbag of the run')
+    ap.add_argument('--loc-error', choices=['none', 'low', 'medium', 'high'],
+                    help='override the world\'s localization error level; results go to <world>__loc-<level>')
+    ap.add_argument('--assets', help='assets root for open buildings (default: see buildings.py)')
+    ap.add_argument('--render-engine', default='ogre2')
+    ap.add_argument('--no-eval', action='store_true')
+    a = ap.parse_args()
+
+    world_dir = os.path.abspath(os.path.expanduser(a.world_dir))
+    with open(os.path.join(world_dir, 'scenario.yaml')) as f:
+        sc = yaml.safe_load(f)
+    world = sc['world']
+    duration = a.duration or float(sc['duration'])
+    run_name = world + (f'__loc-{a.loc_error}' if a.loc_error else '')
+    out = os.path.join(os.path.abspath(os.path.expanduser(a.results)), run_name)
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    logs = os.path.join(out, 'logs')
+    os.makedirs(logs)
+
+    pkg_share = share('guide_dog_sim_eval')
+    variants_file = a.variants or os.path.join(pkg_share, 'config', 'trackers.yaml')
+    with open(variants_file) as f:
+        default = yaml.safe_load(f)['default']
+    names = a.configs.split(',') if a.configs else default
+    params = tracker_params(variants_file, names, os.path.join(out, 'params'))
+
+    env = dict(os.environ)
+    env['GZ_PARTITION'] = f'gdse_{world}_{os.getpid()}'
+    env['GZ_IP'] = '127.0.0.1'
+    env['ROS_DOMAIN_ID'] = str(a.domain if a.domain is not None else 10 + os.getpid() % 90)
+    env['ROS_AUTOMATIC_DISCOVERY_RANGE'] = 'LOCALHOST'
+    env['RCUTILS_COLORIZED_OUTPUT'] = '0'
+    # A simulated cloud is ~0.9 MB, more than Fast DDS's default 512 KB
+    # shared-memory segment: over UDP fragments, best-effort subscribers (the
+    # trackers) lost 15-70 % of the clouds. config/fastdds_large_shm.xml
+    # gives a 16 MB segment (all 145 of 145 clouds arrived in a test).
+    if env.get('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp').startswith('rmw_fastrtps') and \
+            'FASTRTPS_DEFAULT_PROFILES_FILE' not in env and 'FASTDDS_DEFAULT_PROFILES_FILE' not in env:
+        profile = os.path.join(pkg_share, 'config', 'fastdds_large_shm.xml')
+        env['FASTRTPS_DEFAULT_PROFILES_FILE'] = env['FASTDDS_DEFAULT_PROFILES_FILE'] = profile
+    from guide_dog_sim_eval import buildings as B
+    res_paths = B.resolve(sc.get('resource_paths', []), B.assets_for_world(world_dir, a.assets))
+    missing = [p for p in res_paths if not os.path.isdir(p)]
+    if missing:
+        raise SystemExit(f'missing assets {missing}: run fetch_assets or pass --assets')
+    env['GZ_SIM_RESOURCE_PATH'] = os.pathsep.join([world_dir] + res_paths + [env.get('GZ_SIM_RESOURCE_PATH', '')])
+
+    timeout = a.timeout or duration * 4 + 180
+    status = dict(world=world, world_dir=world_dir, configs=names, domain=int(env['ROS_DOMAIN_ID']), ok=False)
+    pr = Procs(env, logs)
+    t0 = time.monotonic()
+    try:
+        pr.start('gz', ['gz', 'sim', '-s', '--headless-rendering', '--render-engine-server', a.render_engine,
+                        '-v', '3', os.path.join(world_dir, 'world.sdf')], cwd=world_dir)
+        if a.gui:
+            pr.start('gz_gui', ['gz', 'sim', '-g', '-v', '2'])
+        pr.start('bridge', ['ros2', 'run', 'ros_gz_bridge', 'parameter_bridge',
+                            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+                            '/lidar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
+                            '--ros-args', '-r', '/lidar/points:=/lidar_points'])
+        for node, path in params.items():
+            pr.start(node, ['ros2', 'run', 'guide_dog_tracking', 'lidar_tracker', '--ros-args',
+                            '-r', f'__node:={node}', '--params-file', path])
+        trk = '[' + ','.join(params) + ']'
+        node = pr.start('sim_eval', ['ros2', 'run', 'guide_dog_sim_eval', 'sim_eval_node', '--ros-args',
+                                     '-p', f'world_dir:={world_dir}', '-p', f'out_dir:={out}',
+                                     '-p', f'trackers:={trk}', '-p', f'duration:={duration}',
+                                     '-p', 'use_sim_time:=true']
+                        + (['-p', f'loc_error:={a.loc_error}'] if a.loc_error else []))
+        if a.rviz:
+            pr.start('rviz', ['rviz2', '-d', os.path.join(pkg_share, 'config', 'sim_eval.rviz'),
+                              '--ros-args', '-p', 'use_sim_time:=true'])
+        if a.bag:
+            topics = ['/lidar_points', '/tf', '/tf_static', '/map', '/amcl_pose', '/clock',
+                      '/sim_eval/ground_truth']
+            for n in params:
+                topics += [f'/{n}/tracks', f'/{n}/clusters', f'/{n}/candidates']
+            pr.start('bag', ['ros2', 'bag', 'record', '-o', os.path.join(out, 'bag'), '--use-sim-time'] + topics)
+        print(f'[{world}] running {duration:.0f} s sim, trackers {list(params)}, '
+              f'domain {env["ROS_DOMAIN_ID"]}, logs {logs}', flush=True)
+        while True:
+            if node.poll() is not None:
+                break
+            if pr.procs['gz'].poll() is not None:
+                status['error'] = 'gz sim exited (see logs/gz.log)'
+                break
+            for n in params:
+                if pr.procs[n].poll() is not None:
+                    status['error'] = f'{n} exited (see logs/{n}.log)'
+                    break
+            if 'error' in status:
+                break
+            if time.monotonic() - t0 > timeout:
+                status['error'] = f'timeout after {timeout:.0f} s'
+                break
+            time.sleep(0.5)
+    finally:
+        pr.stop()
+    status['wall_time_s'] = round(time.monotonic() - t0, 1)
+    if os.path.exists(os.path.join(out, 'run.yaml')):
+        with open(os.path.join(out, 'run.yaml')) as f:
+            run = yaml.safe_load(f)
+        status['ok'] = 'error' not in status and run.get('clouds', 0) > 0
+        status['rtf'] = run.get('rtf')
+        status['clouds'] = run.get('clouds')
+        if run.get('clouds', 0) == 0:
+            status.setdefault('error', 'no LiDAR clouds received')
+    else:
+        status.setdefault('error', 'sim_eval_node wrote no results (see logs/sim_eval.log)')
+    if status['ok'] and not a.no_eval:
+        from guide_dog_sim_eval.metrics import evaluate_run
+        m = evaluate_run(out, world_dir)
+        def f(v):
+            return '-' if v is None else f'{v:.3f}'
+        for name, r in m['trackers'].items():
+            al = r['all']
+            print(f'[{world}] {name}: MOTA {f(al["mota"])}  IDF1 {f(al["idf1"])}  recall {f(al["recall"])}  '
+                  f'precision {f(al["precision"])}  ID switches {al["id_switches"]}  '
+                  f'false people/cloud {f(al["fp_per_frame"])}', flush=True)
+    with open(os.path.join(out, 'status.yaml'), 'w') as f:
+        yaml.safe_dump(status, f, sort_keys=False)
+    print(f'[{world}] {"OK" if status["ok"] else "FAILED: " + status.get("error", "")} '
+          f'({status["wall_time_s"]} s wall)', flush=True)
+    sys.exit(0 if status['ok'] else 1)
+
+
+if __name__ == '__main__':
+    main()

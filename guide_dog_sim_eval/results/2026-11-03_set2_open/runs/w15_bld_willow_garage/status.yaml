@@ -1,0 +1,12 @@
+world: w15_bld_willow_garage
+world_dir: w15_bld_willow_garage
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 128.9
+rtf: 0.998
+clouds: 1199

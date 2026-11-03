@@ -1,0 +1,105 @@
+world: w07_bld_pal_home
+index: 7
+family: bld_pal_home
+seed: 419780098
+duration: 120.0
+factors:
+  robot_mode: static
+  density: medium
+  loc_error: none
+  map_change: none
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 2.88
+  start:
+  - 0.15
+  - -12.35
+  - 1.599
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.648
+  max_speed: 0.29
+- name: person_02
+  role: stop_go
+  group: -1
+  height: 1.759
+  max_speed: 0.91
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.77
+  max_speed: 1.17
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.794
+  max_speed: 1.25
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.656
+  max_speed: 1.12
+- name: person_06
+  role: crosser
+  group: -1
+  height: 1.623
+  max_speed: 1.21
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.809
+  max_speed: 0.75
+counts:
+  people: 7
+  roles:
+    stander: 1
+    stop_go: 2
+    walker: 3
+    crosser: 1
+  objects: 4
+  unmapped_objects: 4
+  person_like_distractors: 2
+  moved_furniture: 0
+  walkable_area_m2: 175.4
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 419780099
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'PAL Robotics home: Apache-2.0. home world from pal_gazebo_worlds, PAL Robotics
+  (Apache-2.0)'
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 2
+  map_mode: lidar
+resource_paths:
+- buildings/pal_home/wrapper
+- buildings/pal_worlds_src/repo/models
+map_bounds:
+- -10.6
+- -14.7
+- 6.1
+- 4.2
+attrs:
+  seed_xy: (-0.25, 0.25)

@@ -1,0 +1,105 @@
+# owner|models|name|version|dirname  (fetched with _tools/fuel_get.py --batch)
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|AdjTable|4|AdjTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|BigCubicle|4|BigCubicle
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|Bookshelf|4|Bookshelf
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|CGMVanguard|2|CGMVanguard
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Chair|3|Chair
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|CoffeeTable|2|CoffeeTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|ConfTable|3|ConfTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|DeskChair|2|DeskChair
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|DigitalKiosk|2|DigitalKiosk
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Drawer|2|Drawer
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|ElectronicsRecycling|3|ElectronicsRecycling
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|EscalatorStart|3|EscalatorStart
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|FoodCourtBenchShort|2|FoodCourtBenchShort
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|FoodCourtTable1|2|FoodCourtTable1
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Fridge|2|Fridge
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|HeadphonesRack1|2|HeadphonesRack1
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|IVStand|2|IVStand
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|KitchenCountertop|3|KitchenCountertop
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|KitchenSink|2|KitchenSink
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|LampAndStand|3|LampAndStand
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|LitterBin|2|LitterBin
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MainTable|2|MainTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MetalCabinet|2|MetalCabinet
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MetalCabinetYellow|3|MetalCabinetYellow
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MiniSofa|3|MiniSofa
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MonitorAndKeyboard|2|MonitorAndKeyboard
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MopCart2|2|MopCart2
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MopCart3|2|MopCart3
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|NurseDesk|3|NurseDesk
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|NurseTable|2|NurseTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|OfficeChairBlack|2|OfficeChairBlack
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|OfficeChairBlue|2|OfficeChairBlue
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|OfficeChairGrey|2|OfficeChairGrey
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|ParkingTrolleyMax|3|ParkingTrolleyMax
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|PotatoChipChair|3|PotatoChipChair
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|RecTable|2|RecTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|SmallCubicle|3|SmallCubicle
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Sofa|3|Sofa
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|SquareShelf|3|SquareShelf
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|StorageRack|2|StorageRack
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|Suitcase1|2|Suitcase1
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|Suitcase2|2|Suitcase2
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|SurgicalTrolleyMed|2|SurgicalTrolleyMed
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|Table|4|Table
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Toilet|2|Toilet
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|TrashBin|2|TrashBin
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|VendingMachine|3|VendingMachine
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|WhiteCabinet|2|WhiteCabinet
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|WhiteChipChair|3|WhiteChipChair
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|Cafe|3|cafe
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|Cafe table|3|cafe_table
+# Creative Commons Zero v1.0 Universal
+OpenRobotics|models|Fountain|3|fountain

@@ -1,0 +1,135 @@
+world: w27_lobby
+index: 27
+family: lobby
+seed: 1296730884
+duration: 120.0
+factors:
+  robot_mode: static
+  density: medium
+  loc_error: none
+  map_change: some
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 4.52
+  start:
+  - 16.05
+  - 15.55
+  - -1.547
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.558
+  max_speed: 0.28
+- name: person_02
+  role: crosser
+  group: -1
+  height: 1.697
+  max_speed: 1.02
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.806
+  max_speed: 1.16
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.642
+  max_speed: 1.4
+- name: person_05
+  role: crosser
+  group: -1
+  height: 1.527
+  max_speed: 1.01
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.826
+  max_speed: 1.14
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.707
+  max_speed: 0.83
+- name: person_08
+  role: crosser
+  group: -1
+  height: 1.655
+  max_speed: 0.96
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.906
+  max_speed: 1.37
+- name: person_10
+  role: crosser
+  group: -1
+  height: 1.705
+  max_speed: 1.33
+- name: person_11
+  role: stop_go
+  group: -1
+  height: 1.5
+  max_speed: 0.61
+- name: person_12
+  role: stop_go
+  group: -1
+  height: 1.693
+  max_speed: 0.91
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.767
+  max_speed: 1.28
+counts:
+  people: 13
+  roles:
+    stander: 1
+    crosser: 4
+    walker: 3
+    stop_go: 5
+  objects: 41
+  unmapped_objects: 13
+  person_like_distractors: 13
+  moved_furniture: 0
+  walkable_area_m2: 371.1
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 72 viewpoints)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1296730885
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"KitchenSink" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"PhonesDisplay" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Sofa" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 13
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 24.110384770841826
+- 20.411120642309868
+attrs: {}

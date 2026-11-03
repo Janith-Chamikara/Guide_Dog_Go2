@@ -1,0 +1,12 @@
+world: w34_open_office
+world_dir: w34_open_office
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 128.4
+rtf: 0.998
+clouds: 1200

@@ -1,0 +1,96 @@
+world: w00_bld_aws_bookstore
+index: 0
+family: bld_aws_bookstore
+seed: 331942221
+duration: 120.0
+factors:
+  robot_mode: static
+  density: high
+  loc_error: medium
+  map_change: none
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: -0.91
+  start:
+  - -3.65
+  - 6.35
+  - 1.222
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.783
+  max_speed: 0.3
+- name: person_02
+  role: walker
+  group: -1
+  height: 1.703
+  max_speed: 1.09
+- name: person_03
+  role: group
+  group: 1
+  height: 1.549
+  max_speed: 0.87
+- name: person_04
+  role: group
+  group: 1
+  height: 1.786
+  max_speed: 10.67
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.756
+  max_speed: 1.24
+counts:
+  people: 5
+  roles:
+    stander: 1
+    walker: 2
+    group: 2
+  objects: 3
+  unmapped_objects: 3
+  person_like_distractors: 2
+  moved_furniture: 0
+  walkable_area_m2: 95.5
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 331942222
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'AWS RoboMaker bookstore (retail): MIT-0. AWS RoboMaker Bookstore World, Copyright
+  Amazon.com, Inc. or its affiliates (MIT-0)'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+style:
+  fuel_models: 2
+  map_mode: lidar
+resource_paths:
+- buildings/aws_bookstore/wrapper
+- buildings/aws_bookstore/repo/models
+map_bounds:
+- -8.9
+- -8.2
+- 8.4
+- 8.3
+attrs:
+  seed_xy: (-0.55, -0.85)

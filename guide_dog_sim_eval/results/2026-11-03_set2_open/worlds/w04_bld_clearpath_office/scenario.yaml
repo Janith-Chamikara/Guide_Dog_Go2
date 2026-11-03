@@ -1,0 +1,158 @@
+world: w04_bld_clearpath_office
+index: 4
+family: bld_clearpath_office
+seed: 483712391
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: none
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 1.54
+  start:
+  - -2.85
+  - 3.35
+  - 0.9787
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.636
+  max_speed: 0.28
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.627
+  max_speed: 0.29
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.5
+  max_speed: 1.57
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.671
+  max_speed: 1.18
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.708
+  max_speed: 1.11
+- name: person_06
+  role: stop_go
+  group: -1
+  height: 1.689
+  max_speed: 0.85
+- name: person_07
+  role: crosser
+  group: -1
+  height: 1.95
+  max_speed: 1.24
+- name: person_08
+  role: crosser
+  group: -1
+  height: 1.675
+  max_speed: 1.29
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.74
+  max_speed: 1.45
+- name: person_10
+  role: crosser
+  group: -1
+  height: 1.61
+  max_speed: 1.03
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.787
+  max_speed: 1.04
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.765
+  max_speed: 1.4
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.796
+  max_speed: 1.23
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.642
+  max_speed: 1.3
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.606
+  max_speed: 1.11
+- name: person_16
+  role: crosser
+  group: -1
+  height: 1.653
+  max_speed: 1.24
+- name: person_17
+  role: crosser
+  group: -1
+  height: 1.607
+  max_speed: 1.09
+counts:
+  people: 17
+  roles:
+    stander: 2
+    walker: 3
+    stop_go: 2
+    crosser: 10
+  objects: 6
+  unmapped_objects: 6
+  person_like_distractors: 3
+  moved_furniture: 0
+  walkable_area_m2: 228.4
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 483712392
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Clearpath office: BSD-3-Clause. Office world from clearpath_simulator (clearpath_gz),
+  Clearpath Robotics (BSD-3-Clause)'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 4
+  map_mode: lidar
+resource_paths:
+- buildings/clearpath_office/repo/clearpath_gz/meshes
+map_bounds:
+- -15.0
+- -11.6
+- 17.3
+- 13.3
+attrs:
+  seed_xy: (0.0, 0.0)

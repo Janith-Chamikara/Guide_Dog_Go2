@@ -1,0 +1,125 @@
+world: w30_floor15
+index: 30
+family: floor15
+seed: 904793335
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: low
+  loc_error: medium
+  map_change: none
+robot:
+  mode: guide
+  speed: 0.299
+  pitch_bias_deg: 3.26
+  start:
+  - -21.062
+  - 4.842
+  - -0.3268
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.577
+  max_speed: 0.31
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.63
+  max_speed: 0.3
+- name: person_03
+  role: follower
+  group: -1
+  height: 1.726
+  max_speed: 0.3
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.73
+  max_speed: 1.58
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.669
+  max_speed: 1.16
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.735
+  max_speed: 1.26
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.777
+  max_speed: 1.25
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.63
+  max_speed: 1.04
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.767
+  max_speed: 1.59
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.681
+  max_speed: 1.38
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.78
+  max_speed: 1.29
+- name: person_12
+  role: stop_go
+  group: -1
+  height: 1.711
+  max_speed: 1.01
+counts:
+  people: 12
+  roles:
+    stander: 2
+    follower: 1
+    walker: 6
+    stop_go: 2
+    crosser: 1
+  objects: 26
+  unmapped_objects: 24
+  person_like_distractors: 12
+  moved_furniture: 0
+  walkable_area_m2: 520.1
+map:
+  file: map.yaml
+  source: floor_15.yaml
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 904793336
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942
+attrs:
+  map_boxes: 2442

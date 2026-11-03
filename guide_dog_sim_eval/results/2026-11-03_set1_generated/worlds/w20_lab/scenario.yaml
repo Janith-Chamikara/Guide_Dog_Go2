@@ -1,0 +1,76 @@
+world: w20_lab
+index: 20
+family: lab
+seed: 1757318578
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: low
+  loc_error: none
+  map_change: many
+robot:
+  mode: patrol
+  speed: 0.267
+  pitch_bias_deg: 1.0
+  start:
+  - 0.95
+  - 5.15
+  - 2.1901
+people:
+- name: person_01
+  role: walker
+  group: -1
+  height: 1.789
+  max_speed: 1.3
+- name: person_02
+  role: crosser
+  group: -1
+  height: 1.824
+  max_speed: 1.59
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.686
+  max_speed: 1.36
+counts:
+  people: 3
+  roles:
+    walker: 2
+    crosser: 1
+  objects: 18
+  unmapped_objects: 6
+  person_like_distractors: 0
+  moved_furniture: 0
+  walkable_area_m2: 128.2
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1757318579
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 15.82200820743054
+- 12.671684129899793
+attrs: {}

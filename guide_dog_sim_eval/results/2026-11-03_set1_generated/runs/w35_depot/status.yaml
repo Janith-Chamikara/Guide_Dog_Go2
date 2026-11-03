@@ -1,0 +1,12 @@
+world: w35_depot
+world_dir: w35_depot
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 132.4
+rtf: 0.974
+clouds: 1200

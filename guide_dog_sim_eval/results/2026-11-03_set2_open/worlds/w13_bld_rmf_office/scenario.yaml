@@ -1,0 +1,86 @@
+world: w13_bld_rmf_office
+index: 13
+family: bld_rmf_office
+seed: 1050611039
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: low
+  loc_error: high
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 3.79
+  start:
+  - 13.55
+  - -6.95
+  - 1.7485
+people:
+- name: person_01
+  role: stop_go
+  group: -1
+  height: 1.921
+  max_speed: 0.92
+- name: person_02
+  role: stop_go
+  group: -1
+  height: 1.685
+  max_speed: 0.92
+- name: person_03
+  role: crosser
+  group: -1
+  height: 1.708
+  max_speed: 1.33
+counts:
+  people: 3
+  roles:
+    stop_go: 2
+    crosser: 1
+  objects: 6
+  unmapped_objects: 6
+  person_like_distractors: 3
+  moved_furniture: 0
+  walkable_area_m2: 51.7
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 1050611040
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Open-RMF office (L1): Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics
+  Fuel models). office map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0); furniture
+  models by Open Robotics, Gazebo Fuel (CC-BY 4.0 / CC0)'
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 4
+  map_mode: lidar
+resource_paths:
+- buildings/rmf_office/models
+- buildings/rmf_maps_src/fuel_models
+map_bounds:
+- 1.5
+- -12.9
+- 24.3
+- -0.3999999999999999
+attrs:
+  seed_xy: (9.5, -6.4)

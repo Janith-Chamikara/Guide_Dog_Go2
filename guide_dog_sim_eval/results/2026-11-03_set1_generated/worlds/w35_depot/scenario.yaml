@@ -1,0 +1,130 @@
+world: w35_depot
+index: 35
+family: depot
+seed: 1416414785
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: medium
+  loc_error: medium
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 1.07
+  start:
+  - 2.61
+  - 0.62
+  - 0.0913
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.788
+  max_speed: 0.29
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.777
+  max_speed: 0.32
+- name: person_03
+  role: stop_go
+  group: -1
+  height: 1.839
+  max_speed: 1.18
+- name: person_04
+  role: group
+  group: 1
+  height: 1.79
+  max_speed: 1.22
+- name: person_05
+  role: group
+  group: 1
+  height: 1.649
+  max_speed: 10.86
+- name: person_06
+  role: crosser
+  group: -1
+  height: 1.607
+  max_speed: 1.16
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.714
+  max_speed: 0.94
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.635
+  max_speed: 1.34
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.917
+  max_speed: 1.44
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.683
+  max_speed: 1.51
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.823
+  max_speed: 1.39
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.547
+  max_speed: 1.3
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.775
+  max_speed: 1.12
+counts:
+  people: 13
+  roles:
+    stander: 2
+    stop_go: 3
+    group: 2
+    crosser: 3
+    walker: 3
+  objects: 7
+  unmapped_objects: 7
+  person_like_distractors: 3
+  moved_furniture: 0
+  walkable_area_m2: 365.0
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 1416414786
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Depot: OpenRobotics, Gazebo Fuel, CC-BY 4.0'
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -8.14
+- -8.83
+- 24.060000000000002
+- 8.520000000000001
+attrs: {}

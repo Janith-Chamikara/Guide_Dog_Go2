@@ -1,0 +1,89 @@
+world: w33_retail
+index: 33
+family: retail
+seed: 1991505112
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: medium
+  loc_error: medium
+  map_change: some
+robot:
+  mode: patrol
+  speed: 0.291
+  pitch_bias_deg: 1.83
+  start:
+  - 12.85
+  - 1.95
+  - 1.8396
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.775
+  max_speed: 0.26
+- name: person_02
+  role: stop_go
+  group: -1
+  height: 1.732
+  max_speed: 1.44
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.641
+  max_speed: 1.02
+- name: person_04
+  role: crosser
+  group: -1
+  height: 1.843
+  max_speed: 1.12
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.754
+  max_speed: 1.05
+counts:
+  people: 5
+  roles:
+    stander: 1
+    stop_go: 2
+    walker: 1
+    crosser: 1
+  objects: 22
+  unmapped_objects: 6
+  person_like_distractors: 4
+  moved_furniture: 1
+  walkable_area_m2: 139.5
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 35 viewpoints)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 1991505113
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"PhonesDisplay" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 3
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 18.757507308965952
+- 14.222262180918221
+attrs: {}

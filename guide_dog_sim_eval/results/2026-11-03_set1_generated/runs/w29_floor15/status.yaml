@@ -1,0 +1,12 @@
+world: w29_floor15
+world_dir: w29_floor15
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 203.4
+rtf: 0.615
+clouds: 1199

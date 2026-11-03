@@ -1,0 +1,113 @@
+world: w22_library
+index: 22
+family: library
+seed: 1012231782
+duration: 120.0
+factors:
+  robot_mode: static
+  density: high
+  loc_error: low
+  map_change: some
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 0.64
+  start:
+  - 4.35
+  - 16.35
+  - 2.8356
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.71
+  max_speed: 0.29
+- name: person_02
+  role: seated
+  group: -1
+  height: 1.6
+  max_speed: 0.0
+- name: person_03
+  role: seated
+  group: -1
+  height: 1.71
+  max_speed: 0.0
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.722
+  max_speed: 1.31
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.587
+  max_speed: 1.01
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.808
+  max_speed: 1.43
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.767
+  max_speed: 1.17
+- name: person_08
+  role: stop_go
+  group: -1
+  height: 1.625
+  max_speed: 1.29
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.672
+  max_speed: 1.19
+- name: person_10
+  role: stop_go
+  group: -1
+  height: 1.89
+  max_speed: 1.19
+counts:
+  people: 10
+  roles:
+    stander: 1
+    seated: 2
+    walker: 3
+    stop_go: 4
+  objects: 57
+  unmapped_objects: 22
+  person_like_distractors: 3
+  moved_furniture: 1
+  walkable_area_m2: 194.6
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 1012231783
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 20.985511633520296
+- 18.320032244362842
+attrs: {}

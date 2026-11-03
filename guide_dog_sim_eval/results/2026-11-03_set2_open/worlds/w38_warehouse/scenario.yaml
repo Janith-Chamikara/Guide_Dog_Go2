@@ -1,0 +1,119 @@
+world: w38_warehouse
+index: 38
+family: warehouse
+seed: 2019048694
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: low
+  loc_error: medium
+  map_change: many
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: -0.75
+  start:
+  - 3.15
+  - 20.75
+  - -0.571
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.694
+  max_speed: 0.26
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.831
+  max_speed: 0.27
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.631
+  max_speed: 1.41
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.95
+  max_speed: 0.88
+- name: person_05
+  role: crosser
+  group: -1
+  height: 1.699
+  max_speed: 1.25
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.5
+  max_speed: 1.47
+- name: person_07
+  role: crosser
+  group: -1
+  height: 1.617
+  max_speed: 1.54
+- name: person_08
+  role: stop_go
+  group: -1
+  height: 1.825
+  max_speed: 0.86
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.642
+  max_speed: 1.13
+counts:
+  people: 9
+  roles:
+    stander: 2
+    walker: 4
+    crosser: 2
+    stop_go: 1
+  objects: 26
+  unmapped_objects: 8
+  person_like_distractors: 0
+  moved_furniture: 1
+  walkable_area_m2: 495.9
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 126 viewpoints)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 2019048695
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Construction Barrel" by Cole Biesemeyer, Nate Koenig (Gazebo Fuel, OpenRobotics),
+  CC0 1.0'
+- '"Large Crate" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Standard" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"aws_robomaker_warehouse_Bucket_01" by OpenRobotics (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0'
+- "\"Euro_pallet_w_stacked_boxes\" by Juan Francisco Rasc\xF3n Crespo (Gazebo Fuel,\
+  \ jfrascon), CC BY 4.0"
+style:
+  fuel_models: 9
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 37.04458660034968
+- 22.455518783542523
+attrs: {}

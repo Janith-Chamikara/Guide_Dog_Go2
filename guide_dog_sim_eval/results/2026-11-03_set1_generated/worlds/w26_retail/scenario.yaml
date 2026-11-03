@@ -1,0 +1,118 @@
+world: w26_retail
+index: 26
+family: retail
+seed: 906454604
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: medium
+  loc_error: medium
+  map_change: none
+robot:
+  mode: patrol
+  speed: 0.282
+  pitch_bias_deg: 3.43
+  start:
+  - 11.65
+  - 10.55
+  - 0.5755
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.676
+  max_speed: 0.25
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.675
+  max_speed: 0.28
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.883
+  max_speed: 0.29
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.791
+  max_speed: 0.32
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.624
+  max_speed: 1.47
+- name: person_06
+  role: crosser
+  group: -1
+  height: 1.653
+  max_speed: 1.33
+- name: person_07
+  role: crosser
+  group: -1
+  height: 1.622
+  max_speed: 1.07
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.853
+  max_speed: 1.04
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.592
+  max_speed: 1.48
+- name: person_10
+  role: stop_go
+  group: -1
+  height: 1.723
+  max_speed: 1.23
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.811
+  max_speed: 1.15
+counts:
+  people: 11
+  roles:
+    stander: 4
+    walker: 4
+    crosser: 2
+    stop_go: 1
+  objects: 26
+  unmapped_objects: 9
+  person_like_distractors: 6
+  moved_furniture: 0
+  walkable_area_m2: 250.5
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 906454605
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 20.579981050476057
+- 18.826598493384854
+attrs: {}

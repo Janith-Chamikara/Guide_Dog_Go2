@@ -1,0 +1,136 @@
+world: w03_bld_aws_small_warehouse
+index: 3
+family: bld_aws_small_warehouse
+seed: 119770141
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: high
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 3.7
+  start:
+  - -0.05
+  - 0.75
+  - 2.9998
+people:
+- name: person_01
+  role: stop_go
+  group: -1
+  height: 1.665
+  max_speed: 1.18
+- name: person_02
+  role: walker
+  group: -1
+  height: 1.685
+  max_speed: 1.57
+- name: person_03
+  role: crosser
+  group: -1
+  height: 1.706
+  max_speed: 1.05
+- name: person_04
+  role: stop_go
+  group: -1
+  height: 1.732
+  max_speed: 1.02
+- name: person_05
+  role: group
+  group: 1
+  height: 1.767
+  max_speed: 0.85
+- name: person_06
+  role: group
+  group: 1
+  height: 1.5
+  max_speed: 10.95
+- name: person_07
+  role: group
+  group: 1
+  height: 1.685
+  max_speed: 21.91
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.654
+  max_speed: 1.5
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.699
+  max_speed: 1.24
+- name: person_10
+  role: crosser
+  group: -1
+  height: 1.673
+  max_speed: 1.34
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.91
+  max_speed: 1.08
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.745
+  max_speed: 1.39
+counts:
+  people: 12
+  roles:
+    stop_go: 3
+    walker: 3
+    crosser: 3
+    group: 3
+  objects: 8
+  unmapped_objects: 8
+  person_like_distractors: 4
+  moved_furniture: 0
+  walkable_area_m2: 156.2
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 119770142
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'AWS RoboMaker small warehouse (Fuel industrial-warehouse): CC-BY-4.0. Industrial
+  warehouse world and models, Open Robotics, Gazebo Fuel (CC-BY 4.0), from the AWS
+  RoboMaker Small Warehouse World (Amazon.com, Inc., MIT-0)'
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 5
+  map_mode: lidar
+resource_paths:
+- buildings/aws_small_warehouse/wrapper
+- buildings/aws_small_warehouse/models
+map_bounds:
+- -7.8
+- -11.2
+- 7.8
+- 11.2
+attrs:
+  seed_xy: (0.0, 0.0)

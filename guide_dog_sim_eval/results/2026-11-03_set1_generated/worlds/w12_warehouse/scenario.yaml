@@ -1,0 +1,144 @@
+world: w12_warehouse
+index: 12
+family: warehouse
+seed: 2029113416
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: medium
+  map_change: many
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 3.84
+  start:
+  - 18.95
+  - 3.15
+  - -2.9774
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.708
+  max_speed: 0.24
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.782
+  max_speed: 0.25
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.729
+  max_speed: 0.26
+- name: person_04
+  role: stop_go
+  group: -1
+  height: 1.605
+  max_speed: 0.8
+- name: person_05
+  role: group
+  group: 1
+  height: 1.805
+  max_speed: 1.08
+- name: person_06
+  role: group
+  group: 1
+  height: 1.95
+  max_speed: 10.78
+- name: person_07
+  role: group
+  group: 1
+  height: 1.7
+  max_speed: 21.55
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.574
+  max_speed: 1.45
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.739
+  max_speed: 1.19
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.834
+  max_speed: 1.39
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.729
+  max_speed: 1.46
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.73
+  max_speed: 1.59
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.781
+  max_speed: 0.89
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.652
+  max_speed: 1.46
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.643
+  max_speed: 1.22
+- name: person_16
+  role: stop_go
+  group: -1
+  height: 1.671
+  max_speed: 0.95
+counts:
+  people: 16
+  roles:
+    stander: 3
+    stop_go: 3
+    group: 3
+    walker: 4
+    crosser: 3
+  objects: 27
+  unmapped_objects: 7
+  person_like_distractors: 0
+  moved_furniture: 1
+  walkable_area_m2: 334.6
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 2029113417
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 29.6436640257897
+- 20.33974534542775
+attrs: {}

@@ -1,0 +1,998 @@
+# Open (third-party) indoor buildings for the open set (gen_worlds --set open).
+# Found and verified on gz-sim 8.15 (headless, with the LiDAR rig) on 2026-11-02; every source is pinned.
+# fetch_assets runs `fetch` then `fixes` per building ({assets}: assets root, {tools}: this package's
+# asset_tools). resource_paths are relative to the assets root. region: walkable area (m, world frame);
+# seed: a free point inside, where build_map starts exploring. spare: verified but not in the default set.
+# license_evidence: files under the assets root (<assets>) that show the licence, checked when the set was made.
+# Licences: CC-BY items need the attribution in publications; have the licences reviewed before publishing.
+- name: aws_small_house
+  title: AWS RoboMaker small house (residential)
+  source:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_playgrounds.git
+    branch: rolling
+    commit: 937b671a327bb153178b2839f04ea2e31f3d9f35
+    subpath: playground_kobuki/easynav_playground_kobuki_worlds/{worlds/small_house.world,models}
+    upstream: https://github.com/aws-robotics/aws-robomaker-small-house-world (ros2)
+  license: MIT-0
+  license_evidence:
+  - <assets>/buildings/aws_small_house/repo/playground_kobuki/easynav_playground_kobuki_worlds/models/LICENSE
+  - '<assets>/buildings/aws_small_house/repo/playground_kobuki/easynav_playground_kobuki_worlds/README.md
+    ("Authors and licensing": world and models MIT-0; launch/map files Apache-2.0)'
+  attribution: AWS RoboMaker Small House World, Copyright Amazon.com, Inc. or its affiliates (MIT-0); Gazebo Harmonic port
+    from EasyNavigation easynav_playgrounds (Intelligent Robotics Lab, URJC)
+  fetch:
+  - git init -q {assets}/buildings/aws_small_house/repo && git -C {assets}/buildings/aws_small_house/repo remote add origin
+    https://github.com/EasyNavigation/easynav_playgrounds.git && git -C {assets}/buildings/aws_small_house/repo sparse-checkout
+    set --no-cone /README.md /playground_kobuki/easynav_playground_kobuki_worlds/ && git -C {assets}/buildings/aws_small_house/repo
+    fetch -q --depth 1 --filter=blob:none origin 937b671a327bb153178b2839f04ea2e31f3d9f35 && git -C {assets}/buildings/aws_small_house/repo
+    checkout -q FETCH_HEAD
+  fixes:
+  - python3 -I {tools}/extract.py {assets}/buildings/aws_small_house/repo/playground_kobuki/easynav_playground_kobuki_worlds/worlds/small_house.world
+    --wrap aws_small_house_building --out {assets}/buildings/aws_small_house/wrapper
+  resource_paths:
+  - buildings/aws_small_house/wrapper
+  - buildings/aws_small_house/repo/playground_kobuki/easynav_playground_kobuki_worlds/models
+  include_sdf: '<include><uri>model://aws_small_house_building</uri><name>aws_small_house</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -9.3
+  - -5.6
+  - 9.2
+  - 5.5
+  seed:
+  - 4.6
+  - -1.9
+  size_m:
+  - 18.9
+  - 11.3
+  verified:
+    loads: true
+    rtf: 0.998
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 2.27-14.55 m (median 4.46)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 617
+    first_scan_s: 7.1
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: Furnished 3-bedroom house (kitchen, living room, gym, bedrooms). Region/seed from the package map maps/home2.yaml
+    (free space bbox; seed clearance 2.4 m). Models are wrapped in one static model (86 nested models, poses as in the world).
+- name: aws_bookstore
+  title: AWS RoboMaker bookstore (retail)
+  source:
+    type: git
+    url: https://github.com/aws-robotics/aws-robomaker-bookstore-world.git
+    branch: ros2
+    commit: f5a2aaacd5418f9ecfa30f79e788856417f17c13
+    subpath: '{worlds/bookstore.world,models}'
+  license: MIT-0
+  license_evidence:
+  - <assets>/buildings/aws_bookstore/repo/LICENSE (MIT No Attribution text; GitHub API
+    reports none because the default branch is now "archive")
+  attribution: AWS RoboMaker Bookstore World, Copyright Amazon.com, Inc. or its affiliates (MIT-0)
+  fetch:
+  - git init -q {assets}/buildings/aws_bookstore/repo && git -C {assets}/buildings/aws_bookstore/repo remote add origin https://github.com/aws-robotics/aws-robomaker-bookstore-world.git
+    && git -C {assets}/buildings/aws_bookstore/repo fetch -q --depth 1 origin f5a2aaacd5418f9ecfa30f79e788856417f17c13 &&
+    git -C {assets}/buildings/aws_bookstore/repo checkout -q FETCH_HEAD
+  fixes:
+  - cd {assets}/buildings/aws_bookstore/repo && sed -i 's#file://models/#model://#g' models/*/model.sdf
+  - cd {assets}/buildings/aws_bookstore/repo && sed -i 's#aws_Spotlight_01_#aws_spotlight_01_#g' models/aws_robomaker_retail_Spotlight_01/model.sdf
+  - python3 -I {tools}/extract.py {assets}/buildings/aws_bookstore/repo/worlds/bookstore.world --wrap aws_bookstore_building
+    --out {assets}/buildings/aws_bookstore/wrapper
+  resource_paths:
+  - buildings/aws_bookstore/wrapper
+  - buildings/aws_bookstore/repo/models
+  include_sdf: '<include><uri>model://aws_bookstore_building</uri><name>aws_bookstore</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -7.9
+  - -7.2
+  - 7.4
+  - 7.3
+  seed:
+  - -0.55
+  - -0.85
+  size_m:
+  - 15.6
+  - 14.5
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 98% of horizontal rays hit, ranges 1.29-25.26 m (median 2.25)'
+    floor_z_measured: 0.001
+    peak_rss_mb: 827
+    first_scan_s: 5.8
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Bookshelves, tables, chairs, info desk. L-shaped (the NE corner x > 2.4, y > 2.3 is outside). The west facade (shop
+    window, x = -7.9) is see-through for the gpu_lidar: ~7 % of horizontal rays leave the building near it. Region/seed from
+    maps/turtlebot3_waffle_pi/map.yaml (seed clearance 1.4 m).'
+- name: aws_hospital
+  title: AWS RoboMaker hospital (ground floor)
+  source:
+    type: git
+    url: https://github.com/aws-robotics/aws-robomaker-hospital-world.git
+    branch: ros2
+    commit: 7161eb8448f5cba6a469da7a79ae5d660b0b7f58
+    subpath: '{worlds/hospital.world,models}'
+    fuel_models: '{tools}/lists/aws_hospital_fuel_models.txt (31 OpenRobotics models, pinned versions)'
+  license: MIT-0 (world, AWS models) + CC-BY-4.0 (31 OpenRobotics Fuel models)
+  license_evidence:
+  - <assets>/buildings/aws_hospital/repo/LICENSE
+  - <assets>/buildings/aws_hospital/fuel_models/*/fuel_meta.json (license_name)
+  - https://fuel.gazebosim.org/1.0/OpenRobotics/models/<Name>
+  attribution: AWS RoboMaker Hospital World, Copyright Amazon.com, Inc. or its affiliates (MIT-0); hospital furniture models
+    by Open Robotics, Gazebo Fuel (CC-BY 4.0)
+  fetch:
+  - git init -q {assets}/buildings/aws_hospital/repo && git -C {assets}/buildings/aws_hospital/repo remote add origin https://github.com/aws-robotics/aws-robomaker-hospital-world.git
+    && git -C {assets}/buildings/aws_hospital/repo fetch -q --depth 1 origin 7161eb8448f5cba6a469da7a79ae5d660b0b7f58 && git
+    -C {assets}/buildings/aws_hospital/repo checkout -q FETCH_HEAD
+  - python3 -I {tools}/fuel_get.py --batch {tools}/lists/aws_hospital_fuel_models.txt {assets}/buildings/aws_hospital/fuel_models
+  fixes:
+  - cd {assets}/buildings/aws_hospital/repo && sed -i 's#file://models/#model://#g' models/*/model.sdf
+  - python3 -I {tools}/extract.py {assets}/buildings/aws_hospital/repo/worlds/hospital.world --fix-fallen --drop-uri 'model://(ElderLadyPatient|ElderMalePatient|FemaleVisitor|FemaleVisitorSit|MalePatientBed|MaleVisitorOnPhone|MaleVisitorSit|PatientFSit|PatientWheelChair|Scrubs|TrolleyBedPatient|VisitorKidSit)$'
+    --wrap aws_hospital_building --out {assets}/buildings/aws_hospital/wrapper
+  resource_paths:
+  - buildings/aws_hospital/wrapper
+  - buildings/aws_hospital/repo/models
+  - buildings/aws_hospital/fuel_models
+  include_sdf: '<include><uri>model://aws_hospital_building</uri><name>aws_hospital</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -12.4
+  - -28.2
+  - 12.3
+  - 21.9
+  seed:
+  - 0.0
+  - 13.0
+  size_m:
+  - 24.8
+  - 50.1
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 3.32-19.07 m (median 6.64)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 952
+    first_scan_s: 9.3
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Reception with nurses station, waiting areas, wards, corridors; has a ceiling. The 22 static human figures of the
+    original world (Scrubs, visitors, patients) are removed so that they are not untracked people. Three models that had fallen
+    through the floor in the saved world (z = -7.6e8: StorageRack_1, WhiteChipChair_1, TrolleyBed_1) are put back at z = 0
+    (--fix-fallen). The setup.sh/fuel_utility.py of the repo were not run; the Fuel models come from our own downloader.'
+- name: aws_small_warehouse
+  title: AWS RoboMaker small warehouse (Fuel industrial-warehouse)
+  source:
+    type: fuel
+    uri: https://fuel.gazebosim.org/1.0/OpenRobotics/worlds/industrial-warehouse
+    version: 4
+    fuel_models: '{tools}/lists/aws_small_warehouse_fuel_models.txt (12 aws_robomaker_warehouse_* models)'
+  license: CC-BY-4.0
+  license_evidence:
+  - <assets>/buildings/aws_small_warehouse/fuel_world/fuel_meta.json
+  - <assets>/buildings/aws_small_warehouse/models/*/fuel_meta.json
+  - https://fuel.gazebosim.org/1.0/OpenRobotics/worlds/industrial-warehouse
+  attribution: Industrial warehouse world and models, Open Robotics, Gazebo Fuel (CC-BY 4.0), from the AWS RoboMaker Small
+    Warehouse World (Amazon.com, Inc., MIT-0)
+  fetch:
+  - python3 -I {tools}/fuel_get.py OpenRobotics worlds industrial-warehouse {assets}/buildings/aws_small_warehouse/fuel_world
+    4
+  - python3 -I {tools}/fuel_get.py --batch {tools}/lists/aws_small_warehouse_fuel_models.txt {assets}/buildings/aws_small_warehouse/models
+  fixes:
+  - python3 -I {tools}/extract.py {assets}/buildings/aws_small_warehouse/fuel_world/industrial-warehouse.sdf --sub "https://fuel.ignitionrobotics.org/1.0/OpenRobotics/models/=model://"
+    --wrap aws_small_warehouse_building --out {assets}/buildings/aws_small_warehouse/wrapper
+  resource_paths:
+  - buildings/aws_small_warehouse/wrapper
+  - buildings/aws_small_warehouse/models
+  include_sdf: '<include><uri>model://aws_small_warehouse_building</uri><name>aws_small_warehouse</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.035
+  region:
+  - -6.8
+  - -10.2
+  - 6.8
+  - 10.2
+  seed:
+  - 0.0
+  - 0.0
+  size_m:
+  - 13.9
+  - 20.7
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 1.54-12.49 m (median 7.09)'
+    floor_z_measured: 0.034
+    peak_rss_mb: 323
+    first_scan_s: 2.8
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Shelving rows, pallets, clutter. The world includes its models from the legacy fuel.ignitionrobotics.org host; they
+    are downloaded locally (fuel.gazebosim.org) and included as model:// (no cache in ~/.gz/fuel). Floor mesh (GroundB_01)
+    top is at z = 0.035 (measured), 3.5 cm above our ground plane: negligible.'
+- name: clearpath_office
+  title: Clearpath office
+  source:
+    type: git
+    url: https://github.com/clearpathrobotics/clearpath_simulator.git
+    branch: jazzy
+    commit: bbb4853741a7b52c28addd65f1ddc28f225855a5
+    subpath: clearpath_gz/{worlds/office.sdf,meshes/office}
+  license: BSD-3-Clause
+  license_evidence:
+  - <assets>/buildings/clearpath_office/repo/LICENSE
+  - <assets>/buildings/clearpath_office/repo/clearpath_gz/package.xml
+  attribution: Office world from clearpath_simulator (clearpath_gz), Clearpath Robotics (BSD-3-Clause)
+  fetch:
+  - git init -q {assets}/buildings/clearpath_office/repo && git -C {assets}/buildings/clearpath_office/repo remote add origin
+    https://github.com/clearpathrobotics/clearpath_simulator.git && git -C {assets}/buildings/clearpath_office/repo sparse-checkout
+    set --no-cone /LICENSE /clearpath_gz/package.xml /clearpath_gz/worlds/ /clearpath_gz/meshes/office/ && git -C {assets}/buildings/clearpath_office/repo
+    fetch -q --depth 1 --filter=blob:none origin bbb4853741a7b52c28addd65f1ddc28f225855a5 && git -C {assets}/buildings/clearpath_office/repo
+    checkout -q FETCH_HEAD
+  fixes: []
+  resource_paths:
+  - buildings/clearpath_office/repo/clearpath_gz/meshes
+  include_sdf: "<model name=\"clearpath_office\"><static>true</static><pose>0 0 0 0 0 0</pose>\n  <link name=\"office\"><visual\
+    \ name=\"office_visual\"><geometry><mesh><uri>model://office/office.dae</uri></mesh></geometry></visual></link>\n</model>\n"
+  floor_z: 0.0
+  region:
+  - -14.0
+  - -10.6
+  - 16.3
+  - 12.3
+  seed:
+  - 0.0
+  - 0.0
+  size_m:
+  - 30.3
+  - 22.9
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 2.1-20.59 m (median 5.72)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 233
+    first_scan_s: 3.4
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: Single mesh (office.dae + 3K textures, ~55 MB) with rooms, reception, meeting room and some furniture. Only the office
+    model of worlds/office.sdf is used (its charge_dock is dropped). The mesh also has exterior wall pieces east of x = 16
+    (yard, not enclosed); the region covers the enclosed part.
+- name: willow_garage
+  title: Willow Garage office floor
+  source:
+    type: fuel
+    uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Willow%20Garage
+    version: 3
+  license: CC0-1.0
+  license_evidence:
+  - <assets>/buildings/willow_garage/models/willowgarage/fuel_meta.json
+  - https://fuel.gazebosim.org/1.0/OpenRobotics/models/Willow%20Garage
+  attribution: Willow Garage model, Open Robotics, Gazebo Fuel (CC0)
+  fetch:
+  - python3 -I {tools}/fuel_get.py OpenRobotics models "Willow Garage" {assets}/buildings/willow_garage/models/willowgarage
+    3
+  fixes: []
+  resource_paths:
+  - buildings/willow_garage/models
+  include_sdf: '<include><uri>model://willowgarage</uri><name>willowgarage</name><pose>-20 -20 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -19.1
+  - -23.7
+  - 36.4
+  - 19.8
+  seed:
+  - 0.0
+  - 0.0
+  size_m:
+  - 58.6
+  - 48.6
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 1.51-13.93 m (median 3.35)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 212
+    first_scan_s: 3.1
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Large office floor: walls only (offices, corridors, open areas), no furniture. The include pose (-20, -20, 0) is
+    the model''s own pose in model.sdf and the classic willowgarage.world frame; an include pose replaces the model pose,
+    so it must be kept (with 0 0 0 the building moves by +20, +20).'
+- name: pal_small_office
+  title: PAL Robotics small office
+  source:
+    type: git
+    url: https://github.com/pal-robotics/pal_gazebo_worlds.git
+    branch: humble-devel
+    commit: 74f953218b3c414cda2f07a99eab2ea9fcbbada0
+    subpath: worlds/small_office.world
+  license: Apache-2.0
+  license_evidence:
+  - <assets>/buildings/pal_worlds_src/repo/LICENSE
+  - <assets>/buildings/pal_worlds_src/repo/package.xml (<license>Apache License 2.0</license>)
+  attribution: small_office world from pal_gazebo_worlds, PAL Robotics (Apache-2.0)
+  fetch:
+  - '[ -d {assets}/buildings/pal_worlds_src/repo/.git ] || (git init -q {assets}/buildings/pal_worlds_src/repo && git -C {assets}/buildings/pal_worlds_src/repo
+    remote add origin https://github.com/pal-robotics/pal_gazebo_worlds.git && git -C {assets}/buildings/pal_worlds_src/repo
+    fetch -q --depth 1 origin 74f953218b3c414cda2f07a99eab2ea9fcbbada0 && git -C {assets}/buildings/pal_worlds_src/repo checkout
+    -q FETCH_HEAD)'
+  fixes:
+  - python3 -I {tools}/extract.py {assets}/buildings/pal_worlds_src/repo/worlds/small_office.world --wrap pal_small_office_building
+    --out {assets}/buildings/pal_small_office/wrapper
+  resource_paths:
+  - buildings/pal_small_office/wrapper
+  - buildings/pal_worlds_src/repo/models
+  include_sdf: '<include><uri>model://pal_small_office_building</uri><name>pal_small_office</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -4.8
+  - -12.8
+  - 4.8
+  - 1.8
+  seed:
+  - 0.0
+  - 0.0
+  size_m:
+  - 9.8
+  - 14.8
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 1.71-13.73 m (median 3.09)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 309
+    first_scan_s: 2.5
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: Two rooms joined by a doorway, desks/tables/cabinets as simple shapes. Gazebo-classic world (material scripts ignored).
+    The PAL repo is shared with pal_home (pal_worlds_src).
+- name: pal_home
+  title: PAL Robotics home
+  source:
+    type: git
+    url: https://github.com/pal-robotics/pal_gazebo_worlds.git
+    branch: humble-devel
+    commit: 74f953218b3c414cda2f07a99eab2ea9fcbbada0
+    subpath: '{worlds/home.world,models}'
+  license: Apache-2.0
+  license_evidence:
+  - <assets>/buildings/pal_worlds_src/repo/LICENSE
+  - <assets>/buildings/pal_worlds_src/repo/package.xml
+  attribution: home world from pal_gazebo_worlds, PAL Robotics (Apache-2.0)
+  fetch:
+  - '[ -d {assets}/buildings/pal_worlds_src/repo/.git ] || (git init -q {assets}/buildings/pal_worlds_src/repo && git -C {assets}/buildings/pal_worlds_src/repo
+    remote add origin https://github.com/pal-robotics/pal_gazebo_worlds.git && git -C {assets}/buildings/pal_worlds_src/repo
+    fetch -q --depth 1 origin 74f953218b3c414cda2f07a99eab2ea9fcbbada0 && git -C {assets}/buildings/pal_worlds_src/repo checkout
+    -q FETCH_HEAD)'
+  fixes:
+  - python3 -I {tools}/extract.py {assets}/buildings/pal_worlds_src/repo/worlds/home.world --drop-uri 'model://(bowl|cafe_table|cocacola|sprite|pringles|pringles2|coke_can_slim|biscuits_pack)/'
+    --dedupe --wrap pal_home_building --out {assets}/buildings/pal_home/wrapper
+  resource_paths:
+  - buildings/pal_home/wrapper
+  - buildings/pal_worlds_src/repo/models
+  include_sdf: '<include><uri>model://pal_home_building</uri><name>pal_home</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -9.6
+  - -13.7
+  - 5.1
+  - 3.2
+  seed:
+  - -0.25
+  - 0.25
+  size_m:
+  - 15.1
+  - 17.4
+  verified:
+    loads: true
+    rtf: 0.998
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 1.87-14.25 m (median 3.25)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 346
+    first_scan_s: 2.5
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Apartment with living room, kitchen, bedrooms (sofas, tables, wardrobes). Removed: bowl and cafe_table (not in the
+    repo: Gazebo-classic model database) and the branded table-top props (cocacola, sprite, pringles, coke can, biscuits)
+    to avoid trademarks; one duplicate model name (cabinet_1) renamed.'
+- name: iscas_museum
+  title: ISCAS museum
+  source:
+    type: fuel
+    uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/iscas_museum
+    version: 1
+  license: CC-BY-4.0
+  license_evidence:
+  - <assets>/buildings/iscas_museum/models/iscas_museum/fuel_meta.json
+  - https://fuel.gazebosim.org/1.0/OpenRobotics/models/iscas_museum
+  attribution: iscas_museum model, Open Robotics, Gazebo Fuel (CC-BY 4.0)
+  fetch:
+  - python3 -I {tools}/fuel_get.py OpenRobotics models "iscas_museum" {assets}/buildings/iscas_museum/models/iscas_museum
+    1
+  fixes: []
+  resource_paths:
+  - buildings/iscas_museum/models
+  include_sdf: '<include><uri>model://iscas_museum</uri><name>iscas_museum</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -9.0
+  - -10.6
+  - 9.6
+  - 11.1
+  seed:
+  - 0.3
+  - 7.2
+  size_m:
+  - 22.5
+  - 20.5
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 3.46-17.45 m (median 6.6)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 255
+    first_scan_s: 3.7
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: Exhibition hall with display cases and partitions (one mesh). Exhibits were not inspected for human-shaped statues.
+- name: rmf_clinic
+  title: Open-RMF clinic (L1)
+  source:
+    type: git
+    url: https://github.com/open-rmf/rmf_demos.git
+    branch: jazzy
+    commit: 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    subpath: rmf_demos_maps/maps/clinic/clinic.building.yaml (level L1)
+    fuel_models: '{tools}/lists/rmf_fuel_models.txt (shared by the rmf_* buildings)'
+  license: Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics Fuel models)
+  license_evidence:
+  - <assets>/buildings/rmf_maps_src/repo/LICENSE
+  - <assets>/buildings/rmf_maps_src/repo/rmf_demos_maps/package.xml
+  - <assets>/buildings/rmf_maps_src/fuel_models/*/fuel_meta.json
+  attribution: clinic map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0); furniture models by Open Robotics, Gazebo
+    Fuel (CC-BY 4.0 / CC0)
+  fetch:
+  - '[ -d {assets}/buildings/rmf_maps_src/repo/.git ] || (git init -q {assets}/buildings/rmf_maps_src/repo && git -C {assets}/buildings/rmf_maps_src/repo
+    remote add origin https://github.com/open-rmf/rmf_demos.git && git -C {assets}/buildings/rmf_maps_src/repo sparse-checkout
+    set --no-cone /LICENSE /rmf_demos_maps/package.xml /rmf_demos_maps/maps/office/office.building.yaml /rmf_demos_maps/maps/clinic/clinic.building.yaml
+    /rmf_demos_maps/maps/hotel/hotel.building.yaml /rmf_demos_maps/maps/airport_terminal/airport_terminal.building.yaml &&
+    git -C {assets}/buildings/rmf_maps_src/repo fetch -q --depth 1 --filter=blob:none origin 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    && git -C {assets}/buildings/rmf_maps_src/repo checkout -q FETCH_HEAD)'
+  - python3 -I {tools}/fuel_get.py --batch {tools}/lists/rmf_fuel_models.txt {assets}/buildings/rmf_maps_src/fuel_models
+  fixes:
+  - python3 -I {tools}/rmf2sdf.py {assets}/buildings/rmf_maps_src/repo/rmf_demos_maps/maps/clinic/clinic.building.yaml {assets}/buildings/rmf_clinic/models
+    rmf_clinic_building --models-dir {assets}/buildings/rmf_maps_src/fuel_models
+  resource_paths:
+  - buildings/rmf_clinic/models
+  - buildings/rmf_maps_src/fuel_models
+  include_sdf: '<include><uri>model://rmf_clinic_building</uri><name>rmf_clinic</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - 3.0
+  - -45.7
+  - 55.4
+  - -5.7
+  seed:
+  - 31.0
+  - -21.9
+  size_m:
+  - 52.8
+  - 40.7
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 2.68-20.6 m (median 5.02)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 1193
+    first_scan_s: 7.6
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Generated with our own converter (_tools/rmf2sdf.py, not rmf_building_map_tools): level L1 walls as 0.1 x 2.5 m
+    boxes (the generator defaults), furniture as local Fuel copies with the generator''s pixel-to-metre transform; doors (left
+    open), lifts, floors and people/robot/outdoor props omitted. 105 people/robot/outdoor models dropped (patients, nurses,
+    visitors, ambulance, trees).'
+- name: rmf_hotel
+  title: Open-RMF hotel lobby (L1)
+  source:
+    type: git
+    url: https://github.com/open-rmf/rmf_demos.git
+    branch: jazzy
+    commit: 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    subpath: rmf_demos_maps/maps/hotel/hotel.building.yaml (level L1)
+    fuel_models: '{tools}/lists/rmf_fuel_models.txt (shared by the rmf_* buildings)'
+  license: Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics Fuel models)
+  license_evidence:
+  - <assets>/buildings/rmf_maps_src/repo/LICENSE
+  - <assets>/buildings/rmf_maps_src/repo/rmf_demos_maps/package.xml
+  - <assets>/buildings/rmf_maps_src/fuel_models/*/fuel_meta.json
+  attribution: hotel map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0); furniture models by Open Robotics, Gazebo Fuel
+    (CC-BY 4.0 / CC0)
+  fetch:
+  - '[ -d {assets}/buildings/rmf_maps_src/repo/.git ] || (git init -q {assets}/buildings/rmf_maps_src/repo && git -C {assets}/buildings/rmf_maps_src/repo
+    remote add origin https://github.com/open-rmf/rmf_demos.git && git -C {assets}/buildings/rmf_maps_src/repo sparse-checkout
+    set --no-cone /LICENSE /rmf_demos_maps/package.xml /rmf_demos_maps/maps/office/office.building.yaml /rmf_demos_maps/maps/clinic/clinic.building.yaml
+    /rmf_demos_maps/maps/hotel/hotel.building.yaml /rmf_demos_maps/maps/airport_terminal/airport_terminal.building.yaml &&
+    git -C {assets}/buildings/rmf_maps_src/repo fetch -q --depth 1 --filter=blob:none origin 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    && git -C {assets}/buildings/rmf_maps_src/repo checkout -q FETCH_HEAD)'
+  - python3 -I {tools}/fuel_get.py --batch {tools}/lists/rmf_fuel_models.txt {assets}/buildings/rmf_maps_src/fuel_models
+  fixes:
+  - python3 -I {tools}/rmf2sdf.py {assets}/buildings/rmf_maps_src/repo/rmf_demos_maps/maps/hotel/hotel.building.yaml {assets}/buildings/rmf_hotel/models
+    rmf_hotel_building --models-dir {assets}/buildings/rmf_maps_src/fuel_models
+  resource_paths:
+  - buildings/rmf_hotel/models
+  - buildings/rmf_maps_src/fuel_models
+  include_sdf: '<include><uri>model://rmf_hotel_building</uri><name>rmf_hotel</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - 2.4
+  - -40.4
+  - 32.7
+  - -7.3
+  seed:
+  - 17.5
+  - -33.0
+  size_m:
+  - 30.5
+  - 33.3
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 97% of horizontal rays hit, ranges 4.24-27.7 m (median 8.53)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 428
+    first_scan_s: 3.6
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Generated with our own converter (_tools/rmf2sdf.py, not rmf_building_map_tools): level L1 walls as 0.1 x 2.5 m
+    boxes (the generator defaults), furniture as local Fuel copies with the generator''s pixel-to-metre transform; doors (left
+    open), lifts, floors and people/robot/outdoor props omitted. Lobby, restaurant, back rooms. The area x > 21, y > -26 is
+    outside the building.'
+- name: rmf_office
+  title: Open-RMF office (L1)
+  source:
+    type: git
+    url: https://github.com/open-rmf/rmf_demos.git
+    branch: jazzy
+    commit: 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    subpath: rmf_demos_maps/maps/office/office.building.yaml (level L1)
+    fuel_models: '{tools}/lists/rmf_fuel_models.txt (shared by the rmf_* buildings)'
+  license: Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics Fuel models)
+  license_evidence:
+  - <assets>/buildings/rmf_maps_src/repo/LICENSE
+  - <assets>/buildings/rmf_maps_src/repo/rmf_demos_maps/package.xml
+  - <assets>/buildings/rmf_maps_src/fuel_models/*/fuel_meta.json
+  attribution: office map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0); furniture models by Open Robotics, Gazebo
+    Fuel (CC-BY 4.0 / CC0)
+  fetch:
+  - '[ -d {assets}/buildings/rmf_maps_src/repo/.git ] || (git init -q {assets}/buildings/rmf_maps_src/repo && git -C {assets}/buildings/rmf_maps_src/repo
+    remote add origin https://github.com/open-rmf/rmf_demos.git && git -C {assets}/buildings/rmf_maps_src/repo sparse-checkout
+    set --no-cone /LICENSE /rmf_demos_maps/package.xml /rmf_demos_maps/maps/office/office.building.yaml /rmf_demos_maps/maps/clinic/clinic.building.yaml
+    /rmf_demos_maps/maps/hotel/hotel.building.yaml /rmf_demos_maps/maps/airport_terminal/airport_terminal.building.yaml &&
+    git -C {assets}/buildings/rmf_maps_src/repo fetch -q --depth 1 --filter=blob:none origin 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    && git -C {assets}/buildings/rmf_maps_src/repo checkout -q FETCH_HEAD)'
+  - python3 -I {tools}/fuel_get.py --batch {tools}/lists/rmf_fuel_models.txt {assets}/buildings/rmf_maps_src/fuel_models
+  fixes:
+  - python3 -I {tools}/rmf2sdf.py {assets}/buildings/rmf_maps_src/repo/rmf_demos_maps/maps/office/office.building.yaml {assets}/buildings/rmf_office/models
+    rmf_office_building --models-dir {assets}/buildings/rmf_maps_src/fuel_models
+  resource_paths:
+  - buildings/rmf_office/models
+  - buildings/rmf_maps_src/fuel_models
+  include_sdf: '<include><uri>model://rmf_office_building</uri><name>rmf_office</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - 2.5
+  - -11.9
+  - 23.3
+  - -1.4
+  seed:
+  - 9.5
+  - -6.4
+  size_m:
+  - 21.4
+  - 10.9
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 1.32-9.8 m (median 3.0)'
+    floor_z_measured: 0.001
+    peak_rss_mb: 447
+    first_scan_s: 3.5
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Generated with our own converter (_tools/rmf2sdf.py, not rmf_building_map_tools): level L1 walls as 0.1 x 2.5 m
+    boxes (the generator defaults), furniture as local Fuel copies with the generator''s pixel-to-metre transform; doors (left
+    open), lifts, floors and people/robot/outdoor props omitted. Cubicles, meeting room, pantry. Parts of the north facade
+    have no walls in the map (rays leave the building there). 6 robot/dispenser models dropped.'
+- name: rmf_airport_terminal
+  title: Open-RMF airport terminal (L1)
+  source:
+    type: git
+    url: https://github.com/open-rmf/rmf_demos.git
+    branch: jazzy
+    commit: 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    subpath: rmf_demos_maps/maps/airport_terminal/airport_terminal.building.yaml (level L1)
+    fuel_models: '{tools}/lists/rmf_fuel_models.txt (shared by the rmf_* buildings)'
+  license: Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics Fuel models)
+  license_evidence:
+  - <assets>/buildings/rmf_maps_src/repo/LICENSE
+  - <assets>/buildings/rmf_maps_src/repo/rmf_demos_maps/package.xml
+  - <assets>/buildings/rmf_maps_src/fuel_models/*/fuel_meta.json
+  attribution: airport_terminal map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0); furniture models by Open Robotics,
+    Gazebo Fuel (CC-BY 4.0 / CC0)
+  fetch:
+  - '[ -d {assets}/buildings/rmf_maps_src/repo/.git ] || (git init -q {assets}/buildings/rmf_maps_src/repo && git -C {assets}/buildings/rmf_maps_src/repo
+    remote add origin https://github.com/open-rmf/rmf_demos.git && git -C {assets}/buildings/rmf_maps_src/repo sparse-checkout
+    set --no-cone /LICENSE /rmf_demos_maps/package.xml /rmf_demos_maps/maps/office/office.building.yaml /rmf_demos_maps/maps/clinic/clinic.building.yaml
+    /rmf_demos_maps/maps/hotel/hotel.building.yaml /rmf_demos_maps/maps/airport_terminal/airport_terminal.building.yaml &&
+    git -C {assets}/buildings/rmf_maps_src/repo fetch -q --depth 1 --filter=blob:none origin 3f7b9727ce39ba421ba5727eed9d8612f1c85f66
+    && git -C {assets}/buildings/rmf_maps_src/repo checkout -q FETCH_HEAD)'
+  - python3 -I {tools}/fuel_get.py --batch {tools}/lists/rmf_fuel_models.txt {assets}/buildings/rmf_maps_src/fuel_models
+  fixes:
+  - python3 -I {tools}/rmf2sdf.py {assets}/buildings/rmf_maps_src/repo/rmf_demos_maps/maps/airport_terminal/airport_terminal.building.yaml
+    {assets}/buildings/rmf_airport_terminal/models rmf_airport_terminal_building --models-dir {assets}/buildings/rmf_maps_src/fuel_models
+  resource_paths:
+  - buildings/rmf_airport_terminal/models
+  - buildings/rmf_maps_src/fuel_models
+  include_sdf: '<include><uri>model://rmf_airport_terminal_building</uri><name>rmf_airport_terminal</name><pose>0 0 0 0 0
+    0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - 85.0
+  - -60.0
+  - 145.0
+  - -3.6
+  seed:
+  - 115.2
+  - -29.2
+  size_m:
+  - 282.1
+  - 64.2
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 85% of horizontal rays hit, ranges 13.58-29.03 m (median 20.24)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 885
+    first_scan_s: 5.9
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Generated with our own converter (_tools/rmf2sdf.py, not rmf_building_map_tools): level L1 walls as 0.1 x 2.5 m
+    boxes (the generator defaults), furniture as local Fuel copies with the generator''s pixel-to-metre transform; doors (left
+    open), lifts, floors and people/robot/outdoor props omitted. Very large open hall (282 x 64 m) with shops, seating, a
+    cafe; the outer boundary is only partly walled in the map, so many rays leave it. 128 people/robot/outdoor models dropped.
+    Region cut to a 60 m section around the seed (the whole terminal is 268 m long).'
+  region_full:
+  - 0.2
+  - -64.2
+  - 268.3
+  - -3.6
+- name: fuel_cafe
+  title: Gazebo cafe
+  source:
+    type: fuel
+    uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Cafe
+    version: 3
+  license: CC0-1.0
+  license_evidence:
+  - <assets>/buildings/fuel_cafe/models/cafe/fuel_meta.json
+  - https://fuel.gazebosim.org/1.0/OpenRobotics/models/Cafe
+  attribution: Cafe model, Open Robotics, Gazebo Fuel (CC0)
+  fetch:
+  - python3 -I {tools}/fuel_get.py OpenRobotics models "Cafe" {assets}/buildings/fuel_cafe/models/cafe 3
+  fixes: []
+  resource_paths:
+  - buildings/fuel_cafe/models
+  include_sdf: '<include><uri>model://cafe</uri><name>cafe</name><pose>0 0 -0.19 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -4.9
+  - -11.0
+  - 4.3
+  - 11.8
+  seed:
+  - 0.0
+  - 0.0
+  size_m:
+  - 9.4
+  - 22.8
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 99% of horizontal rays hit, ranges 3.54-25.67 m (median 6.15)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 214
+    first_scan_s: 3.4
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Empty cafe hall (no tables: the classic cafe.world adds "Cafe table" models separately) plus a kitchen at y 7.3-12.
+    The model floor slab is 0.19 m thick (top at z = 0.19); the include pose lowers it by 0.19 m so its floor is at z = 0.
+    Textures (__auto_*.jpg material names) do not resolve in gz-sim 8: grey visuals, no effect on the LiDAR.'
+- name: tb3_house
+  title: TurtleBot3 house
+  source:
+    type: git
+    url: https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+    branch: jazzy
+    commit: 45633014a14e8f438495b532a723e4ad45cbbd31
+    subpath: turtlebot3_gazebo/{worlds/turtlebot3_house.world,models/turtlebot3_house}
+  license: Apache-2.0
+  license_evidence:
+  - <assets>/buildings/tb3_house/repo/LICENSE
+  - <assets>/buildings/tb3_house/repo/turtlebot3_gazebo/package.xml
+  attribution: turtlebot3_house from turtlebot3_simulations, ROBOTIS (Apache-2.0)
+  fetch:
+  - git init -q {assets}/buildings/tb3_house/repo && git -C {assets}/buildings/tb3_house/repo remote add origin https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+    && git -C {assets}/buildings/tb3_house/repo sparse-checkout set --no-cone /LICENSE /turtlebot3_gazebo/package.xml /turtlebot3_gazebo/worlds/
+    /turtlebot3_gazebo/models/turtlebot3_house/ && git -C {assets}/buildings/tb3_house/repo fetch -q --depth 1 --filter=blob:none
+    origin 45633014a14e8f438495b532a723e4ad45cbbd31 && git -C {assets}/buildings/tb3_house/repo checkout -q FETCH_HEAD
+  fixes: []
+  resource_paths:
+  - buildings/tb3_house/repo/turtlebot3_gazebo/models
+  include_sdf: '<model name="turtlebot3_house"><static>1</static><include><uri>model://turtlebot3_house</uri></include></model>
+
+    '
+  floor_z: 0.0
+  region:
+  - -7.5
+  - -5.3
+  - 7.5
+  - 5.3
+  seed:
+  - -6.0
+  - 3.3
+  size_m:
+  - 15.0
+  - 10.6
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 99% of horizontal rays hit, ranges 1.29-12.03 m (median 2.18)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 314
+    first_scan_s: 2.8
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Small house: rooms along the north (y 0-5.2) and a room in the SE corner; the SW part (x < 4.8, y < 0) is open to
+    the outside (rays leave there). Furnished but tight: the seed (NW room) has 1.4 m clearance; few other places have 1 m.'
+- name: pal_office
+  title: PAL Robotics office (walls only)
+  source:
+    type: git
+    url: https://github.com/pal-robotics/pal_gazebo_worlds.git
+    branch: humble-devel
+    commit: 74f953218b3c414cda2f07a99eab2ea9fcbbada0
+    subpath: worlds/pal_office.sdf
+  license: Apache-2.0
+  license_evidence:
+  - <assets>/buildings/pal_worlds_src/repo/LICENSE
+  - <assets>/buildings/pal_worlds_src/repo/package.xml
+  attribution: pal_office world from pal_gazebo_worlds, PAL Robotics (Apache-2.0)
+  fetch:
+  - '[ -d {assets}/buildings/pal_worlds_src/repo/.git ] || (git init -q {assets}/buildings/pal_worlds_src/repo && git -C {assets}/buildings/pal_worlds_src/repo
+    remote add origin https://github.com/pal-robotics/pal_gazebo_worlds.git && git -C {assets}/buildings/pal_worlds_src/repo
+    fetch -q --depth 1 origin 74f953218b3c414cda2f07a99eab2ea9fcbbada0 && git -C {assets}/buildings/pal_worlds_src/repo checkout
+    -q FETCH_HEAD)'
+  fixes:
+  - python3 -I {tools}/extract.py {assets}/buildings/pal_worlds_src/repo/worlds/pal_office.sdf --wrap pal_office_building
+    --out {assets}/buildings/pal_office/wrapper
+  resource_paths:
+  - buildings/pal_office/wrapper
+  include_sdf: '<include><uri>model://pal_office_building</uri><name>pal_office</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -14.0
+  - -13.0
+  - 11.2
+  - 11.3
+  seed:
+  - -0.5
+  - 0.35
+  size_m:
+  - 25.2
+  - 24.3
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 99% of horizontal rays hit, ranges 2.95-26.72 m (median 5.21)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 304
+    first_scan_s: 2.5
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: Rotated office floor plan (about 25 x 24 m), box walls only, no furniture; a few openings to the outside (at the
+    seed 99 % of horizontal rays hit). Promoted from spare to replace husarion_office.
+- name: husarion_office
+  title: Husarion office
+  source:
+    type: git
+    url: https://github.com/husarion/husarion_gz_worlds.git
+    branch: main
+    commit: 87271ef83672d9c9c96cb014ac64d746cacfd2c4
+    subpath: '{worlds/husarion_office.sdf,models}'
+    fuel_models: '{assets}/buildings/husarion_office/fuel_models.txt (15 OpenRobotics models at the versions the world references)'
+  license: Apache-2.0 (world, models) + CC-BY-4.0 / CC0 (15 OpenRobotics Fuel models)
+  license_evidence:
+  - <assets>/buildings/husarion_office/repo/LICENSE
+  - package.xml <license>Apache License 2.0</license> (https://github.com/husarion/husarion_gz_worlds/blob/main/package.xml)
+  - <assets>/buildings/husarion_office/fuel/*/fuel_meta.json
+  attribution: Husarion office world from husarion_gz_worlds, Husarion (Apache-2.0); furniture models by Open Robotics, Gazebo
+    Fuel (CC-BY 4.0; Table and WoodenChair CC0)
+  fetch:
+  - git init -q {assets}/buildings/husarion_office/repo && git -C {assets}/buildings/husarion_office/repo remote add origin
+    https://github.com/husarion/husarion_gz_worlds.git && git -C {assets}/buildings/husarion_office/repo sparse-checkout set
+    --no-cone /LICENSE /README.md /package.xml /worlds/ /models/ && git -C {assets}/buildings/husarion_office/repo fetch -q
+    --depth 1 --filter=blob:none origin 87271ef83672d9c9c96cb014ac64d746cacfd2c4 && git -C {assets}/buildings/husarion_office/repo
+    checkout -q FETCH_HEAD
+  - python3 -I {tools}/fuel_get.py --batch {assets}/buildings/husarion_office/fuel_models.txt {assets}/buildings/husarion_office/fuel
+  fixes:
+  - python3 -I {tools}/extract.py {assets}/buildings/husarion_office/repo/worlds/husarion_office.sdf --drop '^(ground_plane|sun)$|_Rosbot'
+    --resub 'https://fuel.gazebosim.org/1.0/openrobotics/models/([a-z0-9]+)/[0-9]+/files/=model://\1/' --wrap husarion_office_building
+    --out {assets}/buildings/husarion_office/wrapper
+  resource_paths:
+  - buildings/husarion_office/wrapper
+  - buildings/husarion_office/repo/models
+  - buildings/husarion_office/fuel
+  include_sdf: '<include><uri>model://husarion_office_building</uri><name>husarion_office</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - 0.3
+  - -13.1
+  - 14.4
+  - 1.4
+  seed:
+  - 8.05
+  - -6.15
+  size_m:
+  - 14.2
+  - 14.5
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 100% of horizontal rays hit, ranges 0.77-9.02 m (median 1.84)'
+    floor_z_measured: 0.007
+    peak_rss_mb: 656
+    first_scan_s: 4.4
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Dense real office replica (desks, chairs, cabinets, kitchen, glass walls). The three ROSbot robot models of the
+    world are removed. Fuel mesh URLs in the world are rewritten to local model:// copies. Gazebo-classic material scripts
+    in the world are ignored by gz-sim (default colours). SPARE because it is too cluttered for the seed rule: the best free
+    point found has 0.9 m clearance (14 candidates tried); the west rooms (x < 4) have glass walls the gpu_lidar barely sees.'
+  spare: true
+- name: kitchen_dining
+  title: Gazebo kitchen and dining room
+  source:
+    type: fuel
+    uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Kitchen%20and%20Dining
+    version: 3
+  license: CC0-1.0
+  license_evidence:
+  - <assets>/buildings/kitchen_dining/models/kitchen_dining/fuel_meta.json
+  attribution: Kitchen and Dining model, Open Robotics, Gazebo Fuel (CC0)
+  fetch:
+  - python3 -I {tools}/fuel_get.py OpenRobotics models "Kitchen and Dining" {assets}/buildings/kitchen_dining/models/kitchen_dining
+    3
+  fixes: []
+  resource_paths:
+  - buildings/kitchen_dining/models
+  include_sdf: '<include><uri>model://kitchen_dining</uri><name>kitchen_dining</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -3.6
+  - -7.4
+  - 3.5
+  - 7.1
+  seed:
+  - 1.9
+  - 4.9
+  size_m:
+  - 7.7
+  - 14.8
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 98% of horizontal rays hit, ranges 1.48-24.09 m (median 2.46)'
+    floor_z_measured: 0.002
+    peak_rss_mb: 270
+    first_scan_s: 7.3
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: 'Small kitchen + dining room; the south end (y < -5) is open. Spare: small.'
+  spare: true
+- name: distribution_warehouse
+  title: Gazebo distribution warehouse
+  source:
+    type: fuel
+    uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Distribution_Warehouse
+    version: 2
+  license: CC-BY-4.0
+  license_evidence:
+  - <assets>/buildings/distribution_warehouse/models/Distribution_Warehouse/fuel_meta.json
+  attribution: Distribution_Warehouse model, Open Robotics, Gazebo Fuel (CC-BY 4.0)
+  fetch:
+  - python3 -I {tools}/fuel_get.py OpenRobotics models "Distribution_Warehouse" {assets}/buildings/distribution_warehouse/models/Distribution_Warehouse
+    2
+  fixes: []
+  resource_paths:
+  - buildings/distribution_warehouse/models
+  include_sdf: '<include><uri>model://Distribution_Warehouse</uri><name>distribution_warehouse</name><pose>0 0 0 0 0 0</pose><static>true</static></include>
+
+    '
+  floor_z: 0.0
+  region:
+  - -30.4
+  - -30.4
+  - 30.4
+  - 30.4
+  seed:
+  - 0.0
+  - 10.0
+  size_m:
+  - 61.0
+  - 61.0
+  verified:
+    loads: true
+    rtf: 1.0
+    lidar: 'seed scan: 72% of horizontal rays hit, ranges 15.85-29.98 m (median 22.75)'
+    floor_z_measured: 0.0
+    peak_rss_mb: 906
+    first_scan_s: 8.1
+    log_errors: 0
+    date: '2026-11-02'
+    setup: gz-sim 8.15 headless EGL (Intel UHD), our rig gpu_lidar 16x1800, 10 Hz
+  notes: '61 x 61 m hall, almost empty at LiDAR height (two pillars, a mezzanine block in the NW); 59 MB GLB (3010 meshes),
+    ~0.9 GB RSS. Spare: empty.'
+  spare: true

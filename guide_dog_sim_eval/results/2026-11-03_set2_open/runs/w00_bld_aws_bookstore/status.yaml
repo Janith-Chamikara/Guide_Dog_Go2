@@ -1,0 +1,12 @@
+world: w00_bld_aws_bookstore
+world_dir: w00_bld_aws_bookstore
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 129.2
+rtf: 0.993
+clouds: 1200

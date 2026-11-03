@@ -1,0 +1,12 @@
+world: w08_bld_pal_office
+world_dir: w08_bld_pal_office
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 128.8
+rtf: 0.998
+clouds: 1200

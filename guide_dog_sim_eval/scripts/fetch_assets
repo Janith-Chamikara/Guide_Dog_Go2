@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Download the third-party assets the open set needs, on a new machine.
+
+  ros2 run guide_dog_sim_eval fetch_assets [--assets ~/sim_eval/assets] [--only aws_small_house] [--force]
+
+For each building in config/open_buildings.yaml, runs its `fetch` and then
+its `fixes` commands in <assets>/buildings/<name>/ (skipped when that folder
+exists, unless --force); then downloads every model of
+config/fuel_furniture.yaml and the Depot into the Gazebo Fuel cache
+(~/.gz/fuel), so runs need no network. The commands come from the manifest
+in this package (reviewed); they clone or download into that folder only.
+"""
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+
+import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+
+def main():
+    from ament_index_python.packages import get_package_share_directory
+    from guide_dog_sim_eval import buildings as B
+    share = get_package_share_directory('guide_dog_sim_eval')
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--assets')
+    ap.add_argument('--manifest', default=os.path.join(share, 'config', 'open_buildings.yaml'))
+    ap.add_argument('--catalog', default=os.path.join(share, 'config', 'fuel_furniture.yaml'))
+    ap.add_argument('--only', help='comma-separated building names')
+    ap.add_argument('--force', action='store_true')
+    ap.add_argument('--no-fuel', action='store_true', help='skip the Fuel model downloads')
+    ap.add_argument('--spares', action='store_true', help='also the spare buildings')
+    a = ap.parse_args()
+    root = B.assets_root(a.assets)
+    with open(a.manifest) as f:
+        entries = yaml.safe_load(f) or []
+    only = set(a.only.split(',')) if a.only else None
+    failed = []
+    for e in entries:
+        if (only and e['name'] not in only) or (e.get('spare') and not a.spares and not only):
+            continue
+        folder = os.path.join(root, 'buildings', e['name'])
+        if os.path.isdir(folder) and not a.force:
+            print(f'{e["name"]}: present')
+            continue
+        shutil.rmtree(folder, ignore_errors=True)
+        os.makedirs(folder)
+        print(f'{e["name"]}: fetching ({e.get("license")})', flush=True)
+        for cmd in list(e.get('fetch', [])) + list(e.get('fixes', [])):
+            cmd = cmd.replace('{assets}', root).replace('{tools}', os.path.join(share, 'asset_tools'))
+            r = subprocess.run(cmd, shell=True, cwd=folder)
+            if r.returncode != 0:
+                print(f'  FAILED: {cmd}', file=sys.stderr)
+                failed.append(e['name'])
+                break
+    if not a.no_fuel:
+        uris = ['https://fuel.gazebosim.org/1.0/OpenRobotics/models/Depot']
+        if os.path.exists(a.catalog):
+            with open(a.catalog) as f:
+                uris += [m['uri'] for m in (yaml.safe_load(f) or [])]
+        for e in entries:
+            uris += e.get('fuel_models', [])
+        for uri in sorted(set(uris)):
+            r = subprocess.run(['gz', 'fuel', 'download', '-u', uri], capture_output=True, text=True)
+            print(f'{"ok    " if r.returncode == 0 else "FAILED"} {uri}', flush=True)
+            if r.returncode != 0:
+                failed.append(uri)
+    print('Done' + (f'; failed: {failed}' if failed else ''))
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == '__main__':
+    main()

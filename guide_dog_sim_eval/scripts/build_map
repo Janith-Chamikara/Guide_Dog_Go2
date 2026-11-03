@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Build a world's 2D map with the simulated LiDAR, as a robot would map it.
+
+  build_map depot --out MAPS                         Fuel family, viewpoints over the Nav2 map's free space
+  build_map --building NAME --manifest M --out MAPS  a building from the manifest, explored from its seed
+  build_map --world-dir W                            a generated world: its mapping.sdf at its viewpoints
+
+The rig (no people, no clutter) scans at viewpoints; points 0.5-1.0 m above
+the floor (the tracker's map-match band) mark occupied cells and the rays to
+them free cells: a trinary map like a SLAM map of that slice. The Nav2 depot
+map, made by a lower LiDAR, put only 37-45 % of our points on its walls
+(94 % on the map made here).
+"""
+
+import argparse
+import os
+import shutil
+import sys
+import time
+
+import numpy as np
+import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+
+def grid_viewpoints(free, grid, spacing):
+    """Free cells (0.6 m from obstacles) on a spacing grid, nearest-neighbour order."""
+    from scipy import ndimage
+    ok = ndimage.binary_erosion(free, iterations=max(1, int(0.6 / grid.res)))
+    pts = []
+    for y in np.arange(grid.y0 + spacing / 2, grid.y0 + grid.ny * grid.res, spacing):
+        for x in np.arange(grid.x0 + spacing / 2, grid.x0 + grid.nx * grid.res, spacing):
+            if grid.value_at(ok, x, y):
+                pts.append((float(x), float(y)))
+    if not pts:
+        return []
+    order = [pts.pop(0)]
+    while pts:
+        last = order[-1]
+        i = min(range(len(pts)), key=lambda k: (pts[k][0] - last[0]) ** 2 + (pts[k][1] - last[1]) ** 2)
+        order.append(pts.pop(i))
+    return order
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('family', nargs='?', choices=['depot', 'nav2_warehouse'])
+    ap.add_argument('--building', help='building name in the manifest (explored from its seed)')
+    ap.add_argument('--manifest', help='buildings manifest (default: this package\'s config/open_buildings.yaml)')
+    ap.add_argument('--assets', help='assets root for the manifest\'s relative resource paths')
+    ap.add_argument('--world-dir', help='generated world folder with mapping_body.sdf and viewpoints.csv')
+    ap.add_argument('--out', help='maps folder; writes <out>/<name>/map.pgm and map.yaml')
+    ap.add_argument('--spacing', type=float, default=2.0)
+    ap.add_argument('--res', type=float, default=0.05)
+    ap.add_argument('--max-viewpoints', type=int, default=300)
+    ap.add_argument('--clearance', type=float, default=0.3,
+                    help='exploration: free space this far from walls counts as reachable (m); 0.45 stopped '
+                    'Willow Garage at its doorways')
+    ap.add_argument('--keep', action='store_true', help='keep the mapping world folder')
+    a = ap.parse_args()
+
+    from guide_dog_sim_eval import mapping
+    from guide_dog_sim_eval.generate import read_map, write_map
+    from guide_dog_sim_eval.geometry import Grid
+
+    t_start = time.monotonic()
+    resource_paths = []
+    if a.world_dir:
+        world_dir = os.path.abspath(a.world_dir)
+        out = world_dir
+        with open(os.path.join(world_dir, 'mapping_body.sdf')) as f:
+            body = f.read()
+        vps = [tuple(map(float, ln.split(',')[:2])) for ln in open(os.path.join(world_dir, 'viewpoints.csv'))
+               if ln.strip() and not ln.startswith('x')]
+        with open(os.path.join(world_dir, 'scenario.yaml')) as f:
+            sc = yaml.safe_load(f)
+        b = sc['map_bounds']
+        bounds = (b[0], b[1], b[2], b[3])
+        from guide_dog_sim_eval import buildings as B
+        resource_paths = B.resolve(sc.get('resource_paths', []), B.assets_for_world(world_dir, a.assets))
+        name, mode = sc['world'], 'visit'
+    elif a.building:
+        from ament_index_python.packages import get_package_share_directory
+        from guide_dog_sim_eval import buildings as B
+        manifest = a.manifest or os.path.join(get_package_share_directory('guide_dog_sim_eval'),
+                                              'config', 'open_buildings.yaml')
+        bld = B.load(manifest, a.assets)[a.building]
+        body = bld['include_sdf']
+        resource_paths = bld['resource_paths_abs']
+        reg = bld['region']
+        bounds = (reg[0] - 1.0, reg[1] - 1.0, reg[2] + 1.0, reg[3] + 1.0)
+        out = os.path.join(os.path.abspath(os.path.expanduser(a.out)), a.building)
+        name, mode = a.building, 'explore'
+    elif a.family:
+        from ament_index_python.packages import get_package_share_directory
+        from guide_dog_sim_eval import layouts as L
+        nav2_maps = os.path.join(get_package_share_directory('nav2_bringup'), 'maps')
+        scene = getattr(L, a.family)(np.random.default_rng(0), nav2_maps, use_built=False)
+        body = '\n'.join(scene.includes)
+        info, img = read_map(scene.fixed_map)
+        res0 = float(info['resolution'])
+        ox, oy = info['origin'][:2]
+        flipped = img[::-1]
+        g0 = Grid(ox, oy, ox + flipped.shape[1] * res0, oy + flipped.shape[0] * res0, res0)
+        vps = grid_viewpoints(flipped > 250, g0, a.spacing)
+        xmin, ymin, xmax, ymax = scene.bounds
+        bounds = (xmin - 1, ymin - 1, xmax + 1, ymax + 1)
+        out = os.path.join(os.path.abspath(os.path.expanduser(a.out)), a.family)
+        name, mode = a.family, 'visit'
+    else:
+        ap.error('give a family, --building or --world-dir')
+
+    work = os.path.join(out, 'mapping_run')
+    acc = mapping.Accumulator(bounds, a.res)
+    mapper = mapping.GzMapper(work, body, resource_paths, name=f'map_{name}')
+    try:
+        if mode == 'visit':
+            print(f'{name}: mapping at {len(vps)} viewpoints', flush=True)
+            mapping.visit(mapper, acc, vps)
+        else:
+            print(f'{name}: exploring from {bld["seed"]} within {bld["region"]}', flush=True)
+            vps = mapping.explore(mapper, acc, bld['seed'], bld['region'], clearance=a.clearance,
+                                  max_viewpoints=a.max_viewpoints)
+    finally:
+        mapper.close()
+    if acc.clouds < min(5, 2 * len(vps)):
+        raise SystemExit(f'too few clouds ({acc.clouds}): see {work}/gz.log')
+    os.makedirs(out, exist_ok=True)
+    write_map(out, acc.image(), (acc.grid.x0, acc.grid.y0), acc.grid.res)
+    occ, free = int(acc.occupied().sum()), int(acc.free().sum())
+    with open(os.path.join(out, 'map_source.yaml'), 'w') as f:
+        yaml.safe_dump(dict(name=name, mode=mode, viewpoints=len(vps), clouds=acc.clouds,
+                            band_m=list(mapping.BAND), occupied_cells=occ, free_cells=free,
+                            seconds=round(time.monotonic() - t_start, 1), built=time.strftime('%Y-%m-%d %H:%M'),
+                            viewpoints_xy=[[round(x, 2), round(y, 2)] for x, y in vps]), f)
+    if a.world_dir:
+        sc['map']['source'] = f'built with the simulated LiDAR (build_map, {len(vps)} viewpoints)'
+        with open(os.path.join(world_dir, 'scenario.yaml'), 'w') as f:
+            yaml.safe_dump(sc, f, sort_keys=False)
+    if not a.keep:
+        shutil.rmtree(work, ignore_errors=True)
+    print(f'Wrote {out}/map.yaml: {occ} occupied, {free} free cells, {len(vps)} viewpoints, '
+          f'{time.monotonic() - t_start:.0f} s', flush=True)
+
+
+if __name__ == '__main__':
+    main()

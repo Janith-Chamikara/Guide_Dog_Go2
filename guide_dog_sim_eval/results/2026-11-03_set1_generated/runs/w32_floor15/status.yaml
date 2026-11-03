@@ -1,0 +1,12 @@
+world: w32_floor15
+world_dir: w32_floor15
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 194.7
+rtf: 0.651
+clouds: 1199

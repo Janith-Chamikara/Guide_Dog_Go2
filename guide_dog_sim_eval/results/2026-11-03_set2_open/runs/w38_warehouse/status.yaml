@@ -1,0 +1,12 @@
+world: w38_warehouse
+world_dir: w38_warehouse
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 129.5
+rtf: 0.997
+clouds: 1200

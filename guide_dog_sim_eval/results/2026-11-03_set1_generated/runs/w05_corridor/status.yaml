@@ -1,0 +1,12 @@
+world: w05_corridor
+world_dir: w05_corridor
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 128.8
+rtf: 0.999
+clouds: 1199

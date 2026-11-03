@@ -1,0 +1,76 @@
+world: w00_open_office
+index: 0
+family: open_office
+seed: 286767820
+duration: 120.0
+factors:
+  robot_mode: static
+  density: low
+  loc_error: high
+  map_change: many
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 0.22
+  start:
+  - 4.95
+  - 7.25
+  - 3.0927
+people:
+- name: person_01
+  role: stop_go
+  group: -1
+  height: 1.557
+  max_speed: 1.03
+- name: person_02
+  role: group
+  group: 1
+  height: 1.533
+  max_speed: 0.94
+- name: person_03
+  role: group
+  group: 1
+  height: 1.691
+  max_speed: 11.0
+counts:
+  people: 3
+  roles:
+    stop_go: 1
+    group: 2
+  objects: 54
+  unmapped_objects: 18
+  person_like_distractors: 5
+  moved_furniture: 2
+  walkable_area_m2: 126.3
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 286767821
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 17.769956355120456
+- 13.351487143041147
+attrs: {}

@@ -1,0 +1,86 @@
+world: w30_classroom
+index: 30
+family: classroom
+seed: 1772578263
+duration: 120.0
+factors:
+  robot_mode: static
+  density: low
+  loc_error: none
+  map_change: some
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 4.47
+  start:
+  - 2.95
+  - 8.35
+  - -0.9199
+people:
+- name: person_01
+  role: seated
+  group: -1
+  height: 1.757
+  max_speed: 0.0
+- name: person_02
+  role: group
+  group: 1
+  height: 1.599
+  max_speed: 1.21
+- name: person_03
+  role: group
+  group: 1
+  height: 1.764
+  max_speed: 10.98
+counts:
+  people: 3
+  roles:
+    seated: 1
+    group: 2
+  objects: 45
+  unmapped_objects: 20
+  person_like_distractors: 10
+  moved_furniture: 1
+  walkable_area_m2: 52.6
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 20 viewpoints)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1772578264
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"AdjTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Fridge" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 20
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 12.260031148944835
+- 10.239552183078576
+attrs: {}

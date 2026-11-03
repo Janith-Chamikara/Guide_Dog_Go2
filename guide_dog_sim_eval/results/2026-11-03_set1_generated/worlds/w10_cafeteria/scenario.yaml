@@ -1,0 +1,109 @@
+world: w10_cafeteria
+index: 10
+family: cafeteria
+seed: 775206813
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: high
+  loc_error: low
+  map_change: some
+robot:
+  mode: patrol
+  speed: 0.294
+  pitch_bias_deg: 4.9
+  start:
+  - 2.55
+  - 12.75
+  - 1.5416
+people:
+- name: person_01
+  role: seated
+  group: -1
+  height: 1.573
+  max_speed: 0.0
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.589
+  max_speed: 0.27
+- name: person_03
+  role: seated
+  group: -1
+  height: 1.846
+  max_speed: 0.0
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.532
+  max_speed: 0.31
+- name: person_05
+  role: seated
+  group: -1
+  height: 1.726
+  max_speed: 0.0
+- name: person_06
+  role: crosser
+  group: -1
+  height: 1.734
+  max_speed: 1.23
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.741
+  max_speed: 1.26
+- name: person_08
+  role: crosser
+  group: -1
+  height: 1.634
+  max_speed: 0.67
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.74
+  max_speed: 0.76
+counts:
+  people: 9
+  roles:
+    seated: 3
+    stander: 2
+    crosser: 2
+    walker: 1
+    stop_go: 1
+  objects: 99
+  unmapped_objects: 57
+  person_like_distractors: 1
+  moved_furniture: 4
+  walkable_area_m2: 138.2
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 775206814
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 21.147336736726658
+- 14.373460313065634
+attrs: {}

@@ -1,0 +1,159 @@
+world: w15_bld_willow_garage
+index: 15
+family: bld_willow_garage
+seed: 163312965
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: medium
+  loc_error: medium
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 0.86
+  start:
+  - 26.65
+  - -2.15
+  - 1.8888
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.722
+  max_speed: 0.26
+- name: person_02
+  role: crosser
+  group: -1
+  height: 1.737
+  max_speed: 1.39
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.715
+  max_speed: 1.23
+- name: person_04
+  role: crosser
+  group: -1
+  height: 1.503
+  max_speed: 1.48
+- name: person_05
+  role: crosser
+  group: -1
+  height: 1.689
+  max_speed: 1.19
+- name: person_06
+  role: stop_go
+  group: -1
+  height: 1.565
+  max_speed: 1.43
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.753
+  max_speed: 1.2
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.692
+  max_speed: 1.34
+- name: person_09
+  role: crosser
+  group: -1
+  height: 1.841
+  max_speed: 1.14
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.703
+  max_speed: 1.04
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.701
+  max_speed: 0.98
+- name: person_12
+  role: walker
+  group: -1
+  height: 1.76
+  max_speed: 1.53
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.857
+  max_speed: 1.17
+- name: person_14
+  role: walker
+  group: -1
+  height: 1.798
+  max_speed: 0.82
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.715
+  max_speed: 0.92
+- name: person_16
+  role: crosser
+  group: -1
+  height: 1.686
+  max_speed: 1.2
+- name: person_17
+  role: crosser
+  group: -1
+  height: 1.79
+  max_speed: 1.47
+- name: person_18
+  role: walker
+  group: -1
+  height: 1.683
+  max_speed: 0.93
+counts:
+  people: 18
+  roles:
+    stander: 1
+    crosser: 7
+    walker: 7
+    stop_go: 3
+  objects: 8
+  unmapped_objects: 8
+  person_like_distractors: 5
+  moved_furniture: 0
+  walkable_area_m2: 1609.4
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 163312966
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Willow Garage office floor: CC0-1.0. Willow Garage model, Open Robotics, Gazebo
+  Fuel (CC0)'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 2
+  map_mode: lidar
+resource_paths:
+- buildings/willow_garage/models
+map_bounds:
+- -20.1
+- -24.7
+- 37.4
+- 20.8
+attrs:
+  seed_xy: (0.0, 0.0)

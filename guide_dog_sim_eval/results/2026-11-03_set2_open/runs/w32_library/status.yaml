@@ -1,0 +1,12 @@
+world: w32_library
+world_dir: w32_library
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 128.8
+rtf: 0.998
+clouds: 1199

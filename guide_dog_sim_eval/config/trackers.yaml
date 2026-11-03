@@ -1,0 +1,34 @@
+# Tracker variants run side by side on the same simulated clouds (one
+# lidar_tracker node each, named trk_<variant>). Each is the installed
+# guide_dog_tracking config/lidar_tracker.yaml with these overrides.
+#
+# run_sim / run_batch run the variants in `default` unless --configs is given.
+default: [full, no_split, no_still, no_map_match]
+
+variants:
+  # The method as on branch fix/occlusions
+  full: {}
+
+  # Ablation: no cutting of merged clusters (step 3b) and no still footprints
+  no_split:
+    split_merged: false
+    split_still_footprint: false
+
+  # Ablation: no still mode (static objects' tracks keep the normal motion
+  # model and gate), so no still footprints either
+  no_still:
+    track_still_time: 1.0e9
+    split_still_footprint: false
+
+  # Ablation: no map match; AMCL's (perturbed) pose used as is, foreground
+  # always on
+  no_map_match:
+    map_match: false
+
+  # Ablation: points in a person's shadow update the moving flag too
+  no_occlusion_rule:
+    track_moving_skip_occluded: false
+
+  # Ablation: no velocity fading while a track coasts
+  no_fade:
+    track_velocity_decay_time: 1.0e9

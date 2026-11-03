@@ -1,0 +1,12 @@
+world: w01_bld_aws_hospital
+world_dir: w01_bld_aws_hospital
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 132.4
+rtf: 0.976
+clouds: 1200

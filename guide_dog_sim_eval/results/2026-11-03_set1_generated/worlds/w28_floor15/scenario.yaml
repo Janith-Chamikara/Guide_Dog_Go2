@@ -1,0 +1,156 @@
+world: w28_floor15
+index: 28
+family: floor15
+seed: 1989104851
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: medium
+  loc_error: medium
+  map_change: none
+robot:
+  mode: guide
+  speed: 0.3
+  pitch_bias_deg: -0.34
+  start:
+  - -22.962
+  - 6.542
+  - -2.8627
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.647
+  max_speed: 0.31
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.765
+  max_speed: 0.26
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.687
+  max_speed: 0.24
+- name: person_04
+  role: follower
+  group: -1
+  height: 1.645
+  max_speed: 0.3
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.619
+  max_speed: 1.21
+- name: person_06
+  role: stop_go
+  group: -1
+  height: 1.716
+  max_speed: 0.94
+- name: person_07
+  role: group
+  group: 1
+  height: 1.583
+  max_speed: 1.05
+- name: person_08
+  role: group
+  group: 1
+  height: 1.721
+  max_speed: 10.99
+- name: person_09
+  role: group
+  group: 1
+  height: 1.672
+  max_speed: 21.99
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.806
+  max_speed: 1.4
+- name: person_11
+  role: stop_go
+  group: -1
+  height: 1.629
+  max_speed: 0.67
+- name: person_12
+  role: walker
+  group: -1
+  height: 1.799
+  max_speed: 1.27
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.746
+  max_speed: 1.27
+- name: person_14
+  role: walker
+  group: -1
+  height: 1.859
+  max_speed: 0.72
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.617
+  max_speed: 1.19
+- name: person_16
+  role: stop_go
+  group: -1
+  height: 1.755
+  max_speed: 0.92
+- name: person_17
+  role: stop_go
+  group: -1
+  height: 1.646
+  max_speed: 1.15
+- name: person_18
+  role: stop_go
+  group: -1
+  height: 1.73
+  max_speed: 0.84
+counts:
+  people: 18
+  roles:
+    stander: 3
+    follower: 1
+    stop_go: 6
+    group: 3
+    walker: 3
+    crosser: 2
+  objects: 13
+  unmapped_objects: 11
+  person_like_distractors: 4
+  moved_furniture: 0
+  walkable_area_m2: 531.1
+map:
+  file: map.yaml
+  source: floor_15.yaml
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 1989104852
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942
+attrs:
+  map_boxes: 2442

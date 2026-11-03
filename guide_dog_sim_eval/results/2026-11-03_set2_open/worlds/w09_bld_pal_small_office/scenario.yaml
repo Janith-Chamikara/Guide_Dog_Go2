@@ -1,0 +1,86 @@
+world: w09_bld_pal_small_office
+index: 9
+family: bld_pal_small_office
+seed: 1903909128
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: low
+  loc_error: high
+  map_change: none
+robot:
+  mode: patrol
+  speed: 0.261
+  pitch_bias_deg: -0.76
+  start:
+  - 1.05
+  - -1.15
+  - 0.4643
+people:
+- name: person_01
+  role: stop_go
+  group: -1
+  height: 1.665
+  max_speed: 1.09
+- name: person_02
+  role: crosser
+  group: -1
+  height: 1.71
+  max_speed: 1.47
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.559
+  max_speed: 1.24
+counts:
+  people: 3
+  roles:
+    stop_go: 1
+    crosser: 1
+    walker: 1
+  objects: 9
+  unmapped_objects: 9
+  person_like_distractors: 7
+  moved_furniture: 0
+  walkable_area_m2: 88.5
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 1903909129
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'PAL Robotics small office: Apache-2.0. small_office world from pal_gazebo_worlds,
+  PAL Robotics (Apache-2.0)'
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 3
+  map_mode: lidar
+resource_paths:
+- buildings/pal_small_office/wrapper
+- buildings/pal_worlds_src/repo/models
+map_bounds:
+- -5.8
+- -13.8
+- 5.8
+- 2.8
+attrs:
+  seed_xy: (0.0, 0.0)

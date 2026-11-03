@@ -1,0 +1,12 @@
+world: w37_depot
+world_dir: w37_depot
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 131.3
+rtf: 0.975
+clouds: 1200

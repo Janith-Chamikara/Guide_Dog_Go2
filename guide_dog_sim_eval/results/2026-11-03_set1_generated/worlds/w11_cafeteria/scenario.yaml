@@ -1,0 +1,76 @@
+world: w11_cafeteria
+index: 11
+family: cafeteria
+seed: 1349366758
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: low
+  loc_error: none
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 3.76
+  start:
+  - 12.25
+  - 2.25
+  - 0.7562
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.583
+  max_speed: 0.3
+- name: person_02
+  role: walker
+  group: -1
+  height: 1.656
+  max_speed: 1.14
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.807
+  max_speed: 1.16
+counts:
+  people: 3
+  roles:
+    stander: 1
+    walker: 2
+  objects: 93
+  unmapped_objects: 56
+  person_like_distractors: 2
+  moved_furniture: 0
+  walkable_area_m2: 98.4
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1349366759
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 18.33892399881168
+- 13.09539930968484
+attrs: {}

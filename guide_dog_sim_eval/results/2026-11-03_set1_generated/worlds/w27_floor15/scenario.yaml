@@ -1,0 +1,154 @@
+world: w27_floor15
+index: 27
+family: floor15
+seed: 180194040
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: high
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 3.34
+  start:
+  - -7.762
+  - -16.558
+  - 2.5067
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.754
+  max_speed: 0.32
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.682
+  max_speed: 0.3
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.632
+  max_speed: 0.28
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.593
+  max_speed: 0.31
+- name: person_05
+  role: stander
+  group: -1
+  height: 1.732
+  max_speed: 0.28
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.835
+  max_speed: 1.2
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.59
+  max_speed: 0.9
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.783
+  max_speed: 1.34
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.66
+  max_speed: 1.32
+- name: person_10
+  role: crosser
+  group: -1
+  height: 1.851
+  max_speed: 1.15
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.77
+  max_speed: 1.29
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.659
+  max_speed: 0.96
+- name: person_13
+  role: walker
+  group: -1
+  height: 1.602
+  max_speed: 1.14
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.693
+  max_speed: 0.72
+- name: person_15
+  role: stop_go
+  group: -1
+  height: 1.684
+  max_speed: 1.2
+- name: person_16
+  role: crosser
+  group: -1
+  height: 1.799
+  max_speed: 1.01
+- name: person_17
+  role: walker
+  group: -1
+  height: 1.714
+  max_speed: 0.88
+- name: person_18
+  role: crosser
+  group: -1
+  height: 1.675
+  max_speed: 1.35
+counts:
+  people: 18
+  roles:
+    stander: 5
+    walker: 5
+    stop_go: 2
+    crosser: 6
+  objects: 21
+  unmapped_objects: 19
+  person_like_distractors: 10
+  moved_furniture: 0
+  walkable_area_m2: 522.3
+map:
+  file: map.yaml
+  source: floor_15.yaml
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 180194041
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942
+attrs:
+  map_boxes: 2442

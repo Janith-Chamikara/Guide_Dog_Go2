@@ -1,0 +1,63 @@
+# owner|models|name|version|dirname  (fetched with _tools/fuel_get.py --batch)
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|AdjTable|4|AdjTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|AnesthesiaMachine|2|AnesthesiaMachine
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|BMWCart|2|BMWCart
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|BPCart|2|BPCart
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|BedTable|2|BedTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|BedsideTable|2|BedsideTable
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|BloodPressureMonitor|2|BloodPressureMonitor
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|CGMClassic|4|CGMClassic
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Chair|3|Chair
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Drawer|2|Drawer
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|IVStand|2|IVStand
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|InstrumentCart1|2|InstrumentCart1
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|InstrumentCart2|2|InstrumentCart2
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|KitchenSink|2|KitchenSink
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MetalCabinet|2|MetalCabinet
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|MopCart3|2|MopCart3
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|OfficeChairBlack|2|OfficeChairBlack
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|ParkingTrolleyMax|3|ParkingTrolleyMax
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|ParkingTrolleyMin|3|ParkingTrolleyMin
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|PotatoChipChair|3|PotatoChipChair
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Shower|2|Shower
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|StorageRack|2|StorageRack
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|StorageRackCoverOpen|2|StorageRackCoverOpen
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|StorageRackCovered|2|StorageRackCovered
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|SurgicalTrolley|2|SurgicalTrolley
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|SurgicalTrolleyMed|2|SurgicalTrolleyMed
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|Toilet|2|Toilet
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|TrolleyBed|3|TrolleyBed
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|VendingMachine|3|VendingMachine
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|WhiteChipChair|3|WhiteChipChair
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|XRayMachine|2|XRayMachine

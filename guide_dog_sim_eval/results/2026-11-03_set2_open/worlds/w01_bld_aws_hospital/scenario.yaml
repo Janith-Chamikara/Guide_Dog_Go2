@@ -1,0 +1,166 @@
+world: w01_bld_aws_hospital
+index: 1
+family: bld_aws_hospital
+seed: 205591677
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: medium
+  loc_error: medium
+  map_change: none
+robot:
+  mode: patrol
+  speed: 0.272
+  pitch_bias_deg: 0.18
+  start:
+  - -2.25
+  - 11.95
+  - 2.1973
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.711
+  max_speed: 0.34
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.551
+  max_speed: 0.31
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.781
+  max_speed: 0.29
+- name: person_04
+  role: stop_go
+  group: -1
+  height: 1.662
+  max_speed: 0.69
+- name: person_05
+  role: group
+  group: 1
+  height: 1.577
+  max_speed: 1.15
+- name: person_06
+  role: group
+  group: 1
+  height: 1.573
+  max_speed: 11.0
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.692
+  max_speed: 1.03
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.622
+  max_speed: 1.1
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.529
+  max_speed: 1.51
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.777
+  max_speed: 1.38
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.676
+  max_speed: 1.37
+- name: person_12
+  role: walker
+  group: -1
+  height: 1.593
+  max_speed: 1.31
+- name: person_13
+  role: group
+  group: 2
+  height: 1.639
+  max_speed: 0.99
+- name: person_14
+  role: group
+  group: 2
+  height: 1.624
+  max_speed: 1.85
+- name: person_15
+  role: group
+  group: 2
+  height: 1.603
+  max_speed: 0.94
+- name: person_16
+  role: walker
+  group: -1
+  height: 1.686
+  max_speed: 1.01
+- name: person_17
+  role: walker
+  group: -1
+  height: 1.653
+  max_speed: 1.4
+- name: person_18
+  role: crosser
+  group: -1
+  height: 1.644
+  max_speed: 1.61
+counts:
+  people: 18
+  roles:
+    stander: 3
+    stop_go: 2
+    group: 5
+    walker: 7
+    crosser: 1
+  objects: 3
+  unmapped_objects: 3
+  person_like_distractors: 1
+  moved_furniture: 0
+  walkable_area_m2: 783.0
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 205591678
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'AWS RoboMaker hospital (ground floor): MIT-0 (world, AWS models) + CC-BY-4.0 (31
+  OpenRobotics Fuel models). AWS RoboMaker Hospital World, Copyright Amazon.com, Inc.
+  or its affiliates (MIT-0); hospital furniture models by Open Robotics, Gazebo Fuel
+  (CC-BY 4.0)'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+style:
+  fuel_models: 2
+  map_mode: lidar
+resource_paths:
+- buildings/aws_hospital/wrapper
+- buildings/aws_hospital/repo/models
+- buildings/aws_hospital/fuel_models
+map_bounds:
+- -13.4
+- -29.2
+- 13.3
+- 22.9
+attrs:
+  seed_xy: (0.0, 13.0)

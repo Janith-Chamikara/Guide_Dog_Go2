@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Run every world of a generated set, several at a time, then aggregate.
+
+  ros2 run guide_dog_sim_eval run_batch --worlds WORLDS_DIR [--results DIR] [--jobs 4]
+                                        [--configs full,no_split] [--only w03,w12] [--force]
+
+Each parallel run gets its own ROS domain (domain_base + slot) and Gazebo
+partition. Worlds with a successful status.yaml are skipped unless --force,
+so an interrupted batch continues where it stopped. On a GPU server, jobs
+can be a few per GPU; on a laptop with integrated graphics use --jobs 1.
+"""
+
+import argparse
+import glob
+import os
+import queue
+import subprocess
+import sys
+import threading
+import time
+
+import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--worlds', required=True)
+    ap.add_argument('--results', default='sim_eval/results')
+    ap.add_argument('--jobs', type=int, default=1)
+    ap.add_argument('--configs')
+    ap.add_argument('--only', help='comma-separated world names or prefixes (w03,w12)')
+    ap.add_argument('--families', help='comma-separated families')
+    ap.add_argument('--force', action='store_true', help='rerun worlds that already succeeded')
+    ap.add_argument('--duration', type=float)
+    ap.add_argument('--domain-base', type=int, default=20)
+    ap.add_argument('--bag', action='store_true')
+    ap.add_argument('--loc-error', help='none/low/medium/high for every world, or "sweep": each world at all four '
+                    '(a controlled comparison; use its own --results folder)')
+    a = ap.parse_args()
+
+    worlds_dir = os.path.abspath(os.path.expanduser(a.worlds))
+    results = os.path.abspath(os.path.expanduser(a.results))
+    worlds = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(worlds_dir, '*', 'scenario.yaml')))
+    if a.only:
+        pre = a.only.split(',')
+        worlds = [w for w in worlds if any(os.path.basename(w).startswith(p) for p in pre)]
+    if a.families:
+        fams = set(a.families.split(','))
+        worlds = [w for w in worlds if os.path.basename(w).split('_', 1)[1] in fams]
+    levels = ['none', 'low', 'medium', 'high'] if a.loc_error == 'sweep' else [a.loc_error]
+    todo = []
+    for w in worlds:
+        for lv in levels:
+            name = os.path.basename(w) + (f'__loc-{lv}' if lv else '')
+            st = os.path.join(results, name, 'status.yaml')
+            if not a.force and os.path.exists(st):
+                with open(st) as f:
+                    if (yaml.safe_load(f) or {}).get('ok'):
+                        continue
+            todo.append((w, lv))
+    print(f'{len(todo)} of {len(worlds)} worlds to run, {a.jobs} at a time', flush=True)
+
+    q = queue.Queue()
+    for item in todo:
+        q.put(item)
+    done = []
+    lock = threading.Lock()
+
+    def worker(slot):
+        while True:
+            try:
+                w, lv = q.get_nowait()
+            except queue.Empty:
+                return
+            cmd = ['ros2', 'run', 'guide_dog_sim_eval', 'run_sim', w, '--results', results,
+                   '--domain', str(a.domain_base + slot)]
+            if a.configs:
+                cmd += ['--configs', a.configs]
+            if a.duration:
+                cmd += ['--duration', str(a.duration)]
+            if a.bag:
+                cmd += ['--bag']
+            if lv:
+                cmd += ['--loc-error', lv]
+            t = time.monotonic()
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            with lock:
+                done.append((os.path.basename(w) + (f'__loc-{lv}' if lv else ''), r.returncode == 0))
+                tail = [ln for ln in r.stdout.splitlines() if ln.startswith('[')][-6:]
+                print(f'--- {done[-1][0]} ({len(done)}/{len(todo)}, {time.monotonic() - t:.0f} s, '
+                      f'slot {slot})', flush=True)
+                for ln in tail:
+                    print('   ', ln, flush=True)
+                if r.returncode != 0 and r.stderr.strip():
+                    print('    stderr:', r.stderr.strip().splitlines()[-1], flush=True)
+
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(max(1, a.jobs))]
+    for i, th in enumerate(threads):
+        th.start()
+        time.sleep(3.0 if i < len(threads) - 1 else 0)  # stagger the Gazebo starts
+    for th in threads:
+        th.join()
+    failed = [w for w, ok in done if not ok]
+    print(f'Finished: {len(done) - len(failed)} ok, {len(failed)} failed {failed if failed else ""}')
+    from guide_dog_sim_eval.aggregate import aggregate
+    try:
+        print('Summary:', aggregate(results))
+    except SystemExit as e:
+        print(e)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,12 @@
+world: w10_bld_rmf_airport_terminal
+world_dir: w10_bld_rmf_airport_terminal
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 131.6
+rtf: 0.97
+clouds: 1200

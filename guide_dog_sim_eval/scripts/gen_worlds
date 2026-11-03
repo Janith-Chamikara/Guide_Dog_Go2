@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Generate the randomized evaluation worlds (Gazebo Harmonic, ROS 2 Jazzy).
+
+  ros2 run guide_dog_sim_eval gen_worlds --out ~/sim_eval/worlds
+  ros2 run guide_dog_sim_eval gen_worlds --out DIR --families lobby,corridor --count 6
+
+Default set: 38 worlds (9 generated families x 3, the real floor_15 x 6, the
+Fuel Depot x 5); --include-nc adds the Nav2 Warehouse x 3 (CC-BY-NC-ND).
+Factors (robot motion, people density, localization error, map changes) are
+balanced over the set. The same --seed gives the same worlds.
+"""
+
+import argparse
+import multiprocessing
+import os
+import subprocess
+import sys
+import time
+
+import numpy as np
+import yaml
+
+
+def _share(pkg):
+    try:
+        from ament_index_python.packages import get_package_share_directory
+        return get_package_share_directory(pkg)
+    except Exception:
+        return None
+
+
+def _job(args):
+    out, index, family, seed, factors, duration, data_dir, nav2_maps, maps_dir, extra = args
+    from guide_dog_sim_eval.generate import generate
+    t = time.time()
+    try:
+        sc = generate(out, index, family, seed, factors, duration, data_dir, nav2_maps, maps_dir, **extra)
+    except Exception as e:  # keep the other worlds going
+        return index, family, None, f'{type(e).__name__}: {e}', time.time() - t
+    return index, family, sc, None, time.time() - t
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--out', default='sim_eval/worlds', help='output folder (default %(default)s)')
+    ap.add_argument('--seed', type=int, help='default 2026 (default set) or 2027 (open set)')
+    ap.add_argument('--duration', type=float, default=120.0, help='simulated seconds per world')
+    ap.add_argument('--families', help='comma-separated families instead of the default set '
+                    '(open_office, corridor, lobby, cafeteria, warehouse, classroom, lab, library, '
+                    'retail, floor15, depot, nav2_warehouse)')
+    ap.add_argument('--count', type=int, help='number of worlds (cycles through the families)')
+    ap.add_argument('--include-nc', action='store_true',
+                    help='add the Nav2 Warehouse (CC-BY-NC-ND: review the licence before publishing)')
+    ap.add_argument('--only', help='comma-separated world indices to (re)generate')
+    ap.add_argument('--jobs', type=int, default=max(1, min(8, os.cpu_count() or 1)))
+    ap.add_argument('--set', choices=['default', 'open'], default='default',
+                    help='open: one world per open building in the manifest, then generated layouts furnished '
+                    'with free Fuel models, up to --count (default 40), each unique')
+    ap.add_argument('--manifest', help='open buildings (default: config/open_buildings.yaml)')
+    ap.add_argument('--catalog', help='Fuel furniture catalogue (default: config/fuel_furniture.yaml)')
+    ap.add_argument('--assets', help='assets root (default: $GUIDE_DOG_SIM_ASSETS or ~/sim_eval/assets)')
+    ap.add_argument('--map-jobs', type=int, default=2, help='Gazebo instances building maps at once')
+    a = ap.parse_args()
+    a.seed = a.seed if a.seed is not None else (2027 if a.set == 'open' else 2026)
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, '..'))  # running from the source tree
+    from guide_dog_sim_eval.generate import assign_factors, default_plan
+
+    share = _share('guide_dog_sim_eval') or os.path.join(here, '..')
+    data_dir = os.path.join(share, 'data')
+    nav2 = _share('nav2_bringup')
+    nav2_maps = os.path.join(nav2, 'maps') if nav2 else None
+
+    from guide_dog_sim_eval import buildings as B
+    from guide_dog_sim_eval import furniture as F
+    from guide_dog_sim_eval.layouts import GENERATED
+    extra = dict(map_mode='raster')
+    buildings = {}
+    if a.set == 'open':
+        manifest = a.manifest or os.path.join(share, 'config', 'open_buildings.yaml')
+        buildings = {k: v for k, v in B.load(manifest, a.assets).items()
+                     if (v.get('verified') or {}).get('loads', True) and not v.get('spare')}
+        catalog = F.load_catalog(a.catalog or os.path.join(share, 'config', 'fuel_furniture.yaml'))
+        count = a.count or 40
+        fams = a.families.split(',') if a.families else list(GENERATED)
+        plan = ['bld_' + k for k in sorted(buildings)][:count]
+        plan += [fams[i % len(fams)] for i in range(count - len(plan))]
+        extra = dict(map_mode='lidar', catalog=catalog, buildings=buildings)
+        print(f'Open set: {len(buildings)} buildings, {count - len(buildings)} generated layouts with '
+              f'{sum(len(v) for v in catalog.values())} Fuel models', flush=True)
+    else:
+        plan = a.families.split(',') if a.families else default_plan(a.include_nc)
+        if a.count:
+            plan = [plan[i % len(plan)] for i in range(a.count)]
+    out = os.path.abspath(os.path.expanduser(a.out))
+    maps_dir = os.path.join(out, '_maps')
+    # Open buildings are explored once (cached); one that fails is replaced
+    # by a generated layout
+    for name in sorted(buildings):
+        if f'bld_{name}' in plan and not os.path.exists(os.path.join(maps_dir, name, 'map.yaml')):
+            print(f'Exploring {name} with the simulated LiDAR (once)...', flush=True)
+            cmd = ['ros2', 'run', 'guide_dog_sim_eval', 'build_map', '--building', name, '--out', maps_dir]
+            cmd += ['--manifest', manifest] + (['--assets', a.assets] if a.assets else [])
+            if subprocess.run(cmd).returncode != 0:
+                i = plan.index(f'bld_{name}')
+                plan[i] = fams[i % len(fams)]
+                print(f'build_map {name} failed: replaced by a generated {plan[i]}', file=sys.stderr)
+    if nav2_maps is None and any(f in ('depot', 'nav2_warehouse') for f in plan):
+        print('nav2_bringup not found: skipping depot / nav2_warehouse worlds', file=sys.stderr)
+        plan = [f for f in plan if f not in ('depot', 'nav2_warehouse')]
+    rng = np.random.default_rng(a.seed)
+    factors = assign_factors(len(plan), rng)
+    seeds = rng.integers(0, 2**31 - 1, len(plan))
+    only = {int(i) for i in a.only.split(',')} if a.only else None
+
+    os.makedirs(out, exist_ok=True)
+    # Fuel buildings get their map from the simulated LiDAR (once; cached)
+    for fam in sorted({f for f in plan if f in ('depot', 'nav2_warehouse')}):
+        if not os.path.exists(os.path.join(maps_dir, fam, 'map.yaml')):
+            print(f'Building the {fam} map with the simulated LiDAR (once)...', flush=True)
+            r = subprocess.run(['ros2', 'run', 'guide_dog_sim_eval', 'build_map', fam, '--out', maps_dir])
+            if r.returncode != 0:
+                print(f'build_map {fam} failed: its worlds use the Nav2 map (poor match)', file=sys.stderr)
+    jobs = [(out, i, fam, int(seeds[i]), factors[i], a.duration, data_dir, nav2_maps, maps_dir, extra)
+            for i, fam in enumerate(plan) if only is None or i in only]
+    print(f'Generating {len(jobs)} worlds in {out} with {a.jobs} jobs')
+    results = []
+    with multiprocessing.Pool(a.jobs) as pool:
+        for index, family, sc, err, dt in pool.imap_unordered(_job, jobs):
+            if err:
+                print(f'  w{index:02d}_{family}: FAILED ({err})', flush=True)
+            else:
+                f = sc['factors']
+                print(f'  {sc["world"]:22s} {dt:5.1f}s  {sc["counts"]["people"]:2d} people  '
+                      f'robot {f["robot_mode"]:7s} density {f["density"]:6s} loc {f["loc_error"]:6s} '
+                      f'map change {f["map_change"]}', flush=True)
+                results.append(sc)
+
+    # Maps made with the simulated LiDAR for the generated layouts
+    pending = sorted(os.path.join(out, sc['world']) for sc in results if sc['style']['map_mode'] == 'lidar'
+                     and sc['map']['source'].startswith('pending'))
+    if pending:
+        print(f'Building {len(pending)} maps with the simulated LiDAR, {a.map_jobs} at a time...', flush=True)
+        running = []
+        for w in pending:
+            cmd = ['ros2', 'run', 'guide_dog_sim_eval', 'build_map', '--world-dir', w]
+            cmd += ['--assets', a.assets] if a.assets else []
+            running.append((w, subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+            while len([p for _, p in running if p.poll() is None]) >= a.map_jobs:
+                time.sleep(1.0)
+        for w, p in running:
+            outp = p.communicate()[0]
+            print(f'  {os.path.basename(w)}: {"ok" if p.returncode == 0 else "FAILED"} '
+                  f'{outp.strip().splitlines()[-1] if outp.strip() else ""}', flush=True)
+
+    index_path = os.path.join(out, 'index.yaml')
+    old = {}
+    if os.path.exists(index_path):
+        with open(index_path) as fh:
+            old = {w['world']: w for w in (yaml.safe_load(fh) or {}).get('worlds', [])}
+    for sc in results:
+        old[sc['world']] = dict(world=sc['world'], family=sc['family'], seed=sc['seed'],
+                                factors=sc['factors'], people=sc['counts']['people'],
+                                roles=sc['counts']['roles'])
+    with open(index_path, 'w') as fh:
+        yaml.safe_dump(dict(seed=a.seed, duration=a.duration,
+                            worlds=[old[k] for k in sorted(old)]), fh, sort_keys=False)
+    print(f'Wrote {index_path}')
+
+
+if __name__ == '__main__':
+    main()

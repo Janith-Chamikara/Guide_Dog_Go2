@@ -1,0 +1,86 @@
+world: w02_bld_aws_small_house
+index: 2
+family: bld_aws_small_house
+seed: 1155163462
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: low
+  loc_error: medium
+  map_change: none
+robot:
+  mode: guide
+  speed: 0.272
+  pitch_bias_deg: 2.74
+  start:
+  - -5.55
+  - -0.45
+  - 2.2846
+people:
+- name: person_01
+  role: follower
+  group: -1
+  height: 1.646
+  max_speed: 0.27
+- name: person_02
+  role: walker
+  group: -1
+  height: 1.693
+  max_speed: 1.18
+- name: person_03
+  role: stop_go
+  group: -1
+  height: 1.675
+  max_speed: 0.87
+counts:
+  people: 3
+  roles:
+    follower: 1
+    walker: 1
+    stop_go: 1
+  objects: 8
+  unmapped_objects: 8
+  person_like_distractors: 4
+  moved_furniture: 0
+  walkable_area_m2: 118.4
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 1155163463
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'AWS RoboMaker small house (residential): MIT-0. AWS RoboMaker Small House World,
+  Copyright Amazon.com, Inc. or its affiliates (MIT-0); Gazebo Harmonic port from
+  EasyNavigation easynav_playgrounds (Intelligent Robotics Lab, URJC)'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 3
+  map_mode: lidar
+resource_paths:
+- buildings/aws_small_house/wrapper
+- buildings/aws_small_house/repo/playground_kobuki/easynav_playground_kobuki_worlds/models
+map_bounds:
+- -10.3
+- -6.6
+- 10.2
+- 6.5
+attrs:
+  seed_xy: (4.6, -1.9)

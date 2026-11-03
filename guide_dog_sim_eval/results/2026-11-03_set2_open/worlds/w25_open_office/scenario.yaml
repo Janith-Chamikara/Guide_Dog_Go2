@@ -1,0 +1,168 @@
+world: w25_open_office
+index: 25
+family: open_office
+seed: 405949566
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: high
+  loc_error: low
+  map_change: many
+robot:
+  mode: guide
+  speed: 0.258
+  pitch_bias_deg: 1.19
+  start:
+  - 17.65
+  - 11.35
+  - -1.8058
+people:
+- name: person_01
+  role: seated
+  group: -1
+  height: 1.69
+  max_speed: 0.0
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.74
+  max_speed: 0.26
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.697
+  max_speed: 0.35
+- name: person_04
+  role: follower
+  group: -1
+  height: 1.7
+  max_speed: 0.26
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.698
+  max_speed: 1.35
+- name: person_06
+  role: crosser
+  group: -1
+  height: 1.682
+  max_speed: 1.26
+- name: person_07
+  role: crosser
+  group: -1
+  height: 1.601
+  max_speed: 1.36
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.747
+  max_speed: 1.34
+- name: person_09
+  role: crosser
+  group: -1
+  height: 1.758
+  max_speed: 1.3
+- name: person_10
+  role: stop_go
+  group: -1
+  height: 1.892
+  max_speed: 0.9
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.755
+  max_speed: 1.37
+- name: person_12
+  role: stop_go
+  group: -1
+  height: 1.623
+  max_speed: 1.28
+- name: person_13
+  role: walker
+  group: -1
+  height: 1.702
+  max_speed: 1.29
+- name: person_14
+  role: stop_go
+  group: -1
+  height: 1.665
+  max_speed: 0.8
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.665
+  max_speed: 1.24
+- name: person_16
+  role: crosser
+  group: -1
+  height: 1.64
+  max_speed: 1.24
+counts:
+  people: 16
+  roles:
+    seated: 1
+    stander: 2
+    follower: 1
+    stop_go: 4
+    crosser: 5
+    walker: 3
+  objects: 108
+  unmapped_objects: 44
+  person_like_distractors: 14
+  moved_furniture: 2
+  walkable_area_m2: 244.0
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 70 viewpoints)
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 405949567
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"AdjTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTable" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"RecTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SmallCubicle" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Table" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VendingMachine" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WhiteCabinet" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_table" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 73
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 25.07949886667725
+- 17.426887872738586
+attrs: {}

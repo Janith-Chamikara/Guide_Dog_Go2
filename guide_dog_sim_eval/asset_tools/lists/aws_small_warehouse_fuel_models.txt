@@ -1,0 +1,25 @@
+# owner|models|name|version|dirname  (fetched with _tools/fuel_get.py --batch)
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_Bucket_01|3|aws_robomaker_warehouse_Bucket_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_ClutteringA_01|4|aws_robomaker_warehouse_ClutteringA_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_ClutteringC_01|4|aws_robomaker_warehouse_ClutteringC_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_ClutteringD_01|4|aws_robomaker_warehouse_ClutteringD_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_GroundB_01|4|aws_robomaker_warehouse_GroundB_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_Lamp_01|4|aws_robomaker_warehouse_Lamp_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_PalletJackB_01|4|aws_robomaker_warehouse_PalletJackB_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_ShelfD_01|4|aws_robomaker_warehouse_ShelfD_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_ShelfE_01|4|aws_robomaker_warehouse_ShelfE_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_ShelfF_01|4|aws_robomaker_warehouse_ShelfF_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_TrashCanC_01|4|aws_robomaker_warehouse_TrashCanC_01
+# Creative Commons Attribution 4.0 International
+OpenRobotics|models|aws_robomaker_warehouse_WallB_01|4|aws_robomaker_warehouse_WallB_01

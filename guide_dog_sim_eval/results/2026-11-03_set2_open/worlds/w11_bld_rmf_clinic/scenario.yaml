@@ -1,0 +1,163 @@
+world: w11_bld_rmf_clinic
+index: 11
+family: bld_rmf_clinic
+seed: 1136008089
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: high
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 0.29
+  start:
+  - 19.15
+  - -43.35
+  - -2.4336
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.601
+  max_speed: 0.25
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.725
+  max_speed: 0.33
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.635
+  max_speed: 0.29
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.764
+  max_speed: 0.26
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.689
+  max_speed: 1.16
+- name: person_06
+  role: crosser
+  group: -1
+  height: 1.68
+  max_speed: 1.18
+- name: person_07
+  role: group
+  group: 1
+  height: 1.769
+  max_speed: 1.23
+- name: person_08
+  role: group
+  group: 1
+  height: 1.756
+  max_speed: 11.0
+- name: person_09
+  role: group
+  group: 1
+  height: 1.721
+  max_speed: 21.99
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.75
+  max_speed: 1.43
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.678
+  max_speed: 0.89
+- name: person_12
+  role: stop_go
+  group: -1
+  height: 1.774
+  max_speed: 1.13
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.702
+  max_speed: 0.82
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.665
+  max_speed: 1.22
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.898
+  max_speed: 1.39
+- name: person_16
+  role: stop_go
+  group: -1
+  height: 1.761
+  max_speed: 1.22
+- name: person_17
+  role: walker
+  group: -1
+  height: 1.621
+  max_speed: 1.23
+- name: person_18
+  role: stop_go
+  group: -1
+  height: 1.95
+  max_speed: 1.2
+counts:
+  people: 18
+  roles:
+    stander: 4
+    walker: 4
+    crosser: 3
+    group: 3
+    stop_go: 4
+  objects: 5
+  unmapped_objects: 5
+  person_like_distractors: 4
+  moved_furniture: 0
+  walkable_area_m2: 1296.6
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 1136008090
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Open-RMF clinic (L1): Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics
+  Fuel models). clinic map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0); furniture
+  models by Open Robotics, Gazebo Fuel (CC-BY 4.0 / CC0)'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 3
+  map_mode: lidar
+resource_paths:
+- buildings/rmf_clinic/models
+- buildings/rmf_maps_src/fuel_models
+map_bounds:
+- 2.0
+- -46.7
+- 56.4
+- -4.7
+attrs:
+  seed_xy: (31.0, -21.9)

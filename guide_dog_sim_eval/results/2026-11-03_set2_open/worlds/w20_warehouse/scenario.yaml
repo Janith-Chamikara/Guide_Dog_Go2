@@ -1,0 +1,143 @@
+world: w20_warehouse
+index: 20
+family: warehouse
+seed: 1729439339
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: medium
+  loc_error: high
+  map_change: some
+robot:
+  mode: guide
+  speed: 0.295
+  pitch_bias_deg: 2.41
+  start:
+  - 12.15
+  - 17.55
+  - -1.1964
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.785
+  max_speed: 0.3
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.684
+  max_speed: 0.26
+- name: person_03
+  role: follower
+  group: -1
+  height: 1.653
+  max_speed: 0.3
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.798
+  max_speed: 0.91
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.61
+  max_speed: 1.4
+- name: person_06
+  role: stop_go
+  group: -1
+  height: 1.667
+  max_speed: 0.54
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.57
+  max_speed: 0.93
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.787
+  max_speed: 1.35
+- name: person_09
+  role: crosser
+  group: -1
+  height: 1.641
+  max_speed: 1.07
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.704
+  max_speed: 1.26
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.715
+  max_speed: 1.54
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.715
+  max_speed: 0.94
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.746
+  max_speed: 1.4
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.714
+  max_speed: 1.25
+counts:
+  people: 14
+  roles:
+    stander: 2
+    follower: 1
+    walker: 3
+    stop_go: 3
+    crosser: 5
+  objects: 29
+  unmapped_objects: 11
+  person_like_distractors: 0
+  moved_furniture: 0
+  walkable_area_m2: 338.4
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 88 viewpoints)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 1729439340
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Construction Barrel" by Cole Biesemeyer, Nate Koenig (Gazebo Fuel, OpenRobotics),
+  CC0 1.0'
+- "\"Euro pallet\" by G\xE9rald Lelong (Gazebo Fuel, OpenRobotics), CC0 1.0"
+- '"Large Crate" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"aws_robomaker_warehouse_Bucket_01" by OpenRobotics (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0'
+- "\"Euro_pallet_w_stacked_boxes\" by Juan Francisco Rasc\xF3n Crespo (Gazebo Fuel,\
+  \ jfrascon), CC BY 4.0"
+style:
+  fuel_models: 12
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 29.64058333672112
+- 20.502663356705174
+attrs: {}

@@ -1,0 +1,12 @@
+world: w20_warehouse
+world_dir: w20_warehouse
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 130.5
+rtf: 0.998
+clouds: 1200

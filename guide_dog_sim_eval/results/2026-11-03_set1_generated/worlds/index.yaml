@@ -1,0 +1,536 @@
+seed: 2026
+duration: 120.0
+worlds:
+- world: w00_open_office
+  family: open_office
+  seed: 286767820
+  factors:
+    robot_mode: static
+    density: low
+    loc_error: high
+    map_change: many
+  people: 3
+  roles:
+    stop_go: 1
+    group: 2
+- world: w01_open_office
+  family: open_office
+  seed: 865078301
+  factors:
+    robot_mode: static
+    density: low
+    loc_error: none
+    map_change: many
+  people: 3
+  roles:
+    group: 2
+    crosser: 1
+- world: w02_open_office
+  family: open_office
+  seed: 311758171
+  factors:
+    robot_mode: patrol
+    density: high
+    loc_error: low
+    map_change: many
+  people: 18
+  roles:
+    stander: 3
+    seated: 2
+    walker: 3
+    group: 2
+    stop_go: 3
+    crosser: 5
+- world: w03_corridor
+  family: corridor
+  seed: 1645050516
+  factors:
+    robot_mode: static
+    density: low
+    loc_error: medium
+    map_change: some
+  people: 7
+  roles:
+    stander: 2
+    walker: 3
+    stop_go: 1
+    crosser: 1
+- world: w04_corridor
+  family: corridor
+  seed: 718918620
+  factors:
+    robot_mode: guide
+    density: medium
+    loc_error: low
+    map_change: none
+  people: 9
+  roles:
+    stander: 3
+    seated: 1
+    follower: 1
+    walker: 1
+    stop_go: 2
+    crosser: 1
+- world: w05_corridor
+  family: corridor
+  seed: 145415481
+  factors:
+    robot_mode: patrol
+    density: low
+    loc_error: high
+    map_change: none
+  people: 5
+  roles:
+    stander: 1
+    seated: 1
+    stop_go: 1
+    group: 2
+- world: w06_lobby
+  family: lobby
+  seed: 610715048
+  factors:
+    robot_mode: static
+    density: low
+    loc_error: medium
+    map_change: none
+  people: 10
+  roles:
+    walker: 5
+    stop_go: 3
+    crosser: 2
+- world: w07_lobby
+  family: lobby
+  seed: 1303123959
+  factors:
+    robot_mode: guide
+    density: medium
+    loc_error: low
+    map_change: many
+  people: 10
+  roles:
+    stander: 1
+    follower: 1
+    walker: 5
+    stop_go: 1
+    crosser: 2
+- world: w08_lobby
+  family: lobby
+  seed: 1269530603
+  factors:
+    robot_mode: patrol
+    density: high
+    loc_error: low
+    map_change: many
+  people: 18
+  roles:
+    stander: 3
+    walker: 3
+    crosser: 9
+    stop_go: 3
+- world: w09_cafeteria
+  family: cafeteria
+  seed: 1840562470
+  factors:
+    robot_mode: rotate
+    density: high
+    loc_error: high
+    map_change: some
+  people: 11
+  roles:
+    seated: 1
+    stander: 2
+    walker: 4
+    crosser: 4
+- world: w10_cafeteria
+  family: cafeteria
+  seed: 775206813
+  factors:
+    robot_mode: patrol
+    density: high
+    loc_error: low
+    map_change: some
+  people: 9
+  roles:
+    seated: 3
+    stander: 2
+    crosser: 2
+    walker: 1
+    stop_go: 1
+- world: w11_cafeteria
+  family: cafeteria
+  seed: 1349366758
+  factors:
+    robot_mode: rotate
+    density: low
+    loc_error: none
+    map_change: none
+  people: 3
+  roles:
+    stander: 1
+    walker: 2
+- world: w12_warehouse
+  family: warehouse
+  seed: 2029113416
+  factors:
+    robot_mode: rotate
+    density: high
+    loc_error: medium
+    map_change: many
+  people: 16
+  roles:
+    stander: 3
+    stop_go: 3
+    group: 3
+    walker: 4
+    crosser: 3
+- world: w13_warehouse
+  family: warehouse
+  seed: 690067445
+  factors:
+    robot_mode: guide
+    density: high
+    loc_error: none
+    map_change: some
+  people: 18
+  roles:
+    stander: 2
+    follower: 1
+    walker: 7
+    stop_go: 3
+    group: 2
+    crosser: 3
+- world: w14_warehouse
+  family: warehouse
+  seed: 65072057
+  factors:
+    robot_mode: rotate
+    density: medium
+    loc_error: low
+    map_change: many
+  people: 16
+  roles:
+    stander: 2
+    walker: 2
+    stop_go: 9
+    crosser: 3
+- world: w15_classroom
+  family: classroom
+  seed: 1408311305
+  factors:
+    robot_mode: guide
+    density: medium
+    loc_error: none
+    map_change: some
+  people: 3
+  roles:
+    follower: 1
+    walker: 1
+    stop_go: 1
+- world: w16_classroom
+  family: classroom
+  seed: 1289773916
+  factors:
+    robot_mode: guide
+    density: high
+    loc_error: none
+    map_change: many
+  people: 5
+  roles:
+    follower: 1
+    walker: 2
+    crosser: 1
+    stop_go: 1
+- world: w17_classroom
+  family: classroom
+  seed: 726177699
+  factors:
+    robot_mode: patrol
+    density: low
+    loc_error: high
+    map_change: none
+  people: 3
+  roles:
+    stander: 1
+    crosser: 2
+- world: w18_lab
+  family: lab
+  seed: 1208571653
+  factors:
+    robot_mode: patrol
+    density: high
+    loc_error: none
+    map_change: none
+  people: 4
+  roles:
+    walker: 1
+    stop_go: 1
+    crosser: 2
+- world: w19_lab
+  family: lab
+  seed: 1435792079
+  factors:
+    robot_mode: static
+    density: high
+    loc_error: medium
+    map_change: some
+  people: 5
+  roles:
+    crosser: 2
+    stop_go: 1
+    walker: 2
+- world: w20_lab
+  family: lab
+  seed: 1757318578
+  factors:
+    robot_mode: patrol
+    density: low
+    loc_error: none
+    map_change: many
+  people: 3
+  roles:
+    walker: 2
+    crosser: 1
+- world: w21_library
+  family: library
+  seed: 275617502
+  factors:
+    robot_mode: static
+    density: low
+    loc_error: low
+    map_change: some
+  people: 3
+  roles:
+    walker: 1
+    stop_go: 1
+    crosser: 1
+- world: w22_library
+  family: library
+  seed: 1012231782
+  factors:
+    robot_mode: static
+    density: high
+    loc_error: low
+    map_change: some
+  people: 10
+  roles:
+    stander: 1
+    seated: 2
+    walker: 3
+    stop_go: 4
+- world: w23_library
+  family: library
+  seed: 601277691
+  factors:
+    robot_mode: rotate
+    density: medium
+    loc_error: medium
+    map_change: none
+  people: 6
+  roles:
+    group: 3
+    walker: 2
+    crosser: 1
+- world: w24_retail
+  family: retail
+  seed: 717069142
+  factors:
+    robot_mode: patrol
+    density: low
+    loc_error: none
+    map_change: some
+  people: 5
+  roles:
+    stander: 1
+    stop_go: 1
+    walker: 3
+- world: w25_retail
+  family: retail
+  seed: 70262181
+  factors:
+    robot_mode: rotate
+    density: high
+    loc_error: high
+    map_change: none
+  people: 14
+  roles:
+    stander: 6
+    walker: 4
+    stop_go: 2
+    crosser: 2
+- world: w26_retail
+  family: retail
+  seed: 906454604
+  factors:
+    robot_mode: patrol
+    density: medium
+    loc_error: medium
+    map_change: none
+  people: 11
+  roles:
+    stander: 4
+    walker: 4
+    crosser: 2
+    stop_go: 1
+- world: w27_floor15
+  family: floor15
+  seed: 180194040
+  factors:
+    robot_mode: rotate
+    density: high
+    loc_error: high
+    map_change: none
+  people: 18
+  roles:
+    stander: 5
+    walker: 5
+    stop_go: 2
+    crosser: 6
+- world: w28_floor15
+  family: floor15
+  seed: 1989104851
+  factors:
+    robot_mode: guide
+    density: medium
+    loc_error: medium
+    map_change: none
+  people: 18
+  roles:
+    stander: 3
+    follower: 1
+    stop_go: 6
+    group: 3
+    walker: 3
+    crosser: 2
+- world: w29_floor15
+  family: floor15
+  seed: 1191358685
+  factors:
+    robot_mode: rotate
+    density: medium
+    loc_error: high
+    map_change: none
+  people: 18
+  roles:
+    stander: 2
+    group: 2
+    crosser: 8
+    walker: 3
+    stop_go: 3
+- world: w30_floor15
+  family: floor15
+  seed: 904793335
+  factors:
+    robot_mode: guide
+    density: low
+    loc_error: medium
+    map_change: none
+  people: 12
+  roles:
+    stander: 2
+    follower: 1
+    walker: 6
+    stop_go: 2
+    crosser: 1
+- world: w31_floor15
+  family: floor15
+  seed: 497568141
+  factors:
+    robot_mode: static
+    density: medium
+    loc_error: high
+    map_change: none
+  people: 18
+  roles:
+    stander: 5
+    group: 2
+    stop_go: 6
+    crosser: 3
+    walker: 2
+- world: w32_floor15
+  family: floor15
+  seed: 2016728082
+  factors:
+    robot_mode: patrol
+    density: medium
+    loc_error: high
+    map_change: none
+  people: 18
+  roles:
+    stander: 3
+    crosser: 5
+    stop_go: 4
+    group: 3
+    walker: 3
+- world: w33_depot
+  family: depot
+  seed: 1108278916
+  factors:
+    robot_mode: static
+    density: medium
+    loc_error: low
+    map_change: none
+  people: 15
+  roles:
+    stander: 3
+    stop_go: 4
+    walker: 4
+    crosser: 4
+- world: w34_depot
+  family: depot
+  seed: 2117081320
+  factors:
+    robot_mode: guide
+    density: low
+    loc_error: low
+    map_change: none
+  people: 8
+  roles:
+    stander: 1
+    follower: 1
+    group: 5
+    stop_go: 1
+- world: w35_depot
+  family: depot
+  seed: 1416414785
+  factors:
+    robot_mode: rotate
+    density: medium
+    loc_error: medium
+    map_change: none
+  people: 13
+  roles:
+    stander: 2
+    stop_go: 3
+    group: 2
+    crosser: 3
+    walker: 3
+- world: w36_depot
+  family: depot
+  seed: 2133297284
+  factors:
+    robot_mode: guide
+    density: medium
+    loc_error: none
+    map_change: none
+  people: 14
+  roles:
+    stander: 2
+    follower: 1
+    group: 3
+    stop_go: 5
+    walker: 2
+    crosser: 1
+- world: w37_depot
+  family: depot
+  seed: 1892332909
+  factors:
+    robot_mode: static
+    density: low
+    loc_error: none
+    map_change: none
+  people: 7
+  roles:
+    stander: 1
+    group: 2
+    crosser: 2
+    walker: 2

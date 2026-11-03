@@ -1,0 +1,16 @@
+world: w30_floor15
+duration: 120.0
+sim_time_end: 120.0
+wall_time_s: 188.1
+rtf: 0.638
+clouds: 1199
+trackers:
+- trk_full
+- trk_no_split
+- trk_no_still
+- trk_no_map_match
+track_messages:
+  trk_full: 1197
+  trk_no_split: 1197
+  trk_no_still: 1197
+  trk_no_map_match: 1197

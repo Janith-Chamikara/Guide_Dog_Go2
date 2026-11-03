@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""Scenario node for one simulated run.
+
+- Publishes what the robot stack would: /map (latched), TF odom -> base_link
+  (the rig's true pose, odometry without drift), base_link -> hesai_lidar,
+  map -> odom with an AMCL-like error, and /amcl_pose. The error is AMCL's
+  pose minus the true pose, at the robot (x, y and yaw, slowly varying, from
+  scenario.yaml), so map -> odom = AMCL's pose * true pose^-1.
+- Waits until the trackers are up, then unpauses Gazebo.
+- Records, for every LiDAR cloud, the ground truth (each person's pose,
+  velocity and the number of LiDAR points on them) and every tracker's
+  tracks and candidates; writes them to out_dir when the run's time is up.
+- Publishes the ground truth as markers (/sim_eval/ground_truth) for RViz.
+
+Parameters: world_dir, out_dir, trackers (node names), duration (s, 0: the
+scenario's), tf_lookahead (s), loc_error (none/low/medium/high: overrides the
+scenario's level, for sweeps over the same world).
+"""
+
+import math
+import os
+import subprocess
+import sys
+import time
+
+import numpy as np
+import rclpy
+import yaml
+from builtin_interfaces.msg import Time as TimeMsg
+from geometry_msgs.msg import PoseArray, PoseWithCovarianceStamped, TransformStamped
+from nav_msgs.msg import OccupancyGrid
+from PIL import Image
+from rclpy.clock import Clock, ClockType
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
+from rosgraph_msgs.msg import Clock as ClockMsg
+from sensor_msgs.msg import PointCloud2
+from sensor_msgs_py import point_cloud2
+from tf2_msgs.msg import TFMessage
+from visualization_msgs.msg import Marker, MarkerArray
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from guide_dog_sim_eval import paths as P  # noqa: E402
+
+PERSON_RADIUS = 0.45  # m around a person's centre: LiDAR points counted as theirs
+TRACK_FIELDS = ('x', 'y', 'z', 'id', 'vx', 'vy', 'state', 'person', 'moving', 'still')
+
+
+def stamp_msg(t):
+    sec = int(math.floor(t))
+    return TimeMsg(sec=sec, nanosec=int(round((t - sec) * 1e9)) % 1000000000)
+
+
+def to_sec(stamp):
+    return stamp.sec + stamp.nanosec * 1e-9
+
+
+class SimEval(Node):
+    def __init__(self):
+        super().__init__('sim_eval')
+        self.declare_parameter('world_dir', '')
+        self.declare_parameter('out_dir', '')
+        self.declare_parameter('trackers', ['trk_full'])
+        self.declare_parameter('duration', 0.0)
+        self.declare_parameter('tf_lookahead', 0.3)
+        self.declare_parameter('unpause', True)
+        self.declare_parameter('loc_error', '')
+        self.world_dir = self.get_parameter('world_dir').value
+        self.out_dir = self.get_parameter('out_dir').value
+        self.trackers = list(self.get_parameter('trackers').value)
+        self.lookahead = float(self.get_parameter('tf_lookahead').value)
+        with open(os.path.join(self.world_dir, 'scenario.yaml')) as f:
+            self.sc = yaml.safe_load(f)
+        self.duration = float(self.get_parameter('duration').value) or float(self.sc['duration'])
+        self.paths = P.load(os.path.join(self.world_dir, 'paths.csv'))
+        self.robot = self.paths[P.ROBOT]
+        self.people = [p['name'] for p in self.sc['people']]
+        self.roles = {p['name']: p['role'] for p in self.sc['people']}
+        lidar = self.sc['lidar']
+        self.lidar_offset = np.array(lidar['base_to_lidar'], dtype=float)
+        self.lidar_frame = lidar['frame']
+
+        # map -> odom error (AMCL-like)
+        le = dict(self.sc['localization_error'])
+        self.loc_override = self.get_parameter('loc_error').value
+        if self.loc_override:
+            from guide_dog_sim_eval.generate import LOC_ERROR
+            le['std_xy'], le['std_yaw_deg'] = LOC_ERROR[self.loc_override]
+        rng = np.random.default_rng(le['seed'])
+        self.err_dt = 0.1
+        n = int((self.duration + 30.0) / self.err_dt)
+        tau = le['time_constant_s']
+        self.err = np.stack([P.ou_process(rng, le['std_xy'], tau, self.err_dt, n),
+                             P.ou_process(rng, le['std_xy'], tau, self.err_dt, n),
+                             P.ou_process(rng, math.radians(le['std_yaw_deg']), tau, self.err_dt, n)], axis=1)
+        self.err_std = (max(le['std_xy'], 0.02), math.radians(max(le['std_yaw_deg'], 0.5)))
+
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                             reliability=ReliabilityPolicy.RELIABLE)
+        self.map_pub = self.create_publisher(OccupancyGrid, '/map', latched)
+        self.tf_pub = self.create_publisher(TFMessage, '/tf', 100)
+        self.tf_static_pub = self.create_publisher(TFMessage, '/tf_static', latched)
+        self.amcl_pub = self.create_publisher(PoseWithCovarianceStamped, '/amcl_pose', latched)  # as AMCL
+        self.gt_pub = self.create_publisher(MarkerArray, '/sim_eval/ground_truth', 10)
+        self.publish_map()
+        self.publish_static_tf()
+
+        self.create_subscription(ClockMsg, '/clock', self.on_clock, 50)
+        # Best effort, like the trackers: a slow recorder must never hold
+        # back the bridge (with reliable delivery it slowed every subscriber)
+        self.create_subscription(PointCloud2, '/lidar_points', self.on_cloud, qos_profile_sensor_data)
+        self.tracks = {k: [] for k in self.trackers}
+        self.cands = {k: [] for k in self.trackers}
+        self.track_msgs = {k: 0 for k in self.trackers}
+        for k in self.trackers:
+            self.create_subscription(PointCloud2, f'/{k}/tracks', lambda m, k=k: self.on_tracks(k, m), 20)
+            self.create_subscription(PoseArray, f'/{k}/candidates', lambda m, k=k: self.on_cands(k, m), 20)
+
+        self.frames = []
+        self.gt_rows = []
+        self.last_tf = -1.0
+        self.last_amcl = -1.0
+        self.sim_t = 0.0
+        self.started_wall = None
+        self.t_wall0 = time.monotonic()
+        self.done = False
+        self.unpaused = not self.get_parameter('unpause').value
+        self.ready_since = None
+        self.wait_timer = self.create_timer(0.5, self.check_ready, clock=Clock(clock_type=ClockType.STEADY_TIME))
+        self.get_logger().info(
+            f'{self.sc["world"]}: {len(self.people)} people, robot {self.sc["robot"]["mode"]}, '
+            f'{self.duration:.0f} s, trackers {self.trackers}')
+
+    # ---------------------------------------------------------------- setup
+    def publish_map(self):
+        with open(os.path.join(self.world_dir, 'map.yaml')) as f:
+            info = yaml.safe_load(f)
+        img = np.array(Image.open(os.path.join(self.world_dir, info['image'])).convert('L'))[::-1]
+        occ = 1.0 - img.astype(float) / 255.0  # trinary, negate 0
+        data = np.full(img.shape, -1, np.int8)
+        data[occ > info['occupied_thresh']] = 100
+        data[occ < info['free_thresh']] = 0
+        m = OccupancyGrid()
+        m.header.frame_id = 'map'
+        m.info.resolution = float(info['resolution'])
+        m.info.width, m.info.height = img.shape[1], img.shape[0]
+        m.info.origin.position.x, m.info.origin.position.y = map(float, info['origin'][:2])
+        m.info.origin.orientation.w = 1.0
+        m.data = data.ravel().tolist()
+        self.map_pub.publish(m)
+
+    def publish_static_tf(self):
+        t = TransformStamped()
+        t.header.frame_id = 'base_link'
+        t.child_frame_id = self.lidar_frame
+        t.transform.translation.x, t.transform.translation.y, t.transform.translation.z = map(
+            float, self.lidar_offset)
+        t.transform.rotation.w = 1.0
+        self.tf_static_pub.publish(TFMessage(transforms=[t]))
+
+    def check_ready(self):
+        if self.unpaused:
+            self.wait_timer.cancel()
+            return
+        names = set(self.get_node_names())
+        missing = [k for k in self.trackers if k not in names]
+        subs = self.count_subscribers('/lidar_points')
+        if missing or subs < len(self.trackers) + 1:
+            self.ready_since = None
+            return
+        # Give the trackers a moment to get the map and TF
+        if self.ready_since is None:
+            self.ready_since = time.monotonic()
+            return
+        if time.monotonic() - self.ready_since < 2.0:
+            return
+        world = self.sc['world']
+        cmd = ['gz', 'service', '-s', f'/world/{world}/control', '--reqtype', 'gz.msgs.WorldControl',
+               '--reptype', 'gz.msgs.Boolean', '--timeout', '5000', '--req', 'pause: false']
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if 'true' in r.stdout:
+            self.unpaused = True
+            self.started_wall = time.monotonic()
+            self.get_logger().info('Trackers ready: simulation unpaused')
+        else:
+            self.get_logger().warn(f'Unpause failed ({r.stdout.strip()} {r.stderr.strip()}), retrying')
+
+    # ------------------------------------------------------------------ TF
+    def error_at(self, t):
+        i = np.clip(t / self.err_dt, 0, len(self.err) - 1)
+        i0 = int(i)
+        i1 = min(i0 + 1, len(self.err) - 1)
+        f = i - i0
+        return self.err[i0] * (1 - f) + self.err[i1] * f
+
+    def on_clock(self, msg):
+        t = to_sec(msg.clock)
+        if self.started_wall is None and t > 0:
+            self.started_wall = time.monotonic()
+        self.sim_t = t
+        if t - self.last_tf >= 0.01 or t < self.last_tf:
+            self.last_tf = t
+            ts = t + self.lookahead
+            x, y, z, roll, pitch, yaw = self.robot.pose(ts)
+            ob = TransformStamped()
+            ob.header.stamp = stamp_msg(ts)
+            ob.header.frame_id = 'odom'
+            ob.child_frame_id = 'base_link'
+            ob.transform.translation.x, ob.transform.translation.y, ob.transform.translation.z = \
+                float(x), float(y), float(z)
+            q = P.quaternion(float(roll), float(pitch), float(yaw))
+            (ob.transform.rotation.x, ob.transform.rotation.y,
+             ob.transform.rotation.z, ob.transform.rotation.w) = q
+            ex, ey, eyaw = self.error_at(t)
+            mx, my = self.map_from_odom(t, ex, ey, eyaw)
+            mo = TransformStamped()
+            mo.header.stamp = stamp_msg(t)
+            mo.header.frame_id = 'map'
+            mo.child_frame_id = 'odom'
+            mo.transform.translation.x, mo.transform.translation.y = float(mx), float(my)
+            q = P.quaternion(0.0, 0.0, float(eyaw))
+            (mo.transform.rotation.x, mo.transform.rotation.y,
+             mo.transform.rotation.z, mo.transform.rotation.w) = q
+            self.tf_pub.publish(TFMessage(transforms=[ob, mo]))
+            if t - self.last_amcl >= 0.5 or t < self.last_amcl:
+                self.last_amcl = t
+                self.publish_amcl(t, (ex, ey, eyaw))
+        if t >= self.duration:
+            self.done = True  # main() writes the results
+
+    def map_from_odom(self, t, ex, ey, eyaw):
+        """Translation of map -> odom (its rotation is eyaw) such that the
+        robot's pose in map is the true pose + (ex, ey, eyaw); odom = world."""
+        x, y = (float(v) for v in self.robot.xy(t))
+        c, s = math.cos(eyaw), math.sin(eyaw)
+        return x + ex - (c * x - s * y), y + ey - (s * x + c * y)
+
+    def publish_amcl(self, t, e):
+        x, y, _, _, _, yaw = self.robot.pose(t)
+        ex, ey, eyaw = e
+        m = PoseWithCovarianceStamped()
+        m.header.stamp = stamp_msg(t)
+        m.header.frame_id = 'map'
+        m.pose.pose.position.x = float(x + ex)
+        m.pose.pose.position.y = float(y + ey)
+        q = P.quaternion(0.0, 0.0, float(yaw + eyaw))
+        (m.pose.pose.orientation.x, m.pose.pose.orientation.y,
+         m.pose.pose.orientation.z, m.pose.pose.orientation.w) = q
+        cov = [0.0] * 36
+        cov[0] = cov[7] = self.err_std[0] ** 2
+        cov[35] = self.err_std[1] ** 2
+        m.pose.covariance = cov
+        self.amcl_pub.publish(m)
+
+    # ------------------------------------------------------- ground truth
+    def on_cloud(self, msg):
+        if self.done:
+            return
+        t = to_sec(msg.header.stamp)
+        pts = point_cloud2.read_points_numpy(msg, field_names=('x', 'y', 'z'), skip_nans=True)
+        pts = pts[np.isfinite(pts).all(axis=1)]
+        x, y, z, roll, pitch, yaw = (float(v) for v in self.robot.pose(t))
+        R = P.rotation(roll, pitch, yaw)
+        world = (pts + self.lidar_offset) @ R.T + np.array([x, y, z])
+        lidar = R @ self.lidar_offset + np.array([x, y, z])
+        ex, ey, eyaw = self.error_at(t)
+        self.frames.append((t, x, y, yaw, roll, pitch, ex, ey, eyaw, len(pts), time.monotonic() - self.t_wall0))
+        band = (world[:, 2] > 0.05) & (world[:, 2] < 2.1)
+        wb = world[band]
+        markers = MarkerArray()
+        for i, name in enumerate(self.people):
+            path = self.paths[name]
+            px, py = (float(v) for v in path.xy(t))
+            vx, vy = (float(v) for v in path.velocity(t))
+            d2 = (wb[:, 0] - px) ** 2 + (wb[:, 1] - py) ** 2
+            on = d2 < PERSON_RADIUS ** 2
+            n = int(on.sum())
+            top = float(wb[on, 2].max()) if n else float('nan')  # highest LiDAR point on them
+            rng_ = math.hypot(px - lidar[0], py - lidar[1])
+            self.gt_rows.append((t, name, px, py, vx, vy, n, rng_, top))
+            markers.markers.extend(self.gt_markers(msg.header.stamp, i, name, px, py, n))
+        self.gt_pub.publish(markers)
+
+    def gt_markers(self, stamp, i, name, x, y, n):
+        m = Marker()
+        m.header.frame_id = 'odom'  # odom == world here
+        m.header.stamp = stamp
+        m.ns = 'gt'
+        m.id = i
+        m.type = Marker.CYLINDER
+        m.pose.position.x, m.pose.position.y, m.pose.position.z = x, y, 0.9
+        m.pose.orientation.w = 1.0
+        m.scale.x = m.scale.y = 0.5
+        m.scale.z = 1.8
+        seen = n >= 5
+        m.color.r, m.color.g, m.color.b, m.color.a = (0.1, 0.8, 0.2, 0.25) if seen else (0.6, 0.6, 0.6, 0.15)
+        m.lifetime.nanosec = 300000000
+        t = Marker()
+        t.header = m.header
+        t.ns = 'gt_label'
+        t.id = i
+        t.type = Marker.TEXT_VIEW_FACING
+        t.pose.position.x, t.pose.position.y, t.pose.position.z = x, y, 2.1
+        t.pose.orientation.w = 1.0
+        t.scale.z = 0.25
+        t.color.r = t.color.g = t.color.b = t.color.a = 1.0
+        t.text = f'{name[-2:]} {self.roles[name]} ({n})'
+        t.lifetime.nanosec = 300000000
+        return [m, t]
+
+    def on_tracks(self, key, msg):
+        if self.done:
+            return
+        self.track_msgs[key] += 1
+        t = to_sec(msg.header.stamp)
+        if msg.width * msg.height == 0:
+            self.tracks[key].append((t, -1) + (float('nan'),) * 9)
+            return
+        names = [f.name for f in msg.fields]
+        fields = [f for f in TRACK_FIELDS if f in names]
+        a = point_cloud2.read_points_numpy(msg, field_names=fields)
+        for row in a:
+            d = dict(zip(fields, row))
+            self.tracks[key].append((t, int(d['id']), d['x'], d['y'], d['z'], d['vx'], d['vy'],
+                                     d['state'], d['person'], d['moving'], d.get('still', 0.0)))
+
+    def on_cands(self, key, msg):
+        if self.done:
+            return
+        t = to_sec(msg.header.stamp)
+        if not msg.poses:
+            self.cands[key].append((t, float('nan'), float('nan')))
+        for p in msg.poses:
+            self.cands[key].append((t, p.position.x, p.position.y))
+
+    # --------------------------------------------------------------- output
+    def finish(self):
+        self.done = True
+        time.sleep(0.2)  # let running callbacks finish
+        os.makedirs(self.out_dir, exist_ok=True)
+        wall = time.monotonic() - self.started_wall if self.started_wall else float('nan')
+        with open(os.path.join(self.out_dir, 'frames.csv'), 'w') as f:
+            f.write('t,x,y,yaw,roll,pitch,err_x,err_y,err_yaw,points,wall\n')
+            for r in self.frames:
+                f.write(','.join(f'{v:.4f}' if isinstance(v, float) else str(v) for v in r) + '\n')
+        with open(os.path.join(self.out_dir, 'gt.csv'), 'w') as f:
+            f.write('t,name,x,y,vx,vy,points,range,top\n')
+            for t, n, x, y, vx, vy, k, r, top in self.gt_rows:
+                f.write(f'{t:.4f},{n},{x:.4f},{y:.4f},{vx:.4f},{vy:.4f},{k},{r:.3f},{top:.3f}\n')
+        for key in self.trackers:
+            with open(os.path.join(self.out_dir, f'tracks_{key}.csv'), 'w') as f:
+                f.write('t,id,x,y,z,vx,vy,state,person,moving,still\n')
+                for r in self.tracks[key]:
+                    f.write(f'{r[0]:.4f},{r[1]},' + ','.join(f'{v:.4f}' for v in r[2:]) + '\n')
+            with open(os.path.join(self.out_dir, f'candidates_{key}.csv'), 'w') as f:
+                f.write('t,x,y\n')
+                for r in self.cands[key]:
+                    f.write(f'{r[0]:.4f},{r[1]:.4f},{r[2]:.4f}\n')
+        meta = dict(world=self.sc['world'], duration=self.duration, sim_time_end=round(self.sim_t, 3),
+                    wall_time_s=round(wall, 1), rtf=round(self.sim_t / wall, 3) if wall == wall and wall > 0 else None,
+                    clouds=len(self.frames), trackers=self.trackers, track_messages=self.track_msgs)
+        if self.loc_override:
+            meta['factors_override'] = dict(loc_error=self.loc_override)
+        with open(os.path.join(self.out_dir, 'run.yaml'), 'w') as f:
+            yaml.safe_dump(meta, f, sort_keys=False)
+        self.get_logger().info(f'Done: {meta}')
+
+
+def main():
+    rclpy.init()
+    node = SimEval()
+    try:
+        while rclpy.ok() and not node.done:
+            rclpy.spin_once(node, timeout_sec=0.1)
+        node.finish()
+    except KeyboardInterrupt:
+        if node.frames:
+            node.get_logger().warn('Interrupted: writing what was recorded')
+            node.finish()
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

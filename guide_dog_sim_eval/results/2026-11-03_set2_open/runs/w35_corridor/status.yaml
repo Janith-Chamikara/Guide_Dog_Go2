@@ -1,0 +1,12 @@
+world: w35_corridor
+world_dir: w35_corridor
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 21
+ok: true
+wall_time_s: 129.0
+rtf: 0.998
+clouds: 1200

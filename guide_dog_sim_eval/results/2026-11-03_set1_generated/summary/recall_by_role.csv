@@ -1,0 +1,8 @@
+role,full,no_split,no_still,no_map_match
+crosser,82.2,80.5,83.0,81.1
+follower,99.0,97.9,99.0,98.8
+group,54.6,31.9,52.7,52.7
+seated,61.6,59.1,61.6,56.2
+stander,81.0,80.7,80.9,79.9
+stop_go,89.3,88.8,89.7,89.6
+walker,87.7,86.7,87.7,87.6

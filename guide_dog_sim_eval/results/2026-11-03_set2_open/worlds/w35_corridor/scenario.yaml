@@ -1,0 +1,176 @@
+world: w35_corridor
+index: 35
+family: corridor
+seed: 1276547822
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: high
+  loc_error: high
+  map_change: none
+robot:
+  mode: guide
+  speed: 0.258
+  pitch_bias_deg: 4.17
+  start:
+  - 1.65
+  - 4.15
+  - 0.7823
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.823
+  max_speed: 0.28
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.805
+  max_speed: 0.27
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.678
+  max_speed: 0.27
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.898
+  max_speed: 0.28
+- name: person_05
+  role: seated
+  group: -1
+  height: 1.649
+  max_speed: 0.0
+- name: person_06
+  role: follower
+  group: -1
+  height: 1.748
+  max_speed: 0.26
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.587
+  max_speed: 1.36
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.705
+  max_speed: 1.38
+- name: person_09
+  role: group
+  group: 2
+  height: 1.711
+  max_speed: 1.05
+- name: person_10
+  role: group
+  group: 2
+  height: 1.54
+  max_speed: 3.84
+- name: person_11
+  role: group
+  group: 2
+  height: 1.662
+  max_speed: 7.68
+- name: person_12
+  role: walker
+  group: -1
+  height: 1.779
+  max_speed: 1.24
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.621
+  max_speed: 1.3
+- name: person_14
+  role: stop_go
+  group: -1
+  height: 1.631
+  max_speed: 1.1
+- name: person_15
+  role: stop_go
+  group: -1
+  height: 1.685
+  max_speed: 1.32
+- name: person_16
+  role: stop_go
+  group: -1
+  height: 1.825
+  max_speed: 1.03
+- name: person_17
+  role: stop_go
+  group: -1
+  height: 1.623
+  max_speed: 1.29
+- name: person_18
+  role: crosser
+  group: -1
+  height: 1.719
+  max_speed: 1.38
+counts:
+  people: 18
+  roles:
+    stander: 4
+    seated: 1
+    follower: 1
+    walker: 3
+    group: 3
+    crosser: 2
+    stop_go: 4
+  objects: 72
+  unmapped_objects: 17
+  person_like_distractors: 6
+  moved_furniture: 0
+  walkable_area_m2: 289.0
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 74 viewpoints)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 1276547823
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"AdjTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTable" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Bookshelf" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Cabinet" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Fridge" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SmallCubicle" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Sofa" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Table" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VendingMachine" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WhiteCabinet" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 30
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 35.550394722817956
+- 15.002707484852305
+attrs:
+  corridor_y: (5.998058162351867, 8.004649322500438)

@@ -1,0 +1,90 @@
+world: w24_retail
+index: 24
+family: retail
+seed: 856879669
+duration: 120.0
+factors:
+  robot_mode: static
+  density: low
+  loc_error: none
+  map_change: some
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 3.3
+  start:
+  - 19.15
+  - 13.25
+  - -1.4695
+people:
+- name: person_01
+  role: stop_go
+  group: -1
+  height: 1.619
+  max_speed: 1.15
+- name: person_02
+  role: crosser
+  group: -1
+  height: 1.745
+  max_speed: 1.26
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.784
+  max_speed: 1.14
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.801
+  max_speed: 1.44
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.691
+  max_speed: 1.15
+counts:
+  people: 5
+  roles:
+    stop_go: 1
+    crosser: 1
+    walker: 3
+  objects: 27
+  unmapped_objects: 11
+  person_like_distractors: 10
+  moved_furniture: 0
+  walkable_area_m2: 232.2
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 54 viewpoints)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 856879670
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"PhonesDisplay" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 4
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 24.70322310823991
+- 16.11997809975568
+attrs: {}

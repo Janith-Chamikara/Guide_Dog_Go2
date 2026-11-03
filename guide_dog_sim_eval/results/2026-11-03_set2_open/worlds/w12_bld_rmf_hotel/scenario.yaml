@@ -1,0 +1,163 @@
+world: w12_bld_rmf_hotel
+index: 12
+family: bld_rmf_hotel
+seed: 1111683329
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: high
+  loc_error: low
+  map_change: none
+robot:
+  mode: guide
+  speed: 0.258
+  pitch_bias_deg: -0.78
+  start:
+  - 22.85
+  - -27.15
+  - -2.6071
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.682
+  max_speed: 0.33
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.597
+  max_speed: 0.29
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.574
+  max_speed: 0.27
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.709
+  max_speed: 0.25
+- name: person_05
+  role: stander
+  group: -1
+  height: 1.61
+  max_speed: 0.25
+- name: person_06
+  role: follower
+  group: -1
+  height: 1.588
+  max_speed: 0.26
+- name: person_07
+  role: crosser
+  group: -1
+  height: 1.72
+  max_speed: 1.33
+- name: person_08
+  role: crosser
+  group: -1
+  height: 1.761
+  max_speed: 1.39
+- name: person_09
+  role: group
+  group: 1
+  height: 1.729
+  max_speed: 1.32
+- name: person_10
+  role: group
+  group: 1
+  height: 1.862
+  max_speed: 11.0
+- name: person_11
+  role: stop_go
+  group: -1
+  height: 1.672
+  max_speed: 0.96
+- name: person_12
+  role: group
+  group: 2
+  height: 1.741
+  max_speed: 1.08
+- name: person_13
+  role: group
+  group: 2
+  height: 1.674
+  max_speed: 11.0
+- name: person_14
+  role: group
+  group: 2
+  height: 1.5
+  max_speed: 21.95
+- name: person_15
+  role: stop_go
+  group: -1
+  height: 1.669
+  max_speed: 1.03
+- name: person_16
+  role: crosser
+  group: -1
+  height: 1.731
+  max_speed: 1.27
+- name: person_17
+  role: stop_go
+  group: -1
+  height: 1.688
+  max_speed: 0.92
+- name: person_18
+  role: stop_go
+  group: -1
+  height: 1.527
+  max_speed: 1.0
+counts:
+  people: 18
+  roles:
+    stander: 5
+    follower: 1
+    crosser: 3
+    group: 5
+    stop_go: 4
+  objects: 6
+  unmapped_objects: 6
+  person_like_distractors: 5
+  moved_furniture: 0
+  walkable_area_m2: 489.8
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 1111683330
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Open-RMF hotel lobby (L1): Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics
+  Fuel models). hotel map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0); furniture
+  models by Open Robotics, Gazebo Fuel (CC-BY 4.0 / CC0)'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 4
+  map_mode: lidar
+resource_paths:
+- buildings/rmf_hotel/models
+- buildings/rmf_maps_src/fuel_models
+map_bounds:
+- 1.4
+- -41.4
+- 33.7
+- -6.3
+attrs:
+  seed_xy: (17.5, -33.0)

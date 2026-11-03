@@ -1,0 +1,177 @@
+world: w17_corridor
+index: 17
+family: corridor
+seed: 445472088
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: high
+  loc_error: low
+  map_change: none
+robot:
+  mode: patrol
+  speed: 0.251
+  pitch_bias_deg: 2.88
+  start:
+  - 21.95
+  - 2.65
+  - -1.0224
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.614
+  max_speed: 0.27
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.65
+  max_speed: 0.29
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.552
+  max_speed: 0.27
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.822
+  max_speed: 0.27
+- name: person_05
+  role: seated
+  group: -1
+  height: 1.811
+  max_speed: 0.0
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.64
+  max_speed: 0.93
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.872
+  max_speed: 0.97
+- name: person_08
+  role: stop_go
+  group: -1
+  height: 1.703
+  max_speed: 0.65
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.73
+  max_speed: 1.3
+- name: person_10
+  role: crosser
+  group: -1
+  height: 1.677
+  max_speed: 1.75
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.786
+  max_speed: 1.2
+- name: person_12
+  role: stop_go
+  group: -1
+  height: 1.805
+  max_speed: 1.28
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.737
+  max_speed: 1.34
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.743
+  max_speed: 1.15
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.684
+  max_speed: 1.26
+- name: person_16
+  role: stop_go
+  group: -1
+  height: 1.612
+  max_speed: 1.19
+- name: person_17
+  role: stop_go
+  group: -1
+  height: 1.531
+  max_speed: 0.93
+- name: person_18
+  role: stop_go
+  group: -1
+  height: 1.601
+  max_speed: 1.22
+counts:
+  people: 18
+  roles:
+    stander: 4
+    seated: 1
+    walker: 2
+    stop_go: 6
+    crosser: 5
+  objects: 68
+  unmapped_objects: 14
+  person_like_distractors: 8
+  moved_furniture: 0
+  walkable_area_m2: 246.5
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 61 viewpoints)
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 445472089
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"AdjTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTable" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Fridge" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MetalCabinet" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Picking_Shelves" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SmallCubicle" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Sofa" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SquareShelf" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Table" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 29
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 33.600150528620055
+- 13.623602464233933
+attrs:
+  corridor_y: (4.877298032139685, 7.746304432094248)

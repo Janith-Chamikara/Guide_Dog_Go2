@@ -1,0 +1,12 @@
+world: w06_bld_iscas_museum
+world_dir: w06_bld_iscas_museum
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 129.3
+rtf: 0.998
+clouds: 1200

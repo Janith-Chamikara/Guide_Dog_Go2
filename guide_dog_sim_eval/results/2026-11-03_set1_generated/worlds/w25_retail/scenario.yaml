@@ -1,0 +1,133 @@
+world: w25_retail
+index: 25
+family: retail
+seed: 70262181
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: high
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 0.24
+  start:
+  - 8.55
+  - 6.65
+  - 1.9473
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.837
+  max_speed: 0.26
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.714
+  max_speed: 0.3
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.672
+  max_speed: 0.28
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.742
+  max_speed: 0.32
+- name: person_05
+  role: stander
+  group: -1
+  height: 1.626
+  max_speed: 0.28
+- name: person_06
+  role: stander
+  group: -1
+  height: 1.809
+  max_speed: 0.24
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.869
+  max_speed: 1.38
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.598
+  max_speed: 1.51
+- name: person_09
+  role: stop_go
+  group: -1
+  height: 1.817
+  max_speed: 0.75
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.825
+  max_speed: 1.31
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.678
+  max_speed: 1.5
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.7
+  max_speed: 1.08
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.835
+  max_speed: 1.28
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.762
+  max_speed: 1.14
+counts:
+  people: 14
+  roles:
+    stander: 6
+    walker: 4
+    stop_go: 2
+    crosser: 2
+  objects: 29
+  unmapped_objects: 8
+  person_like_distractors: 8
+  moved_furniture: 0
+  walkable_area_m2: 208.6
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 70262182
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 19.760733484397143
+- 19.04045623427232
+attrs: {}

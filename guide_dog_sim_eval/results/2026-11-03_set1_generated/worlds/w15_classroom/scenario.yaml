@@ -1,0 +1,77 @@
+world: w15_classroom
+index: 15
+family: classroom
+seed: 1408311305
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: medium
+  loc_error: none
+  map_change: some
+robot:
+  mode: guide
+  speed: 0.272
+  pitch_bias_deg: 4.72
+  start:
+  - 7.15
+  - 1.15
+  - 0.7474
+people:
+- name: person_01
+  role: follower
+  group: -1
+  height: 1.574
+  max_speed: 0.27
+- name: person_02
+  role: walker
+  group: -1
+  height: 1.635
+  max_speed: 1.42
+- name: person_03
+  role: stop_go
+  group: -1
+  height: 1.751
+  max_speed: 0.89
+counts:
+  people: 3
+  roles:
+    follower: 1
+    walker: 1
+    stop_go: 1
+  objects: 37
+  unmapped_objects: 19
+  person_like_distractors: 2
+  moved_furniture: 2
+  walkable_area_m2: 58.7
+map:
+  file: map.yaml
+  source: rasterized from the mapped objects in the 0.5-1.0 m slice
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1408311306
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses: []
+style:
+  fuel_models: 0
+  map_mode: raster
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 12.619617826821308
+- 9.528963207867537
+attrs: {}

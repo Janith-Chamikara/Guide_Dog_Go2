@@ -69,4 +69,13 @@ Some state dependencies (`std_srvs`, `nav_msgs`) are used in code but not declar
 
 `../sim_results/` (outside the repo) holds per-run outputs: `csv/run_<ts>.csv` (`timestamp,x,y,event_type,event_label`) and `plots/run_<ts>/` (`trajectory_map.png`, `state_transitions.md`, `audio_log.txt`). The script that generates them is not in this repo.
 
+## LiDAR tracker evaluation (`guide_dog_sim_eval`)
+
+Randomized Gazebo worlds with exact ground truth for the LiDAR person tracker `guide_dog_tracking` (which lives on branch `fix/occlusions`, not here: build it from that branch into the same workspace). See `guide_dog_sim_eval/README.md`. In short: `gen_worlds` writes world folders (SDF, `paths.csv` ground truth, map, `scenario.yaml`), `run_sim` / `run_batch` run one `lidar_tracker` per variant in `config/trackers.yaml` on the same clouds, `aggregate` writes tables and plots. Keep world and result folders outside the repo.
+- The `TrajectoryMover` world plugin (C++) moves the LiDAR rig and the people from `paths.csv`; the worlds have no physics. Skinned `<actor>`s with a `gpu_lidar` hung headless rendering on the Intel laptop, so people are shapes with swinging legs.
+- With conda active, its protobuf headers break the plugin build: build with conda off `PATH` and `--cmake-args -DCMAKE_IGNORE_PREFIX_PATH=$CONDA_PREFIX`.
+- `run_sim` sets a Fast DDS profile with a 16 MB shared-memory segment (`config/fastdds_large_shm.xml`): the ~0.9 MB simulated clouds otherwise went over UDP fragments and the tracker's best-effort subscription lost 15-70 % of them.
+- Result sets live in `guide_dog_sim_eval/results/<date>_<name>/` (tables, plots, per-run metrics, tracker commit in `versions.yaml`; written by `export_results`). Only the small files go in git: raw per-scan CSVs (~100 MB per set) and world files stay outside. `results/README.md` explains the approach and the results.
+- The open set (`gen_worlds --set open`) uses third-party buildings from `config/open_buildings.yaml` (downloaded by `fetch_assets` into an assets folder outside the repo) and Fuel furniture from `config/fuel_furniture.yaml`; `build_map` makes their maps with the simulated LiDAR (exploring buildings from a seed point).
+
 To debug pose jumps, run `ros2 run unitree_go2_slam pose_logger` next to the sim (Ctrl+C prints a summary that names the layer responsible: AMCL, odometry/EKF, Gazebo physics, TF stalls or TF conflicts), then `ros2 run unitree_go2_slam plot_pose_log`. Output goes to `pose_logs/<timestamp>/` under the current directory.

@@ -1,0 +1,12 @@
+world: w02_bld_aws_small_house
+world_dir: w02_bld_aws_small_house
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 130.5
+rtf: 0.993
+clouds: 1200

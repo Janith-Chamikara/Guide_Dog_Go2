@@ -1,0 +1,12 @@
+world: w24_retail
+world_dir: w24_retail
+configs:
+- full
+- no_split
+- no_still
+- no_map_match
+domain: 20
+ok: true
+wall_time_s: 127.8
+rtf: 0.998
+clouds: 1199

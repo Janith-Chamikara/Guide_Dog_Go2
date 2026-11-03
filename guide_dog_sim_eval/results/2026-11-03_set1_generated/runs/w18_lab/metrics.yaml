@@ -1,0 +1,1245 @@
+world: w18_lab
+run_name: w18_lab
+params:
+  match_threshold: 0.5
+  max_range: 6.0
+  min_points: 5
+  warmup: 3.0
+  moving_speed: 0.3
+  carry: 0.25
+trackers:
+  full:
+    all:
+      gt_detections: 1974
+      mota: 0.2026
+      motp: 0.0958
+      idf1: 0.3459
+      idp: 0.2772
+      idr: 0.46
+      recall: 0.9331
+      precision: 0.5623
+      tp: 1842
+      fp: 1434
+      fn: 132
+      id_switches: 8
+      fp_per_frame: 1.2256
+      idsw_per_min: 4.1026
+      fragmentations: 7
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1463
+      moving_flag:
+        walking_flagged: 574
+        walking_missed: 133
+        standing_flagged: 127
+        standing_ok: 1008
+      recall_by_role:
+        crosser: 0.9174
+        stop_go: 0.9535
+        walker: 0.9327
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9641
+        4-6m: 0.9029
+      idtp: 908
+      id_gt_detections: 1974
+      id_hyp_detections: 3276
+      velocity_sq_sum: 15.125
+      velocity_n: 707
+      counts_by_role:
+        crosser:
+        - 644
+        - 702
+        stop_go:
+        - 533
+        - 559
+        walker:
+        - 665
+        - 713
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 752
+        - 780
+        4-6m:
+        - 967
+        - 1071
+      spurious_person_tracks: 13
+      spurious_person_tracks_per_min: 6.6667
+      false_moving_per_min: 10.0513
+      time_to_track_s:
+        mean: 0.5533
+        median: 0.0
+        events: 15
+      id_kept_through_occlusion: 0.3333
+      occlusion_events: 6
+      clouds_scored: 1170
+      clouds_without_output: 0
+    walking:
+      gt_detections: 786
+      mota: null
+      motp: 0.0981
+      idf1: null
+      idp: null
+      idr: 0.4313
+      recall: 0.8995
+      precision: null
+      tp: 707
+      fp: null
+      fn: 79
+      id_switches: 7
+      fp_per_frame: null
+      idsw_per_min: 3.5897
+      fragmentations: 5
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1463
+      moving_flag:
+        walking_flagged: 574
+        walking_missed: 133
+        standing_flagged: 0
+        standing_ok: 0
+      recall_by_role:
+        crosser: 0.7982
+        stop_go: 0.9352
+        walker: 0.9079
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9357
+        4-6m: 0.8568
+      idtp: 339
+      id_gt_detections: 786
+      id_hyp_detections: 2141
+      velocity_sq_sum: 15.125
+      velocity_n: 707
+      counts_by_role:
+        crosser:
+        - 91
+        - 114
+        stop_go:
+        - 202
+        - 216
+        walker:
+        - 414
+        - 456
+      counts_by_range:
+        0-2m:
+        - 46
+        - 46
+        2-4m:
+        - 320
+        - 342
+        4-6m:
+        - 341
+        - 398
+    standing:
+      gt_detections: 1188
+      mota: null
+      motp: 0.0944
+      idf1: null
+      idp: null
+      idr: 0.5497
+      recall: 0.9554
+      precision: null
+      tp: 1135
+      fp: null
+      fn: 53
+      id_switches: 7
+      fp_per_frame: null
+      idsw_per_min: 3.5897
+      fragmentations: 4
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: null
+      moving_flag:
+        walking_flagged: 0
+        walking_missed: 0
+        standing_flagged: 127
+        standing_ok: 1008
+      recall_by_role:
+        crosser: 0.9405
+        stop_go: 0.965
+        walker: 0.9767
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9863
+        4-6m: 0.9302
+      idtp: 653
+      id_gt_detections: 1188
+      id_hyp_detections: 2569
+      velocity_sq_sum: 0.0
+      velocity_n: 0
+      counts_by_role:
+        crosser:
+        - 553
+        - 588
+        stop_go:
+        - 331
+        - 343
+        walker:
+        - 251
+        - 257
+      counts_by_range:
+        0-2m:
+        - 77
+        - 77
+        2-4m:
+        - 432
+        - 438
+        4-6m:
+        - 626
+        - 673
+    upper_visible:
+      gt_detections: 1916
+      mota: null
+      motp: 0.0955
+      idf1: null
+      idp: null
+      idr: 0.4572
+      recall: 0.9363
+      precision: null
+      tp: 1794
+      fp: null
+      fn: 122
+      id_switches: 8
+      fp_per_frame: null
+      idsw_per_min: 4.1026
+      fragmentations: 7
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1441
+      moving_flag:
+        walking_flagged: 564
+        walking_missed: 129
+        standing_flagged: 127
+        standing_ok: 974
+      recall_by_role:
+        crosser: 0.9159
+        stop_go: 0.9533
+        walker: 0.9436
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9744
+        4-6m: 0.9021
+      idtp: 876
+      id_gt_detections: 1916
+      id_hyp_detections: 3228
+      velocity_sq_sum: 14.3867
+      velocity_n: 693
+      counts_by_role:
+        crosser:
+        - 632
+        - 690
+        stop_go:
+        - 510
+        - 535
+        walker:
+        - 652
+        - 691
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 722
+        - 741
+        4-6m:
+        - 949
+        - 1052
+    partly_hidden:
+      gt_detections: 58
+      mota: null
+      motp: 0.1097
+      idf1: null
+      idp: null
+      idr: 0.6897
+      recall: 0.8276
+      precision: null
+      tp: 48
+      fp: null
+      fn: 10
+      id_switches: 2
+      fp_per_frame: null
+      idsw_per_min: 1.0256
+      fragmentations: 1
+      mostly_tracked: 2
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.2296
+      moving_flag:
+        walking_flagged: 10
+        walking_missed: 4
+        standing_flagged: 0
+        standing_ok: 34
+      recall_by_role:
+        crosser: 1.0
+        stop_go: 0.9583
+        walker: 0.5909
+      recall_by_range:
+        2-4m: 0.7692
+        4-6m: 0.9474
+      idtp: 40
+      id_gt_detections: 58
+      id_hyp_detections: 1482
+      velocity_sq_sum: 0.7382
+      velocity_n: 14
+      counts_by_role:
+        crosser:
+        - 12
+        - 12
+        stop_go:
+        - 23
+        - 24
+        walker:
+        - 13
+        - 22
+      counts_by_range:
+        2-4m:
+        - 30
+        - 39
+        4-6m:
+        - 18
+        - 19
+  no_split:
+    all:
+      gt_detections: 1974
+      mota: 0.3541
+      motp: 0.0995
+      idf1: 0.3626
+      idp: 0.3039
+      idr: 0.4493
+      recall: 0.9184
+      precision: 0.6211
+      tp: 1813
+      fp: 1106
+      fn: 161
+      id_switches: 8
+      fp_per_frame: 0.9453
+      idsw_per_min: 4.1026
+      fragmentations: 10
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.166
+      moving_flag:
+        walking_flagged: 592
+        walking_missed: 109
+        standing_flagged: 89
+        standing_ok: 1023
+      recall_by_role:
+        crosser: 0.8875
+        stop_go: 0.9463
+        walker: 0.9271
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9641
+        4-6m: 0.8758
+      idtp: 887
+      id_gt_detections: 1974
+      id_hyp_detections: 2919
+      velocity_sq_sum: 19.3067
+      velocity_n: 701
+      counts_by_role:
+        crosser:
+        - 623
+        - 702
+        stop_go:
+        - 529
+        - 559
+        walker:
+        - 661
+        - 713
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 752
+        - 780
+        4-6m:
+        - 938
+        - 1071
+      spurious_person_tracks: 15
+      spurious_person_tracks_per_min: 7.6923
+      false_moving_per_min: 13.2821
+      time_to_track_s:
+        mean: 0.68
+        median: 0.0
+        events: 15
+      id_kept_through_occlusion: 0.2
+      occlusion_events: 5
+      clouds_scored: 1170
+      clouds_without_output: 0
+    walking:
+      gt_detections: 786
+      mota: null
+      motp: 0.1005
+      idf1: null
+      idp: null
+      idr: 0.4313
+      recall: 0.8919
+      precision: null
+      tp: 701
+      fp: null
+      fn: 85
+      id_switches: 6
+      fp_per_frame: null
+      idsw_per_min: 3.0769
+      fragmentations: 5
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.166
+      moving_flag:
+        walking_flagged: 592
+        walking_missed: 109
+        standing_flagged: 0
+        standing_ok: 0
+      recall_by_role:
+        crosser: 0.7982
+        stop_go: 0.9259
+        walker: 0.8991
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9357
+        4-6m: 0.8417
+      idtp: 339
+      id_gt_detections: 786
+      id_hyp_detections: 1807
+      velocity_sq_sum: 19.3067
+      velocity_n: 701
+      counts_by_role:
+        crosser:
+        - 91
+        - 114
+        stop_go:
+        - 200
+        - 216
+        walker:
+        - 410
+        - 456
+      counts_by_range:
+        0-2m:
+        - 46
+        - 46
+        2-4m:
+        - 320
+        - 342
+        4-6m:
+        - 335
+        - 398
+    standing:
+      gt_detections: 1188
+      mota: null
+      motp: 0.0989
+      idf1: null
+      idp: null
+      idr: 0.532
+      recall: 0.936
+      precision: null
+      tp: 1112
+      fp: null
+      fn: 76
+      id_switches: 7
+      fp_per_frame: null
+      idsw_per_min: 3.5897
+      fragmentations: 7
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: null
+      moving_flag:
+        walking_flagged: 0
+        walking_missed: 0
+        standing_flagged: 89
+        standing_ok: 1023
+      recall_by_role:
+        crosser: 0.9048
+        stop_go: 0.9592
+        walker: 0.9767
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9863
+        4-6m: 0.896
+      idtp: 632
+      id_gt_detections: 1188
+      id_hyp_detections: 2218
+      velocity_sq_sum: 0.0
+      velocity_n: 0
+      counts_by_role:
+        crosser:
+        - 532
+        - 588
+        stop_go:
+        - 329
+        - 343
+        walker:
+        - 251
+        - 257
+      counts_by_range:
+        0-2m:
+        - 77
+        - 77
+        2-4m:
+        - 432
+        - 438
+        4-6m:
+        - 603
+        - 673
+    upper_visible:
+      gt_detections: 1916
+      mota: null
+      motp: 0.0993
+      idf1: null
+      idp: null
+      idr: 0.4462
+      recall: 0.9212
+      precision: null
+      tp: 1765
+      fp: null
+      fn: 151
+      id_switches: 8
+      fp_per_frame: null
+      idsw_per_min: 4.1026
+      fragmentations: 10
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1644
+      moving_flag:
+        walking_flagged: 582
+        walking_missed: 105
+        standing_flagged: 89
+        standing_ok: 989
+      recall_by_role:
+        crosser: 0.8855
+        stop_go: 0.9458
+        walker: 0.9378
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9744
+        4-6m: 0.8745
+      idtp: 855
+      id_gt_detections: 1916
+      id_hyp_detections: 2871
+      velocity_sq_sum: 18.5685
+      velocity_n: 687
+      counts_by_role:
+        crosser:
+        - 611
+        - 690
+        stop_go:
+        - 506
+        - 535
+        walker:
+        - 648
+        - 691
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 722
+        - 741
+        4-6m:
+        - 920
+        - 1052
+    partly_hidden:
+      gt_detections: 58
+      mota: null
+      motp: 0.1097
+      idf1: null
+      idp: null
+      idr: 0.6897
+      recall: 0.8276
+      precision: null
+      tp: 48
+      fp: null
+      fn: 10
+      id_switches: 2
+      fp_per_frame: null
+      idsw_per_min: 1.0256
+      fragmentations: 1
+      mostly_tracked: 2
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.2296
+      moving_flag:
+        walking_flagged: 10
+        walking_missed: 4
+        standing_flagged: 0
+        standing_ok: 34
+      recall_by_role:
+        crosser: 1.0
+        stop_go: 0.9583
+        walker: 0.5909
+      recall_by_range:
+        2-4m: 0.7692
+        4-6m: 0.9474
+      idtp: 40
+      id_gt_detections: 58
+      id_hyp_detections: 1154
+      velocity_sq_sum: 0.7382
+      velocity_n: 14
+      counts_by_role:
+        crosser:
+        - 12
+        - 12
+        stop_go:
+        - 23
+        - 24
+        walker:
+        - 13
+        - 22
+      counts_by_range:
+        2-4m:
+        - 30
+        - 39
+        4-6m:
+        - 18
+        - 19
+  no_still:
+    all:
+      gt_detections: 1974
+      mota: 0.0643
+      motp: 0.0959
+      idf1: 0.3287
+      idp: 0.2558
+      idr: 0.46
+      recall: 0.9331
+      precision: 0.5189
+      tp: 1842
+      fp: 1708
+      fn: 132
+      id_switches: 7
+      fp_per_frame: 1.4598
+      idsw_per_min: 3.5897
+      fragmentations: 7
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.148
+      moving_flag:
+        walking_flagged: 497
+        walking_missed: 210
+        standing_flagged: 127
+        standing_ok: 1008
+      recall_by_role:
+        crosser: 0.9174
+        stop_go: 0.9535
+        walker: 0.9327
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9641
+        4-6m: 0.9029
+      idtp: 908
+      id_gt_detections: 1974
+      id_hyp_detections: 3550
+      velocity_sq_sum: 15.483
+      velocity_n: 707
+      counts_by_role:
+        crosser:
+        - 644
+        - 702
+        stop_go:
+        - 533
+        - 559
+        walker:
+        - 665
+        - 713
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 752
+        - 780
+        4-6m:
+        - 967
+        - 1071
+      spurious_person_tracks: 14
+      spurious_person_tracks_per_min: 7.1795
+      false_moving_per_min: 26.1026
+      time_to_track_s:
+        mean: 0.5533
+        median: 0.0
+        events: 15
+      id_kept_through_occlusion: 0.3333
+      occlusion_events: 6
+      clouds_scored: 1170
+      clouds_without_output: 0
+    walking:
+      gt_detections: 786
+      mota: null
+      motp: 0.0983
+      idf1: null
+      idp: null
+      idr: 0.4898
+      recall: 0.8995
+      precision: null
+      tp: 707
+      fp: null
+      fn: 79
+      id_switches: 6
+      fp_per_frame: null
+      idsw_per_min: 3.0769
+      fragmentations: 5
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.148
+      moving_flag:
+        walking_flagged: 497
+        walking_missed: 210
+        standing_flagged: 0
+        standing_ok: 0
+      recall_by_role:
+        crosser: 0.7982
+        stop_go: 0.9352
+        walker: 0.9079
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9357
+        4-6m: 0.8568
+      idtp: 385
+      id_gt_detections: 786
+      id_hyp_detections: 2415
+      velocity_sq_sum: 15.483
+      velocity_n: 707
+      counts_by_role:
+        crosser:
+        - 91
+        - 114
+        stop_go:
+        - 202
+        - 216
+        walker:
+        - 414
+        - 456
+      counts_by_range:
+        0-2m:
+        - 46
+        - 46
+        2-4m:
+        - 320
+        - 342
+        4-6m:
+        - 341
+        - 398
+    standing:
+      gt_detections: 1188
+      mota: null
+      motp: 0.0944
+      idf1: null
+      idp: null
+      idr: 0.5497
+      recall: 0.9554
+      precision: null
+      tp: 1135
+      fp: null
+      fn: 53
+      id_switches: 6
+      fp_per_frame: null
+      idsw_per_min: 3.0769
+      fragmentations: 4
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: null
+      moving_flag:
+        walking_flagged: 0
+        walking_missed: 0
+        standing_flagged: 127
+        standing_ok: 1008
+      recall_by_role:
+        crosser: 0.9405
+        stop_go: 0.965
+        walker: 0.9767
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9863
+        4-6m: 0.9302
+      idtp: 653
+      id_gt_detections: 1188
+      id_hyp_detections: 2843
+      velocity_sq_sum: 0.0
+      velocity_n: 0
+      counts_by_role:
+        crosser:
+        - 553
+        - 588
+        stop_go:
+        - 331
+        - 343
+        walker:
+        - 251
+        - 257
+      counts_by_range:
+        0-2m:
+        - 77
+        - 77
+        2-4m:
+        - 432
+        - 438
+        4-6m:
+        - 626
+        - 673
+    upper_visible:
+      gt_detections: 1916
+      mota: null
+      motp: 0.0955
+      idf1: null
+      idp: null
+      idr: 0.4572
+      recall: 0.9363
+      precision: null
+      tp: 1794
+      fp: null
+      fn: 122
+      id_switches: 7
+      fp_per_frame: null
+      idsw_per_min: 3.5897
+      fragmentations: 7
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1459
+      moving_flag:
+        walking_flagged: 487
+        walking_missed: 206
+        standing_flagged: 127
+        standing_ok: 974
+      recall_by_role:
+        crosser: 0.9159
+        stop_go: 0.9533
+        walker: 0.9436
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9744
+        4-6m: 0.9021
+      idtp: 876
+      id_gt_detections: 1916
+      id_hyp_detections: 3502
+      velocity_sq_sum: 14.7447
+      velocity_n: 693
+      counts_by_role:
+        crosser:
+        - 632
+        - 690
+        stop_go:
+        - 510
+        - 535
+        walker:
+        - 652
+        - 691
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 722
+        - 741
+        4-6m:
+        - 949
+        - 1052
+    partly_hidden:
+      gt_detections: 58
+      mota: null
+      motp: 0.1097
+      idf1: null
+      idp: null
+      idr: 0.6897
+      recall: 0.8276
+      precision: null
+      tp: 48
+      fp: null
+      fn: 10
+      id_switches: 2
+      fp_per_frame: null
+      idsw_per_min: 1.0256
+      fragmentations: 1
+      mostly_tracked: 2
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.2296
+      moving_flag:
+        walking_flagged: 10
+        walking_missed: 4
+        standing_flagged: 0
+        standing_ok: 34
+      recall_by_role:
+        crosser: 1.0
+        stop_go: 0.9583
+        walker: 0.5909
+      recall_by_range:
+        2-4m: 0.7692
+        4-6m: 0.9474
+      idtp: 40
+      id_gt_detections: 58
+      id_hyp_detections: 1756
+      velocity_sq_sum: 0.7382
+      velocity_n: 14
+      counts_by_role:
+        crosser:
+        - 12
+        - 12
+        stop_go:
+        - 23
+        - 24
+        walker:
+        - 13
+        - 22
+      counts_by_range:
+        2-4m:
+        - 30
+        - 39
+        4-6m:
+        - 18
+        - 19
+  no_map_match:
+    all:
+      gt_detections: 1974
+      mota: 0.2026
+      motp: 0.0958
+      idf1: 0.3459
+      idp: 0.2772
+      idr: 0.46
+      recall: 0.9331
+      precision: 0.5623
+      tp: 1842
+      fp: 1434
+      fn: 132
+      id_switches: 8
+      fp_per_frame: 1.2256
+      idsw_per_min: 4.1026
+      fragmentations: 7
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1465
+      moving_flag:
+        walking_flagged: 574
+        walking_missed: 133
+        standing_flagged: 127
+        standing_ok: 1008
+      recall_by_role:
+        crosser: 0.9174
+        stop_go: 0.9535
+        walker: 0.9327
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9641
+        4-6m: 0.9029
+      idtp: 908
+      id_gt_detections: 1974
+      id_hyp_detections: 3276
+      velocity_sq_sum: 15.1837
+      velocity_n: 707
+      counts_by_role:
+        crosser:
+        - 644
+        - 702
+        stop_go:
+        - 533
+        - 559
+        walker:
+        - 665
+        - 713
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 752
+        - 780
+        4-6m:
+        - 967
+        - 1071
+      spurious_person_tracks: 13
+      spurious_person_tracks_per_min: 6.6667
+      false_moving_per_min: 10.0513
+      time_to_track_s:
+        mean: 0.5533
+        median: 0.0
+        events: 15
+      id_kept_through_occlusion: 0.3333
+      occlusion_events: 6
+      clouds_scored: 1170
+      clouds_without_output: 0
+    walking:
+      gt_detections: 786
+      mota: null
+      motp: 0.0981
+      idf1: null
+      idp: null
+      idr: 0.4313
+      recall: 0.8995
+      precision: null
+      tp: 707
+      fp: null
+      fn: 79
+      id_switches: 7
+      fp_per_frame: null
+      idsw_per_min: 3.5897
+      fragmentations: 5
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1465
+      moving_flag:
+        walking_flagged: 574
+        walking_missed: 133
+        standing_flagged: 0
+        standing_ok: 0
+      recall_by_role:
+        crosser: 0.7982
+        stop_go: 0.9352
+        walker: 0.9079
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9357
+        4-6m: 0.8568
+      idtp: 339
+      id_gt_detections: 786
+      id_hyp_detections: 2141
+      velocity_sq_sum: 15.1837
+      velocity_n: 707
+      counts_by_role:
+        crosser:
+        - 91
+        - 114
+        stop_go:
+        - 202
+        - 216
+        walker:
+        - 414
+        - 456
+      counts_by_range:
+        0-2m:
+        - 46
+        - 46
+        2-4m:
+        - 320
+        - 342
+        4-6m:
+        - 341
+        - 398
+    standing:
+      gt_detections: 1188
+      mota: null
+      motp: 0.0944
+      idf1: null
+      idp: null
+      idr: 0.5497
+      recall: 0.9554
+      precision: null
+      tp: 1135
+      fp: null
+      fn: 53
+      id_switches: 7
+      fp_per_frame: null
+      idsw_per_min: 3.5897
+      fragmentations: 4
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: null
+      moving_flag:
+        walking_flagged: 0
+        walking_missed: 0
+        standing_flagged: 127
+        standing_ok: 1008
+      recall_by_role:
+        crosser: 0.9405
+        stop_go: 0.965
+        walker: 0.9767
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9863
+        4-6m: 0.9302
+      idtp: 653
+      id_gt_detections: 1188
+      id_hyp_detections: 2569
+      velocity_sq_sum: 0.0
+      velocity_n: 0
+      counts_by_role:
+        crosser:
+        - 553
+        - 588
+        stop_go:
+        - 331
+        - 343
+        walker:
+        - 251
+        - 257
+      counts_by_range:
+        0-2m:
+        - 77
+        - 77
+        2-4m:
+        - 432
+        - 438
+        4-6m:
+        - 626
+        - 673
+    upper_visible:
+      gt_detections: 1916
+      mota: null
+      motp: 0.0955
+      idf1: null
+      idp: null
+      idr: 0.4572
+      recall: 0.9363
+      precision: null
+      tp: 1794
+      fp: null
+      fn: 122
+      id_switches: 8
+      fp_per_frame: null
+      idsw_per_min: 4.1026
+      fragmentations: 7
+      mostly_tracked: 3
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.1444
+      moving_flag:
+        walking_flagged: 564
+        walking_missed: 129
+        standing_flagged: 127
+        standing_ok: 974
+      recall_by_role:
+        crosser: 0.9159
+        stop_go: 0.9533
+        walker: 0.9436
+      recall_by_range:
+        0-2m: 1.0
+        2-4m: 0.9744
+        4-6m: 0.9021
+      idtp: 876
+      id_gt_detections: 1916
+      id_hyp_detections: 3228
+      velocity_sq_sum: 14.4455
+      velocity_n: 693
+      counts_by_role:
+        crosser:
+        - 632
+        - 690
+        stop_go:
+        - 510
+        - 535
+        walker:
+        - 652
+        - 691
+      counts_by_range:
+        0-2m:
+        - 123
+        - 123
+        2-4m:
+        - 722
+        - 741
+        4-6m:
+        - 949
+        - 1052
+    partly_hidden:
+      gt_detections: 58
+      mota: null
+      motp: 0.1097
+      idf1: null
+      idp: null
+      idr: 0.6897
+      recall: 0.8276
+      precision: null
+      tp: 48
+      fp: null
+      fn: 10
+      id_switches: 2
+      fp_per_frame: null
+      idsw_per_min: 1.0256
+      fragmentations: 1
+      mostly_tracked: 2
+      partly_tracked: 1
+      mostly_lost: 0
+      velocity_rmse: 0.2296
+      moving_flag:
+        walking_flagged: 10
+        walking_missed: 4
+        standing_flagged: 0
+        standing_ok: 34
+      recall_by_role:
+        crosser: 1.0
+        stop_go: 0.9583
+        walker: 0.5909
+      recall_by_range:
+        2-4m: 0.7692
+        4-6m: 0.9474
+      idtp: 40
+      id_gt_detections: 58
+      id_hyp_detections: 1482
+      velocity_sq_sum: 0.7382
+      velocity_n: 14
+      counts_by_role:
+        crosser:
+        - 12
+        - 12
+        stop_go:
+        - 23
+        - 24
+        walker:
+        - 13
+        - 22
+      counts_by_range:
+        2-4m:
+        - 30
+        - 39
+        4-6m:
+        - 18
+        - 19
+candidates:
+  full:
+    tp: 1832
+    fp: 1436
+    fn: 142
+    recall: 0.9281
+    precision: 0.5606
+  no_split:
+    tp: 1783
+    fp: 917
+    fn: 191
+    recall: 0.9032
+    precision: 0.6604
+  no_still:
+    tp: 1830
+    fp: 1723
+    fn: 144
+    recall: 0.9271
+    precision: 0.5151
+  no_map_match:
+    tp: 1832
+    fp: 1436
+    fn: 142
+    recall: 0.9281
+    precision: 0.5606
+scenario:
+  family: lab
+  factors:
+    robot_mode: patrol
+    density: high
+    loc_error: none
+    map_change: none
+  people: 4
+  roles:
+    walker: 1
+    stop_go: 1
+    crosser: 2
+  robot_mode: patrol
+visible_fraction: 0.4218
+run:
+  rtf: 0.998
+  clouds: 1199
+  wall_time_s: 120.3

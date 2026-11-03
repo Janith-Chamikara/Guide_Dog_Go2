@@ -1,0 +1,163 @@
+world: w10_bld_rmf_airport_terminal
+index: 10
+family: bld_rmf_airport_terminal
+seed: 69001137
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: high
+  loc_error: medium
+  map_change: none
+robot:
+  mode: guide
+  speed: 0.299
+  pitch_bias_deg: 3.31
+  start:
+  - 104.15
+  - -20.15
+  - -1.6013
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.851
+  max_speed: 0.29
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.786
+  max_speed: 0.31
+- name: person_03
+  role: follower
+  group: -1
+  height: 1.634
+  max_speed: 0.3
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.801
+  max_speed: 1.31
+- name: person_05
+  role: group
+  group: 1
+  height: 1.676
+  max_speed: 1.07
+- name: person_06
+  role: group
+  group: 1
+  height: 1.736
+  max_speed: 10.86
+- name: person_07
+  role: group
+  group: 1
+  height: 1.76
+  max_speed: 21.72
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.64
+  max_speed: 1.51
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.693
+  max_speed: 1.28
+- name: person_10
+  role: stop_go
+  group: -1
+  height: 1.687
+  max_speed: 0.87
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.656
+  max_speed: 0.9
+- name: person_12
+  role: stop_go
+  group: -1
+  height: 1.654
+  max_speed: 0.88
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.812
+  max_speed: 1.51
+- name: person_14
+  role: walker
+  group: -1
+  height: 1.699
+  max_speed: 1.45
+- name: person_15
+  role: group
+  group: 2
+  height: 1.811
+  max_speed: 1.17
+- name: person_16
+  role: group
+  group: 2
+  height: 1.6
+  max_speed: 11.0
+- name: person_17
+  role: group
+  group: 2
+  height: 1.844
+  max_speed: 21.99
+- name: person_18
+  role: crosser
+  group: -1
+  height: 1.797
+  max_speed: 1.3
+counts:
+  people: 18
+  roles:
+    stander: 2
+    follower: 1
+    walker: 5
+    group: 6
+    stop_go: 2
+    crosser: 2
+  objects: 6
+  unmapped_objects: 6
+  person_like_distractors: 3
+  moved_furniture: 0
+  walkable_area_m2: 2709.8
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 69001138
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Open-RMF airport terminal (L1): Apache-2.0 (building map) + CC-BY-4.0 / CC0 (OpenRobotics
+  Fuel models). airport_terminal map from Open-RMF rmf_demos (rmf_demos_maps, Apache-2.0);
+  furniture models by Open Robotics, Gazebo Fuel (CC-BY 4.0 / CC0)'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 2
+  map_mode: lidar
+resource_paths:
+- buildings/rmf_airport_terminal/models
+- buildings/rmf_maps_src/fuel_models
+map_bounds:
+- 84.0
+- -61.0
+- 146.0
+- -2.6
+attrs:
+  seed_xy: (115.2, -29.2)

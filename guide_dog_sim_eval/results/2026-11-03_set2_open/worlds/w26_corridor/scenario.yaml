@@ -1,0 +1,156 @@
+world: w26_corridor
+index: 26
+family: corridor
+seed: 441109277
+duration: 120.0
+factors:
+  robot_mode: static
+  density: medium
+  loc_error: none
+  map_change: many
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 2.92
+  start:
+  - 21.55
+  - 13.45
+  - -2.7152
+people:
+- name: person_01
+  role: seated
+  group: -1
+  height: 1.791
+  max_speed: 0.0
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.609
+  max_speed: 0.3
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.568
+  max_speed: 0.28
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.871
+  max_speed: 0.28
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.833
+  max_speed: 1.22
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.536
+  max_speed: 1.41
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.801
+  max_speed: 1.31
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.77
+  max_speed: 1.18
+- name: person_09
+  role: crosser
+  group: -1
+  height: 1.814
+  max_speed: 1.14
+- name: person_10
+  role: crosser
+  group: -1
+  height: 1.71
+  max_speed: 1.18
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.552
+  max_speed: 1.25
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.617
+  max_speed: 1.07
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.777
+  max_speed: 1.48
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.689
+  max_speed: 1.13
+counts:
+  people: 14
+  roles:
+    seated: 1
+    stander: 3
+    walker: 5
+    crosser: 5
+  objects: 85
+  unmapped_objects: 20
+  person_like_distractors: 8
+  moved_furniture: 6
+  walkable_area_m2: 369.5
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 89 viewpoints)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 441109278
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"AdjTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTable" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Bookshelf" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Drawer" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Fridge" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MetalCabinet" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"Picking_Shelves" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SmallCubicle" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Sofa" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VendingMachine" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Cafe table" by Nate Koenig (Gazebo Fuel, spotlightss), CC0 1.0'
+style:
+  fuel_models: 42
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 38.290176636265684
+- 16.28891710213327
+attrs:
+  corridor_y: (6.520661888645542, 8.768255213487729)
