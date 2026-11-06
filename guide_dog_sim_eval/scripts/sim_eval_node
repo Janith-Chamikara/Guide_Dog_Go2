@@ -43,7 +43,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from guide_dog_sim_eval import paths as P  # noqa: E402
 
 PERSON_RADIUS = 0.45  # m around a person's centre: LiDAR points counted as theirs
-TRACK_FIELDS = ('x', 'y', 'z', 'id', 'vx', 'vy', 'state', 'person', 'moving', 'still')
+# 'candidate' is 'person' in trackers before feat/host_mode (80a5663); both are recorded as person
+TRACK_FIELDS = ('x', 'y', 'z', 'id', 'vx', 'vy', 'state', 'person', 'candidate', 'moving', 'still')
 
 
 def stamp_msg(t):
@@ -321,8 +322,9 @@ class SimEval(Node):
         a = point_cloud2.read_points_numpy(msg, field_names=fields)
         for row in a:
             d = dict(zip(fields, row))
+            person = d['person'] if 'person' in d else d['candidate']
             self.tracks[key].append((t, int(d['id']), d['x'], d['y'], d['z'], d['vx'], d['vy'],
-                                     d['state'], d['person'], d['moving'], d.get('still', 0.0)))
+                                     d['state'], person, d['moving'], d.get('still', 0.0)))
 
     def on_cands(self, key, msg):
         if self.done:

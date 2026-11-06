@@ -1,0 +1,105 @@
+world: h006_standing
+index: 6
+family: floor15
+kind: standing
+expect: none
+seed: 869848142
+duration: 115.0
+t_go: 40.0
+station:
+- -7.362
+- 7.142
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.4397
+  - 5.6936
+  - -3.0158
+people:
+- name: stander_01
+  role: stander
+  height: 1.694
+  spot:
+  - -8.754
+  - 4.384
+  dist: 3.09
+- name: stander_02
+  role: stander
+  height: 1.781
+  spot:
+  - -8.002
+  - 4.658
+person_like:
+- - -26.887
+  - -0.133
+- - -7.437
+  - 3.817
+- - -4.337
+  - 9.867
+- - -7.837
+  - -11.433
+- - -2.187
+  - 6.867
+- - -1.087
+  - -2.633
+- - -4.837
+  - 0.667
+- - -8.187
+  - -10.133
+- - -13.837
+  - 5.317
+- - -7.887
+  - -12.533
+- - -2.087
+  - -10.933
+- - -20.637
+  - 5.867
+counts:
+  people: 2
+  roles:
+    stander: 2
+  objects: 23
+  unmapped_objects: 21
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 12
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

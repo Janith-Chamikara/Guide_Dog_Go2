@@ -1,0 +1,108 @@
+world: h029_from_side
+index: 29
+family: floor15
+kind: from_side
+expect: greet
+seed: 229634272
+duration: 128.57999999999998
+t_go: 40.0
+station:
+- -7.162
+- 16.442
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.5995
+  - 16.5094
+  - 2.639
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.506
+  stop:
+  - -5.377
+  - 16.123
+  stop_dist: 1.81
+  stop_bearing_deg: 94.9
+  t_arrive: 58.72
+  t_leave: 113.58
+  speed: 0.94
+  order: 1
+  enrolled: true
+  face_name: Guest0291
+- name: background_01
+  role: background
+  height: 1.782
+  speed: 1.03
+- name: background_02
+  role: background
+  height: 1.768
+  speed: 0.86
+person_like:
+- - -4.637
+  - -16.533
+- - -9.787
+  - 8.417
+- - -13.437
+  - 7.917
+- - -11.837
+  - 6.217
+- - -4.037
+  - 1.117
+- - -24.837
+  - 5.967
+- - -18.037
+  - 11.817
+- - -7.437
+  - 11.417
+- - -27.187
+  - 4.917
+- - -8.937
+  - 2.267
+- - -7.687
+  - -0.083
+counts:
+  people: 3
+  roles:
+    visitor: 1
+    background: 2
+  objects: 20
+  unmapped_objects: 18
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

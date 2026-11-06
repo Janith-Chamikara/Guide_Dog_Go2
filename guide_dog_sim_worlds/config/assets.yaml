@@ -1,0 +1,38 @@
+# Third-party assets that some worlds need and Gazebo Fuel does not serve.
+# fetch_world_assets clones each one at its pinned commit into the assets folder
+# (default ~/.cache/guide_dog_sim_worlds, or $GUIDE_DOG_SIM_WORLDS_ASSETS): only the
+# `sparse` paths if given, then applies its `fixes`. world.launch.py adds its
+# resource_paths to GZ_SIM_RESOURCE_PATH for the worlds listed (and so does
+# `source install/setup.bash`, for plain gz sim).
+aws-robomaker-hospital-world:
+  url: https://github.com/aws-robotics/aws-robomaker-hospital-world.git
+  commit: 7161eb8448f5cba6a469da7a79ae5d660b0b7f58
+  license: MIT-0
+  resource_paths: [models]
+  worlds: [hospital]
+aws-robomaker-bookstore-world:
+  url: https://github.com/aws-robotics/aws-robomaker-bookstore-world.git
+  commit: f5a2aaacd5418f9ecfa30f79e788856417f17c13
+  license: MIT-0
+  resource_paths: [models]
+  worlds: [bookstore]
+  fixes:
+    # its model.sdf files point at file://models/..., which gz-sim cannot resolve
+    - {files: 'models/*/model.sdf', find: 'file://models/', replace: 'model://'}
+    # the mesh files are named aws_spotlight_01_* (lower case)
+    - {files: 'models/aws_robomaker_retail_Spotlight_01/model.sdf', find: 'aws_Spotlight_01_', replace: 'aws_spotlight_01_'}
+easynav_playgrounds:
+  # the AWS RoboMaker small house (MIT-0), ported to gz-sim by EasyNavigation (Apache-2.0)
+  url: https://github.com/EasyNavigation/easynav_playgrounds.git
+  commit: 937b671a327bb153178b2839f04ea2e31f3d9f35
+  license: Apache-2.0 (package), MIT-0 (AWS small house models)
+  sparse: [/README.md, /playground_kobuki/easynav_playground_kobuki_worlds/]
+  resource_paths: [playground_kobuki/easynav_playground_kobuki_worlds/models]
+  worlds: [house]
+clearpath_simulator:
+  url: https://github.com/clearpathrobotics/clearpath_simulator.git
+  commit: bbb4853741a7b52c28addd65f1ddc28f225855a5
+  license: BSD-3-Clause
+  sparse: [/LICENSE, /clearpath_gz/meshes/office/, /clearpath_gz/worlds/office.sdf]
+  resource_paths: [clearpath_gz/meshes]
+  worlds: [office]

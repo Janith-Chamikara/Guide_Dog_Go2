@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Run the host mission (guide_dog_host) in one floor_15 trial and score it.
+
+  ros2 run guide_dog_sim_eval run_host_trial TRIAL_DIR [--results DIR] [--domain N] [--gui] [--rviz]
+
+Needs two builds outside this workspace (see results/README.md, "Host mode on floor_15"):
+  GUIDE_DOG_HOST_INSTALL   colcon install with guide_dog_host and its guide_dog_interfaces
+                           (feat/host_mode); sourced on top of this workspace
+  GUIDE_DOG_HOST_TRACKER   colcon install with guide_dog_tracking (feat/host_mode)
+and unitree_go's messages (UNITREE_ROS2_INSTALL, default ~/unitree_ros2/install).
+
+Starts, each in its own process group, with its own Gazebo partition and
+ROS domain: gz sim (headless), ros_gz_bridge (/clock, /lidar_points),
+host_sim_node (robot, IMU, camera, TTS; records), lidar_tracker as
+/lidar_tracker, pointcloud_to_laserscan (/scan, the robot's slice), Nav2 as
+on the robot (controller, planner, behavior and bt_navigator servers with
+config/host_nav2.yaml, the robot's DWB parameters ported to Jazzy; no AMCL:
+localization is exact) and host_fsm with config/host_mission.yaml, the
+trial's station and use_sim_time. host_sim_node calls /start_mission once all are up. Writes
+RESULTS/<trial>/ (robot.csv, detections.csv, tracks.csv, events.csv,
+run.yaml, status.yaml, outcome.yaml, logs/).
+"""
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+
+
+def share(pkg):
+    from ament_index_python.packages import get_package_share_directory
+    return get_package_share_directory(pkg)
+
+
+def sourced(env, scripts):
+    """env after sourcing the given setup scripts in bash."""
+    cmd = ' && '.join(f'source "{s}"' for s in scripts) + ' && env -0'
+    out = subprocess.run(['bash', '-c', cmd], env=env, capture_output=True, check=True).stdout
+    return dict(kv.split('=', 1) for kv in out.decode().split('\0') if '=' in kv)
+
+
+def install_dir(value, var, what):
+    p = os.path.abspath(os.path.expanduser(value or os.environ.get(var, '')))
+    if not value and not os.environ.get(var):
+        raise SystemExit(f'{what}: pass it or set {var}')
+    if not os.path.isfile(os.path.join(p, 'local_setup.bash')):
+        raise SystemExit(f'{what}: no colcon install at {p}')
+    return p
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('trial_dir')
+    ap.add_argument('--results', default='sim_eval/host_results')
+    ap.add_argument('--domain', type=int)
+    ap.add_argument('--timeout', type=float, help='wall-clock limit (s)')
+    ap.add_argument('--host-install', help='default $GUIDE_DOG_HOST_INSTALL')
+    ap.add_argument('--tracker-install', help='default $GUIDE_DOG_HOST_TRACKER')
+    ap.add_argument('--unitree-install', default=os.environ.get('UNITREE_ROS2_INSTALL', '~/unitree_ros2/install'))
+    ap.add_argument('--nav2-params', help='default: this package\'s config/host_nav2.yaml')
+    ap.add_argument('--host-params', help='extra host_fsm parameters file (after host_mission.yaml)')
+    ap.add_argument('--assets', help='assets root (Fuel furniture)')
+    ap.add_argument('--turn-deadband', type=float, default=0.0,
+                    help='rad/s: the simulated Go2 ignores turns on the spot slower than this (default 0)')
+    ap.add_argument('--gui', action='store_true')
+    ap.add_argument('--rviz', action='store_true')
+    a = ap.parse_args()
+
+    trial = os.path.abspath(os.path.expanduser(a.trial_dir))
+    with open(os.path.join(trial, 'scenario.yaml')) as f:
+        sc = yaml.safe_load(f)
+    name = sc['world']
+    out = os.path.join(os.path.abspath(os.path.expanduser(a.results)), name)
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    logs = os.path.join(out, 'logs')
+    os.makedirs(logs)
+
+    host = install_dir(a.host_install, 'GUIDE_DOG_HOST_INSTALL', 'host mission build')
+    tracker = install_dir(a.tracker_install, 'GUIDE_DOG_HOST_TRACKER', 'host mode tracker build')
+    unitree = os.path.abspath(os.path.expanduser(a.unitree_install))
+    scripts = [os.path.join(unitree, 'local_setup.bash')] if os.path.isfile(
+        os.path.join(unitree, 'local_setup.bash')) else []
+    env = sourced(dict(os.environ), scripts + [os.path.join(host, 'local_setup.bash')])
+    pkg_share = share('guide_dog_sim_eval')
+    env['GZ_PARTITION'] = f'gdse_{name}_{os.getpid()}'
+    env['GZ_IP'] = '127.0.0.1'
+    env['ROS_DOMAIN_ID'] = str(a.domain if a.domain is not None else 10 + os.getpid() % 90)
+    env['ROS_AUTOMATIC_DISCOVERY_RANGE'] = 'LOCALHOST'
+    env['RCUTILS_COLORIZED_OUTPUT'] = '0'
+    if env.get('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp').startswith('rmw_fastrtps') and \
+            'FASTRTPS_DEFAULT_PROFILES_FILE' not in env and 'FASTDDS_DEFAULT_PROFILES_FILE' not in env:
+        profile = os.path.join(pkg_share, 'config', 'fastdds_large_shm.xml')  # see run_sim
+        env['FASTRTPS_DEFAULT_PROFILES_FILE'] = env['FASTDDS_DEFAULT_PROFILES_FILE'] = profile
+    from guide_dog_sim_eval import buildings as B
+    res_paths = B.resolve(sc.get('resource_paths', []), B.assets_for_world(trial, a.assets))
+    env['GZ_SIM_RESOURCE_PATH'] = os.pathsep.join([trial] + res_paths + [env.get('GZ_SIM_RESOURCE_PATH', '')])
+
+    # Parameters: the tracker's own config, host_mission.yaml + the trial's station
+    tprefix = os.path.join(tracker, 'guide_dog_tracking')
+    with open(os.path.join(tprefix, 'share', 'guide_dog_tracking', 'config', 'lidar_tracker.yaml')) as f:
+        tparams = dict(yaml.safe_load(f)['lidar_tracker']['ros__parameters'])
+    tparams['use_sim_time'] = True
+    params_dir = os.path.join(out, 'params')
+    os.makedirs(params_dir)
+    with open(os.path.join(params_dir, 'lidar_tracker.yaml'), 'w') as f:
+        yaml.safe_dump({'lidar_tracker': {'ros__parameters': tparams}}, f, sort_keys=False)
+    hprefix = os.path.join(host, 'guide_dog_host')
+    host_yaml = os.path.join(hprefix, 'share', 'guide_dog_host', 'config', 'host_mission.yaml')
+    shutil.copy2(host_yaml, params_dir)
+    stx, sty, styaw = sc['station']
+    dx, dy, dyaw = sc['destination']
+    trial_params = dict(station_x=float(stx), station_y=float(sty), station_yaw_deg=float(styaw) * 57.29577951308232,
+                        destination_x=float(dx), destination_y=float(dy), destination_yaw_deg=float(dyaw),
+                        use_sim_time=True)
+    with open(os.path.join(params_dir, 'host_trial.yaml'), 'w') as f:
+        yaml.safe_dump({'/**': {'ros__parameters': trial_params}}, f, sort_keys=False)
+    nav2_params = os.path.abspath(a.nav2_params) if a.nav2_params else os.path.join(pkg_share, 'config',
+                                                                                     'host_nav2.yaml')
+    shutil.copy2(nav2_params, params_dir)
+    sim_time = os.path.join(params_dir, 'use_sim_time.yaml')
+    with open(sim_time, 'w') as f:  # every node, the costmaps inside the servers too
+        yaml.safe_dump({'/**': {'ros__parameters': {'use_sim_time': True}}}, f)
+
+    from guide_dog_sim_eval.procs import Procs
+    duration = float(sc['duration'])
+    timeout = a.timeout or duration * 4 + 240
+    status = dict(world=name, trial_dir=trial, domain=int(env['ROS_DOMAIN_ID']), ok=False,
+                  host_build=host, tracker_build=tracker)
+    pr = Procs(env, logs)
+    t0 = time.monotonic()
+    try:
+        pr.start('gz', ['gz', 'sim', '-s', '-r', '--headless-rendering', '--render-engine-server', 'ogre2', '-v', '3',
+                        os.path.join(trial, 'world.sdf')], cwd=trial)
+        if a.gui:
+            pr.start('gz_gui', ['gz', 'sim', '-g', '-v', '2'])
+        pr.start('bridge', ['ros2', 'run', 'ros_gz_bridge', 'parameter_bridge',
+                            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+                            '/lidar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
+                            '--ros-args', '-r', '/lidar/points:=/lidar_points'])
+        node = pr.start('host_sim', ['ros2', 'run', 'guide_dog_sim_eval', 'host_sim_node', '--ros-args',
+                                     '-p', f'world_dir:={trial}', '-p', f'out_dir:={out}', '-p', 'use_sim_time:=true',
+                                     '-p', f'turn_deadband:={a.turn_deadband}'])
+        pr.start('tracker', [os.path.join(tprefix, 'lib', 'guide_dog_tracking', 'lidar_tracker'), '--ros-args',
+                             '-r', '__node:=lidar_tracker', '--params-file',
+                             os.path.join(params_dir, 'lidar_tracker.yaml')])
+        # The robot's /scan (guide_dog_navigation/config/pointcloud_to_laserscan.yaml): +-5 cm at the LiDAR
+        pr.start('scan', ['ros2', 'run', 'pointcloud_to_laserscan', 'pointcloud_to_laserscan_node', '--ros-args',
+                          '-r', 'cloud_in:=/lidar_points', '-r', 'scan:=/scan', '-p', f'target_frame:={sc["lidar"]["frame"]}',
+                          '-p', 'transform_tolerance:=0.05', '-p', 'min_height:=-0.05', '-p', 'max_height:=0.05',
+                          '-p', 'angle_increment:=0.00872665', '-p', 'scan_time:=0.1', '-p', 'range_min:=0.25',
+                          '-p', 'range_max:=20.0', '-p', 'use_inf:=true', '-p', 'inf_epsilon:=1.0',
+                          '-p', 'use_sim_time:=true'])
+        servers = [('controller_server', 'nav2_controller'), ('planner_server', 'nav2_planner'),
+                   ('behavior_server', 'nav2_behaviors'), ('bt_navigator', 'nav2_bt_navigator')]
+        for exe, pkg in servers:
+            pr.start(exe, ['ros2', 'run', pkg, exe, '--ros-args', '--params-file', nav2_params,
+                           '--params-file', sim_time])
+        # A moment for discovery first: a server's reply to the manager's first change_state was once
+        # lost (Fast DDS "failed to send response"), and the manager then waits for it forever
+        time.sleep(4.0)
+        pr.start('nav2', ['ros2', 'run', 'nav2_lifecycle_manager', 'lifecycle_manager', '--ros-args',
+                          '-r', '__node:=lifecycle_manager_navigation', '-p', 'autostart:=true',
+                          '-p', f'node_names:=[{",".join(n for n, _ in servers)}]', '-p', 'use_sim_time:=true'])
+        pr.start('host_fsm', [os.path.join(hprefix, 'lib', 'guide_dog_host', 'host_fsm'), '--ros-args',
+                              '--params-file', host_yaml, '--params-file', os.path.join(params_dir, 'host_trial.yaml')]
+                 + (['--params-file', os.path.abspath(a.host_params)] if a.host_params else []))
+        if a.rviz:
+            pr.start('rviz', ['rviz2', '--ros-args', '-p', 'use_sim_time:=true'])
+        print(f'[{name}] {sc["kind"]} at station {sc["station"]}, {duration:.0f} s sim, '
+              f'domain {env["ROS_DOMAIN_ID"]}, logs {logs}', flush=True)
+        while True:
+            if node.poll() is not None:
+                break
+            dead = [n for n in ('gz', 'tracker', 'host_fsm', 'nav2', 'controller_server', 'bt_navigator')
+                    if pr.procs[n].poll() is not None]
+            if dead:
+                status['error'] = f'{dead[0]} exited (see logs/{dead[0]}.log)'
+                break
+            if time.monotonic() - t0 > timeout:
+                status['error'] = f'timeout after {timeout:.0f} s'
+                break
+            time.sleep(0.5)
+    finally:
+        pr.stop()
+    status['wall_time_s'] = round(time.monotonic() - t0, 1)
+    run_file = os.path.join(out, 'run.yaml')
+    if os.path.exists(run_file):
+        with open(run_file) as f:
+            run = yaml.safe_load(f)
+        status['rtf'] = run.get('rtf')
+        if not run.get('started'):
+            status.setdefault('error', 'the stack never came up (no /start_mission)')
+        status['ok'] = 'error' not in status
+    else:
+        status.setdefault('error', 'host_sim_node wrote no results (see logs/host_sim.log)')
+    with open(os.path.join(out, 'status.yaml'), 'w') as f:
+        yaml.safe_dump(status, f, sort_keys=False)
+    if status['ok']:
+        from guide_dog_sim_eval.host_metrics import score_trial
+        o = score_trial(out, trial)
+        print(f'[{name}] {o["result"]}: {o["summary"]}', flush=True)
+    print(f'[{name}] {"OK" if status["ok"] else "FAILED: " + status.get("error", "")} '
+          f'({status["wall_time_s"]} s wall)', flush=True)
+    sys.exit(0 if status['ok'] else 1)
+
+
+if __name__ == '__main__':
+    main()

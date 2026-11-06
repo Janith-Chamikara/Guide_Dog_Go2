@@ -1,0 +1,90 @@
+world: h104_standing
+index: 104
+family: floor15
+kind: standing
+expect: none
+seed: 1812980229
+duration: 115.0
+t_go: 40.0
+station:
+- -7.2759
+- 2.9321
+- 0.0
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.2819
+  - 2.2509
+  - 1.8247
+people:
+- name: stander_01
+  role: stander
+  height: 1.579
+  spot:
+  - -5.317
+  - -0.146
+  dist: 3.65
+- name: stander_02
+  role: stander
+  height: 1.667
+  spot:
+  - -5.048
+  - -0.899
+person_like:
+- - -28.937
+  - 5.317
+- - -11.287
+  - 13.917
+- - -7.387
+  - -0.783
+- - -0.937
+  - -15.983
+- - -17.137
+  - 4.217
+- - -23.037
+  - 6.267
+- - -9.687
+  - 0.817
+- - 1.463
+  - 8.667
+counts:
+  people: 2
+  roles:
+    stander: 2
+  objects: 17
+  unmapped_objects: 15
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

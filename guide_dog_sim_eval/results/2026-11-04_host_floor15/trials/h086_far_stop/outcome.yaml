@@ -1,0 +1,46 @@
+world: h086_far_stop
+kind: far_stop
+expect: greet
+result: wrong_person
+summary: wrong_person, greeted background_01 after -17.99 s, 1 engagements (0 on nobody)
+station:
+- -6.262
+- -2.458
+- 1.5708
+t_start: 6.0
+t_watch: 9.3
+greeting:
+  t: 32.68
+  text: Hello! Please follow me, I will take you to the fridge. Stay close behind
+    me.
+  person: background_01
+  role: background
+  then:
+    distance_m: 7.21
+    speed: 1.04
+    moving: away
+engagements:
+- t: 20.26
+  track: 21
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - ORIENT
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: background_01
+  role: background
+reasons: []
+detail:
+  visitor_arrived: 50.67
+  time_to_greet_s: -17.99
+  name: no name, not enrolled
+robot:
+  walked_m: 0.77
+  nearest_person_m: 0.52
+  collisions: 0
+rtf: 0.572
+timing_ok: true

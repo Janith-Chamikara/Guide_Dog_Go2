@@ -32,6 +32,12 @@ install(PROGRAMS
   scripts/build_map
   scripts/export_results
   scripts/fetch_assets
+  scripts/gen_host_trials
+  scripts/run_host_trial
+  scripts/run_host_batch
+  scripts/host_sim_node
+  scripts/host_report
+  scripts/export_host_results
   DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY config data asset_tools DESTINATION share/${PROJECT_NAME})

@@ -1,0 +1,117 @@
+% Needs \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\caption{Person tracking over all simulated worlds (pooled).}
+\label{tab:sim_overall}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Variant & MOTA & IDF1 & Rec. & Prec. & IDSW/min & FP/frame & MOTP (m) \\
+\midrule
+full & 29.8 & 51.2 & 86.2 & 60.6 & 4.86 & 1.27 & 0.09 \\
+host\_mode & 29.9 & 51.3 & 86.3 & 60.6 & 4.70 & 1.27 & 0.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{MOTA (\%) by family.}
+\label{tab:sim_family}
+\begin{tabular}{lrrr}
+\toprule
+Family & full MOTA & host\_mode MOTA & full IDF1 \\
+\midrule
+bld\_aws\_bookstore & -15.8 & -15.7 & 19.1 \\
+bld\_aws\_hospital & 89.4 & 90.2 & 82.9 \\
+bld\_aws\_small\_house & 0.8 & -2.1 & 39.6 \\
+bld\_aws\_small\_warehouse & 45.5 & 47.3 & 49.0 \\
+bld\_clearpath\_office & 96.7 & 96.5 & 78.3 \\
+bld\_distribution\_warehouse & 99.2 & 99.2 & 79.3 \\
+bld\_fuel\_cafe & 34.7 & 34.9 & 48.0 \\
+bld\_iscas\_museum & 23.4 & 27.3 & 47.2 \\
+bld\_kitchen\_dining & -416.4 & -416.5 & 20.8 \\
+bld\_pal\_home & -14.2 & -14.5 & 43.0 \\
+bld\_pal\_office & 97.1 & 96.5 & 80.2 \\
+bld\_pal\_small\_office & -163.6 & -165.4 & 25.7 \\
+bld\_rmf\_airport\_terminal & 67.8 & 67.8 & 57.1 \\
+bld\_rmf\_clinic & 91.8 & 92.2 & 67.2 \\
+bld\_rmf\_hotel & 83.8 & 83.4 & 82.5 \\
+bld\_rmf\_office & -228.8 & -230.4 & 14.6 \\
+bld\_tb3\_house & -97.5 & -98.1 & 15.3 \\
+bld\_willow\_garage & 90.2 & 90.2 & 77.8 \\
+cafeteria & -186.2 & -185.8 & 22.1 \\
+classroom & -3.4 & -2.4 & 32.3 \\
+corridor & 32.2 & 32.4 & 64.3 \\
+depot & 35.3 & 30.0 & 71.7 \\
+floor15 & 93.5 & 90.6 & 62.3 \\
+lab & 55.9 & 56.2 & 52.2 \\
+library & 21.2 & 21.8 & 43.6 \\
+lobby & 59.1 & 59.2 & 59.4 \\
+open\_office & 29.0 & 29.6 & 42.8 \\
+retail & 28.0 & 26.5 & 51.9 \\
+warehouse & 72.0 & 71.8 & 66.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{MOTA (\%) by robot mode.}
+\label{tab:sim_robot_mode}
+\begin{tabular}{lrrr}
+\toprule
+Robot mode & full MOTA & host\_mode MOTA & full IDF1 \\
+\midrule
+static & 14.3 & 14.5 & 51.9 \\
+rotate & 68.0 & 68.0 & 61.8 \\
+patrol & -3.2 & -3.0 & 43.1 \\
+guide & 35.8 & 35.9 & 49.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{MOTA (\%) by density.}
+\label{tab:sim_density}
+\begin{tabular}{lrrr}
+\toprule
+Density & full MOTA & host\_mode MOTA & full IDF1 \\
+\midrule
+low & -32.0 & -32.0 & 36.1 \\
+medium & 40.7 & 41.0 & 52.9 \\
+high & 46.1 & 46.2 & 57.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{MOTA (\%) by loc error.}
+\label{tab:sim_loc_error}
+\begin{tabular}{lrrr}
+\toprule
+Loc error & full MOTA & host\_mode MOTA & full IDF1 \\
+\midrule
+none & 1.9 & 2.3 & 47.4 \\
+low & 31.8 & 32.0 & 51.1 \\
+medium & 38.5 & 37.9 & 54.5 \\
+high & 48.8 & 49.1 & 53.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{MOTA (\%) by map change.}
+\label{tab:sim_map_change}
+\begin{tabular}{lrrr}
+\toprule
+Map change & full MOTA & host\_mode MOTA & full IDF1 \\
+\midrule
+none & 39.7 & 39.7 & 55.2 \\
+some & -5.5 & -5.0 & 38.7 \\
+many & 42.6 & 42.7 & 57.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

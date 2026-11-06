@@ -1,0 +1,8 @@
+world,kind,result,greeted,greeted_role,time_to_greet_s,time_to_engage_s,engage_rule,name,why,engagements,on_nobody,greeted_distance_m,greeted_moving,walked_m,nearest_person_m,collisions,rtf
+h000_walk_up,walk_up,wrong_person,background_01,background,-20.84,,,"no name, not enrolled",,1,0,12.02,away,0.94,1.62,0,0.646
+h001_from_side,from_side,success,visitor_01,visitor,2.37,-7.59,is coming towards me,right name,,1,0,2.26,still,0.89,0.06,0,0.642
+h002_far_stop,far_stop,success,visitor_01,visitor,6.58,1.98,stopped further away,right name,,1,0,2.45,still,1.99,2.24,0,0.573
+h003_busy,busy,success,visitor_01,visitor,5.17,-3.21,is coming towards me,"no name, not enrolled",,2,0,1.84,still,4.34,1.41,0,0.579
+h004_two_visitors,two_visitors,success,visitor_01,visitor,9.66,-4.8,is coming towards me,right name,,1,0,1.48,still,1.57,0.06,0,0.64
+h005_pass_by,pass_by,success,,,,,,,,1,0,,,4.94,1.55,0,0.654
+h006_standing,standing,success,,,,,,,,0,0,,,1.16,1.15,0,0.721

@@ -108,9 +108,35 @@ Useful options:
 | | `--building NAME --out WORLDS/_maps` | Explores an open building from its seed (frontiers, then a 3 m coverage grid) |
 | | `--world-dir W` | Rebuilds a generated world's map from its mapped furniture |
 | `fetch_assets` | `--assets DIR [--only NAME]` | Downloads the open buildings and Fuel models (no sudo) |
-| `export_results` | `--results R --worlds W --dest D --tracker-commit C` | Copies a result set's small files into the repository |
+| `export_results` | `--results R --worlds W --dest D --tracker-commit C` | Copies a result set's small files into the repository (`--tracker-commit VARIANT=C` per variant for several builds) |
 
-New tracker variants: add an entry to `config/trackers.yaml` (any `lidar_tracker` parameter) and pass `--configs`. A run's `params/` folder keeps the exact parameters used.
+New tracker variants: add an entry to `config/trackers.yaml` (any `lidar_tracker` parameter) and pass `--configs`. A run's `params/` folder keeps the exact parameters used. A variant with `install: <colcon install folder>` runs another build of `guide_dog_tracking` (another branch or commit) with that build's own `config/lidar_tracker.yaml`; `host_mode` (`feat/host_mode`) is one, see [results/README.md](results/README.md#reproducing).
+
+`aggregate RESULTS --compare A,B` adds B − A for the main measures with 95 % intervals from a paired bootstrap over worlds (`compare_A_B.csv`).
+
+## Host mission trials (closed loop, floor_15)
+
+The host mission on `feat/host_mode` (`guide_dog_host`) run unchanged in simulation, from WATCH to GREET: the robot waits at a station on floor_15, turns, walks, checks with the camera and greets. What it talks to is simulated:
+
+| On the robot | In the trial |
+|---|---|
+| Go2 sport mode (`/cmd_vel`), `/sportmodestate` IMU yaw, odometry | `host_sim_node`: integrates `/cmd_vel` (x, y, yaw) with 0.2 s dead time and acceleration limits, moves the rig with pose commands, stops at walls; publishes `/odom`, TF, `/sportmodestate` |
+| Hesai XT16 + `lidar_tracker` | the same simulated LiDAR and the `feat/host_mode` tracker as `/lidar_tracker` |
+| RealSense + `face_recognition_node` (`publish_people`) | `host_camera.py`: `/detected_face` from the ground truth with the node's per-frame choice (a recognised track, else a face among the best two boxes, else the best box as "Person"), 35° each side, walls and nearer people hide, detection and recognition rates as parameters |
+| AMCL, Nav2 (`guide_dog_navigation`, Foxy, DWB) | exact localization; Nav2 Jazzy with the robot's DWB parameters ported (`config/host_nav2.yaml`) |
+| `tts_node` | `/speak` answered at once and recorded |
+
+```bash
+# Builds outside the workspace: the host mission and its interfaces, and its tracker (see results/README.md)
+export GUIDE_DOG_HOST_INSTALL=~/sim_eval/host/host_670295e/install GUIDE_DOG_HOST_TRACKER=~/sim_eval/trackers/host_mode_670295e/install
+ros2 run guide_dog_sim_eval gen_host_trials --out ~/sim_eval/host_trials --count 105 --fuel
+ros2 run guide_dog_sim_eval run_host_batch --trials ~/sim_eval/host_trials --results ~/sim_eval/host_results --jobs 2
+ros2 run guide_dog_sim_eval host_report ~/sim_eval/host_results --trials ~/sim_eval/host_trials
+```
+
+Scenarios (`host_scenarios.py`, trial i is scenario i mod 7): `walk_up`, `from_side`, `far_stop`, `busy` (a visitor among passers-by), `two_visitors` (greet the first), `pass_by` and `standing` (greet no one). The robot starts 0.6-1.5 m from its station with its footprint at least 0.6 m from every occupied map cell (`START_CLEARANCE`), so GO_HOME can always move it.
+
+`host_metrics.py` scores each trial from `host_fsm`'s log, `/announce`, `/speak` and the tracks: who was engaged and greeted, how far away and how fast the greeted person was then, the name said, time to greet, why a visitor was missed. The state sequence comes from the log's yasmin transitions, not `/fsm_viewer`: the viewer publishes at 4 Hz and misses states shorter than 0.25 s, such as WATCH -> ORIENT -> ALIGN when the camera already sees the person. Each engagement's time is ORIENT's "Is someone there?" on `/announce` (sim time), which ORIENT says only when entered from WATCH. `run_host_trial --turn-deadband 0.45` makes the simulated Go2 ignore slow turns on the spot (as `heading_controller.hpp` says the robot does).
 
 ## The worlds
 
@@ -161,6 +187,7 @@ All in `metrics.py`; defaults in `DEFAULTS`.
 - **ID kept through occlusion**: after a person was hidden for 0.3-3 s, whether their first match within 1 s of reappearing has the ID from before.
 - **Moving flag**: matched people walking (> 0.3 m/s) flagged moving or not, standing ones flagged or not; and **false moving**: moving flags on tracks more than 1 m from every person, per minute.
 - **Detection** (`det_recall`, `det_precision`): the tracker's single-scan person candidates (step 4) against visible people, without tracking.
+- **Host mission WATCH** (`watch.py`): `guide_dog_host`'s engage rules (`feat/host_mode` @ `670295e`) replayed on each tracker's tracks. Camera checks per minute (track IDs that qualify), checks on nothing (nobody within 1 m), the same person engaged again under a new ID, and the share of *visitors* engaged: the people the same rules engage on the ground truth, overall and per rule. The camera is not simulated.
 - **Subsets**: `all`; `walking` / `standing` (speed above / below 0.3 m/s at that cloud); `upper_visible` / `partly_hidden`: whether the LiDAR sees about as high on the person as it could unhidden (their highest point within 0.2 m of where the top ring meets them, or above 1.2 m). A person behind a table, counter or another person is `partly_hidden`, and is often labelled "too low" by the person filter: this split shows how much of the error is occlusion. Recall is also given by role and by range (2 m bins).
 
 Pooled numbers (aggregate) sum the counts over runs before dividing (as MOTChallenge does), so busy and long runs weigh more; `per_world.csv` has each run. In the subsets, every unmatched track would count as a false positive, so MOTA, precision and IDF1 are given for `all` only.
@@ -182,7 +209,7 @@ Pooled numbers (aggregate) sum the counts over runs before dividing (as MOTChall
 | `params/`, `logs/` | each node's parameters and log |
 | `bag/` | with `--bag` |
 
-`results/_summary/` (aggregate): `results.md` (all tables), `tables.tex` (booktabs: overall and by family / factor), `overall_<subset>.csv`, `by_<family|robot_mode|density|loc_error|map_change>.csv`, `recall_by_role.csv`, `recall_by_range.csv`, `per_world.csv`, and plots `mota_idf1_by_family`, `mota_by_factor`, `recall_by_range` (.png 200 dpi and .pdf).
+`results/_summary/` (aggregate): `results.md` (all tables), `tables.tex` (booktabs: overall and by family / factor), `overall_<subset>.csv`, `by_<family|robot_mode|density|loc_error|map_change>.csv`, `recall_by_role.csv`, `recall_by_range.csv`, `per_world.csv`, `watch.csv`, `compare_A_B.csv` (with `--compare`), and plots `mota_idf1_by_family`, `mota_by_factor`, `recall_by_range` (.png 200 dpi and .pdf).
 
 ## Design notes
 

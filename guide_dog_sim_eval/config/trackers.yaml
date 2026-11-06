@@ -32,3 +32,13 @@ variants:
   # Ablation: no velocity fading while a track coasts
   no_fade:
     track_velocity_decay_time: 1.0e9
+
+  # Another tracker version, run from its own build on the same clouds:
+  # `install` is that build's colcon install folder. Here the tracker of
+  # branch feat/host_mode (670295e: the tracker before the occlusion fix
+  # d6c9407, with person renamed to candidate), built outside the repo:
+  #   git -C src archive feat/host_mode guide_dog_tracking | tar -x -C <dir>/src
+  #   (cd <dir> && colcon build --base-paths src)
+  #   export GUIDE_DOG_HOST_TRACKER=<dir>/install
+  host_mode:
+    install: $GUIDE_DOG_HOST_TRACKER

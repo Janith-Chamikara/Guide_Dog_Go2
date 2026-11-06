@@ -1,0 +1,106 @@
+world: h054_pass_by
+index: 54
+family: floor15
+kind: pass_by
+expect: none
+seed: 848732435
+duration: 115.0
+t_go: 40.0
+station:
+- -3.962
+- 9.442
+- -2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -4.3255
+  - 8.2783
+  - 0.5088
+people:
+- name: passer_01
+  role: passer
+  height: 1.83
+  closest: 1.64
+  t_start: 76.81
+  speed: 1.24
+- name: passer_02
+  role: passer
+  height: 1.642
+  closest: 2.33
+  t_start: 51.86
+  speed: 1.28
+- name: passer_03
+  role: passer
+  height: 1.761
+  closest: 2.54
+  t_start: 61.08
+  speed: 1.14
+- name: passer_04
+  role: passer
+  height: 1.613
+  closest: 2.37
+  t_start: 72.34
+  speed: 1.1
+- name: background_01
+  role: background
+  height: 1.715
+  speed: 0.87
+person_like:
+- - -3.137
+  - 14.567
+- - -11.237
+  - -10.783
+- - -16.337
+  - 5.217
+- - -17.187
+  - 4.217
+- - -11.337
+  - 14.867
+- - -1.737
+  - -9.183
+- - -27.837
+  - -0.733
+counts:
+  people: 5
+  roles:
+    passer: 4
+    background: 1
+  objects: 17
+  unmapped_objects: 15
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 10
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

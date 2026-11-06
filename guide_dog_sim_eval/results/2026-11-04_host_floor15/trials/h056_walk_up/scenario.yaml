@@ -1,0 +1,115 @@
+world: h056_walk_up
+index: 56
+family: floor15
+kind: walk_up
+expect: greet
+seed: 1414605868
+duration: 115.0
+t_go: 40.0
+station:
+- -10.462
+- -13.858
+- 1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -9.8036
+  - -14.4249
+  - 0.6042
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.577
+  stop:
+  - -10.577
+  - -12.065
+  stop_dist: 1.8
+  stop_bearing_deg: -11.3
+  t_arrive: 52.11
+  t_leave: 98.56
+  speed: 1.32
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.659
+  speed: 1.31
+- name: background_02
+  role: background
+  height: 1.805
+  speed: 1.39
+person_like:
+- - -26.937
+  - -2.733
+- - -8.187
+  - -16.283
+- - -17.587
+  - 7.917
+- - -1.187
+  - -15.983
+- - -3.487
+  - -0.083
+- - -14.387
+  - 4.767
+- - -6.037
+  - 2.817
+- - -8.737
+  - 14.217
+- - -7.337
+  - -3.633
+- - -15.587
+  - 13.367
+- - -28.087
+  - -2.283
+- - -12.037
+  - -10.933
+- - -4.237
+  - 15.217
+- - -26.437
+  - -1.783
+- - -19.637
+  - 7.017
+- - -6.787
+  - 10.717
+counts:
+  people: 3
+  roles:
+    visitor: 1
+    background: 2
+  objects: 24
+  unmapped_objects: 22
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 9
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

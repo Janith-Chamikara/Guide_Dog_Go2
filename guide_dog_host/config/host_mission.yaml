@@ -1,0 +1,89 @@
+# host_fsm parameters (guide_dog_host). Starting values from
+# src/plan.host_mode.md; to tune at the station (rollout phases 1-4).
+/**:
+  ros__parameters:
+    # ---- Where (map frame of floor_15) ----
+    # The station (start location): where the robot waits, facing where
+    # people come from. PLACEHOLDER: patrol waypoint 1 until the station is
+    # chosen (plan decision 1).
+    station_x: -7.2758965492248535
+    station_y: 2.932074785232544
+    station_yaw_deg: 0.0
+    # The destination (the goal) people are guided to: guide_dog_mission's
+    # GUIDE goal, and the name the robot says for it ("I will take you to
+    # the lab", "We have arrived at the lab"). The name follows "to" / "at".
+    destination_x: -11.744701385498047
+    destination_y: 4.30275821685791
+    destination_yaw_deg: 0.0
+    destination_name: "the fridge"
+    station_tries: 3
+
+    # ---- WATCH: who to engage (plan 7.1) ----
+    # Only person-shaped tracks within engage_range that walked at least
+    # min_travel since first seen (furniture never does)
+    engage_range: 6.0
+    min_travel: 1.0
+    # Walked up and stopped: within stop_range, slower than stop_speed for stop_time
+    stop_range: 2.5
+    stop_speed: 0.3
+    stop_time: 1.0
+    # Coming towards the robot: closing faster than approach_speed for
+    # approach_time within approach_range, on a straight path that passes
+    # within approach_miss of the robot. Someone walking past at 2.4 m closes
+    # in at the start of each pass too, but their path misses by 2.3 m.
+    approach_range: 4.0
+    approach_speed: 0.3
+    approach_time: 0.5
+    approach_miss: 1.0
+    # Stopped further away: within far_stop_range, slow for far_stop_time
+    far_stop_range: 5.0
+    far_stop_time: 2.0
+    # Rollout phase 1: WATCH only logs whom it would engage; the robot does
+    # not walk or turn (launch argument watch_only:=true)
+    watch_only: false
+
+    # ---- Camera check (ORIENT, APPROACH) ----
+    # A track this far off the robot's front is in the image (the camera
+    # sees 35 deg each side)
+    camera_half_fov_deg: 30.0
+    # A detection this close to the track's heading is that track
+    camera_match_deg: 10.0
+    # Closer than this a "no person" from the camera counts: in view for
+    # confirm_time without a person, the object is ignored
+    camera_trust_range: 5.0
+    confirm_time: 3.0
+    # A confirmed person this close: no need to walk to them
+    greet_range: 2.5
+    # A track gone this long is lost
+    lost_time: 2.0
+
+    # ---- APPROACH: walking to someone further away ----
+    # Stop this far in front of them (face recognition works at 2-4 m)
+    approach_stop: 2.0
+    # Never go further than this from the station
+    max_leave: 5.0
+    # Re-send the Nav2 goal when they moved this far, at most once per period
+    retarget_distance: 0.5
+    retarget_period: 1.0
+    # Walking away faster than leave_speed for leave_time: not followed
+    leave_speed: 0.3
+    leave_time: 3.0
+    approach_timeout: 40.0
+
+    # ---- IDENTIFY ----
+    identify_timeout: 5.0
+
+    # ---- GREET ----
+    # Say the recognised name ("Hello <name>! ..."). On (the user's choice,
+    # 2026-11-03). With tts_node's default voice (gTTS) the greeting text, the
+    # name included, is sent to Google the first time it is said for that
+    # person; the clip then stays on the robot, and tts_node logs the text it
+    # speaks. Enrolment consent should cover this; tts_node's offline voice
+    # (engine:=espeak) keeps names on the robot. false: greet without names.
+    speak_names: true
+
+    # ---- Ignore list (plan 7.4) ----
+    # A rejected object's spot, and how long nothing must be there before
+    # the object counts as moved away
+    ignore_radius: 0.6
+    object_gone_time: 30.0

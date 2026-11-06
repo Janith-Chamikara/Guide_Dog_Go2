@@ -1,0 +1,43 @@
+world: h027_standing
+kind: standing
+expect: none
+result: false_greet
+summary: false_greet, greeted stander_01 after ? s, 1 engagements (0 on nobody)
+station:
+- -10.962
+- -8.358
+- -1.8326
+t_start: 1.99
+t_watch: 5.59
+greeting:
+  t: 42.97
+  text: Hello Guest999! Please follow me, I will take you to the fridge. Stay close
+    behind me.
+  person: stander_01
+  role: stander
+  then:
+    distance_m: 2.44
+    speed: 0.0
+    moving: still
+engagements:
+- t: 32.71
+  track: 21
+  rule: stopped further away
+  states:
+  - APPROACH
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: stander_01
+  role: stander
+reasons: []
+detail:
+  name: wrong name
+robot:
+  walked_m: 3.06
+  nearest_person_m: 2.04
+  collisions: 0
+rtf: 0.663
+timing_ok: true

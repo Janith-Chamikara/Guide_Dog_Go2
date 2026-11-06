@@ -1,0 +1,122 @@
+world: h032_two_visitors
+index: 32
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 1092908146
+duration: 129.48000000000002
+t_go: 40.0
+station:
+- -10.462
+- -13.858
+- 1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -10.7416
+  - -14.5214
+  - -2.4125
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.813
+  stop:
+  - -10.151
+  - -12.334
+  stop_dist: 1.56
+  stop_bearing_deg: -26.5
+  t_arrive: 48.12
+  t_leave: 89.86
+  speed: 1.32
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: visitor_02
+  role: visitor
+  height: 1.649
+  stop:
+  - -12.123
+  - -11.673
+  stop_dist: 2.74
+  stop_bearing_deg: 22.2
+  t_arrive: 60.65
+  t_leave: 114.48
+  speed: 1.18
+  order: 2
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.73
+  speed: 0.94
+person_like:
+- - -4.187
+  - -9.183
+- - -13.737
+  - 4.617
+- - -26.387
+  - 3.467
+- - -11.537
+  - -7.883
+- - -24.487
+  - 4.067
+- - -9.687
+  - -16.133
+- - -5.437
+  - 5.167
+- - -8.337
+  - 12.917
+- - -11.787
+  - 5.767
+- - -23.787
+  - 6.117
+- - -22.287
+  - 7.367
+- - -10.687
+  - 14.717
+- - -7.687
+  - 3.167
+- - -8.937
+  - -12.033
+counts:
+  people: 3
+  roles:
+    visitor: 2
+    background: 1
+  objects: 21
+  unmapped_objects: 19
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 6
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

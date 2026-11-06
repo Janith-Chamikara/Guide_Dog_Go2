@@ -1,0 +1,134 @@
+world: h081_two_visitors
+index: 81
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 441089414
+duration: 143.41
+t_go: 40.0
+station:
+- -7.162
+- 16.442
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.5561
+  - 15.0005
+  - -0.6008
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.573
+  stop:
+  - -6.293
+  - 14.508
+  stop_dist: 2.12
+  stop_bearing_deg: 39.2
+  t_arrive: 52.7
+  t_leave: 96.0
+  speed: 1.27
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: visitor_02
+  role: visitor
+  height: 1.552
+  stop:
+  - -10.224
+  - 14.276
+  stop_dist: 3.75
+  stop_bearing_deg: -39.7
+  t_arrive: 68.34
+  t_leave: 128.41
+  speed: 1.17
+  order: 2
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.705
+  speed: 1.15
+- name: background_02
+  role: background
+  height: 1.671
+  speed: 1.31
+person_like:
+- - -28.487
+  - -2.383
+- - -26.337
+  - 2.367
+- - -22.787
+  - 5.267
+- - -27.437
+  - -0.883
+- - -2.887
+  - -15.733
+- - -11.287
+  - -11.133
+- - -5.237
+  - 13.967
+- - -11.887
+  - 8.017
+- - 0.913
+  - -14.433
+- - -11.587
+  - -12.333
+- - -1.587
+  - 10.417
+- - -7.937
+  - 12.567
+- - -12.187
+  - 12.967
+- - -4.137
+  - -13.083
+- - -1.637
+  - -10.833
+- - -0.837
+  - -8.483
+- - -6.887
+  - 11.217
+- - -7.137
+  - -10.983
+counts:
+  people: 4
+  roles:
+    visitor: 2
+    background: 2
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"FIRST 2015 trash can" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

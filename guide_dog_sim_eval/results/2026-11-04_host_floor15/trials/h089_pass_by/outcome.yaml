@@ -1,0 +1,21 @@
+world: h089_pass_by
+kind: pass_by
+expect: none
+result: success
+summary: success, 0 engagements (0 on nobody)
+station:
+- -7.462
+- 11.542
+- 1.309
+t_start: 2.5
+t_watch: 6.0
+greeting: null
+engagements: []
+reasons: []
+detail: {}
+robot:
+  walked_m: 0.93
+  nearest_person_m: 1.87
+  collisions: 0
+rtf: 0.644
+timing_ok: true

@@ -1,0 +1,121 @@
+world: h018_two_visitors
+index: 18
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 850841401
+duration: 150.0
+t_go: 40.0
+station:
+- -7.362
+- 7.142
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.3306
+  - 6.4365
+  - 2.7022
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.731
+  stop:
+  - -9.414
+  - 6.719
+  stop_dist: 2.1
+  stop_bearing_deg: 11.6
+  t_arrive: 53.8
+  t_leave: 91.07
+  speed: 1.02
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: visitor_02
+  role: visitor
+  height: 1.787
+  stop:
+  - -11.367
+  - 8.159
+  stop_dist: 4.13
+  stop_bearing_deg: -14.2
+  t_arrive: 73.31
+  t_leave: 135.83
+  speed: 1.27
+  order: 2
+  enrolled: true
+  face_name: Guest0182
+- name: background_01
+  role: background
+  height: 1.636
+  speed: 1.27
+- name: background_02
+  role: background
+  height: 1.703
+  speed: 0.81
+person_like:
+- - -6.537
+  - 13.267
+- - -16.687
+  - 11.267
+- - -15.987
+  - 4.917
+- - -4.487
+  - 1.867
+- - -15.037
+  - 6.017
+- - -24.487
+  - 5.067
+- - -8.037
+  - 2.417
+- - -9.937
+  - 8.867
+- - -12.587
+  - 6.367
+- - -11.187
+  - 7.067
+- - -13.037
+  - -11.233
+- - -7.137
+  - -12.883
+counts:
+  people: 4
+  roles:
+    visitor: 2
+    background: 2
+  objects: 20
+  unmapped_objects: 18
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 8
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

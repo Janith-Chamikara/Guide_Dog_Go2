@@ -1,0 +1,94 @@
+world: h097_standing
+index: 97
+family: floor15
+kind: standing
+expect: none
+seed: 1906409903
+duration: 115.0
+t_go: 40.0
+station:
+- -10.962
+- -8.358
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -10.8891
+  - -6.9938
+  - 0.893
+people:
+- name: stander_01
+  role: stander
+  height: 1.626
+  spot:
+  - -9.437
+  - -11.903
+  dist: 3.86
+- name: stander_02
+  role: stander
+  height: 1.815
+  spot:
+  - -10.188
+  - -12.178
+- name: background_01
+  role: background
+  height: 1.783
+  speed: 1.1
+- name: background_02
+  role: background
+  height: 1.702
+  speed: 1.2
+person_like:
+- - 0.013
+  - -1.283
+- - -3.387
+  - -15.583
+- - -5.337
+  - -2.283
+- - -26.537
+  - 1.417
+- - -8.187
+  - 12.217
+- - -13.087
+  - 8.467
+- - -12.637
+  - -12.233
+- - -8.187
+  - -16.333
+counts:
+  people: 4
+  roles:
+    stander: 2
+    background: 2
+  objects: 12
+  unmapped_objects: 10
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 2
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

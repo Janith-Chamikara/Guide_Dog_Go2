@@ -1,0 +1,109 @@
+world: h053_two_visitors
+index: 53
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 1940293831
+duration: 134.4
+t_go: 40.0
+station:
+- -2.462
+- -1.158
+- 2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -2.8778
+  - -0.5789
+  - 0.6774
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.811
+  stop:
+  - -4.241
+  - -0.1
+  stop_dist: 2.07
+  stop_bearing_deg: -15.7
+  t_arrive: 51.46
+  t_leave: 86.81
+  speed: 1.33
+  order: 1
+  enrolled: true
+  face_name: Guest0531
+- name: visitor_02
+  role: visitor
+  height: 1.698
+  stop:
+  - -3.971
+  - 1.089
+  stop_dist: 2.71
+  stop_bearing_deg: -41.1
+  t_arrive: 63.14
+  t_leave: 119.4
+  speed: 1.33
+  order: 2
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.651
+  speed: 0.95
+- name: background_02
+  role: background
+  height: 1.66
+  speed: 1.2
+person_like:
+- - -15.937
+  - 12.217
+- - -28.837
+  - 3.517
+- - -14.387
+  - 7.617
+- - -7.587
+  - 4.667
+counts:
+  people: 4
+  roles:
+    visitor: 2
+    background: 2
+  objects: 12
+  unmapped_objects: 10
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 8
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

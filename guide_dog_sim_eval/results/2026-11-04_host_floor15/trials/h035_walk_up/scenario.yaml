@@ -1,0 +1,88 @@
+world: h035_walk_up
+index: 35
+family: floor15
+kind: walk_up
+expect: greet
+seed: 225780532
+duration: 116.22
+t_go: 40.0
+station:
+- -7.162
+- 16.442
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.4149
+  - 15.1894
+  - -0.9267
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.654
+  stop:
+  - -8.444
+  - 15.446
+  stop_dist: 1.62
+  stop_bearing_deg: -37.1
+  t_arrive: 49.29
+  t_leave: 101.22
+  speed: 1.38
+  order: 1
+  enrolled: true
+  face_name: Guest0351
+person_like:
+- - -12.187
+  - 15.217
+- - -10.487
+  - 8.117
+- - -14.487
+  - 4.617
+- - -21.037
+  - 4.717
+- - -6.987
+  - 7.567
+- - -6.137
+  - 1.567
+- - -6.137
+  - -16.133
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 14
+  unmapped_objects: 12
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

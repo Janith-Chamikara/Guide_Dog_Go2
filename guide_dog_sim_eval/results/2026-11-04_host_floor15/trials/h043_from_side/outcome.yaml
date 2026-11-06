@@ -1,0 +1,46 @@
+world: h043_from_side
+kind: from_side
+expect: greet
+result: success
+summary: success, greeted visitor_01 after 2.49 s, 1 engagements (0 on nobody)
+station:
+- -7.462
+- 11.542
+- 1.309
+t_start: 2.0
+t_watch: 4.4
+greeting:
+  t: 56.2
+  text: Hello Guest0431! Please follow me, I will take you to the fridge. Stay close
+    behind me.
+  person: visitor_01
+  role: visitor
+  then:
+    distance_m: 1.7
+    speed: 0.02
+    moving: still
+engagements:
+- t: 54.58
+  track: 10
+  rule: walked up and stopped
+  states:
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: visitor_01
+  role: visitor
+reasons: []
+detail:
+  visitor_arrived: 53.71
+  time_to_greet_s: 2.49
+  time_to_engage_s: 0.87
+  engage_rule: walked up and stopped
+  name: right name
+robot:
+  walked_m: 0.7
+  nearest_person_m: 1.47
+  collisions: 0
+rtf: 0.613
+timing_ok: true

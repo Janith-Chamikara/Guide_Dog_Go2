@@ -1,0 +1,12 @@
+world: w42_floor15
+duration: 120.0
+sim_time_end: 120.0
+wall_time_s: 170.8
+rtf: 0.703
+clouds: 1199
+trackers:
+- trk_full
+- trk_host_mode
+track_messages:
+  trk_full: 1197
+  trk_host_mode: 1197

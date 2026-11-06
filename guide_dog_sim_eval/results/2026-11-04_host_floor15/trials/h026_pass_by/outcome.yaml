@@ -1,0 +1,21 @@
+world: h026_pass_by
+kind: pass_by
+expect: none
+result: success
+summary: success, 0 engagements (0 on nobody)
+station:
+- -10.462
+- -13.858
+- 1.8326
+t_start: 2.0
+t_watch: 3.3
+greeting: null
+engagements: []
+reasons: []
+detail: {}
+robot:
+  walked_m: 0.44
+  nearest_person_m: 2.62
+  collisions: 0
+rtf: 0.6
+timing_ok: true

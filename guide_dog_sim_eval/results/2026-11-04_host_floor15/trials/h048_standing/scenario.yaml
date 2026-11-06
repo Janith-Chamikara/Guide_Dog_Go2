@@ -1,0 +1,113 @@
+world: h048_standing
+index: 48
+family: floor15
+kind: standing
+expect: none
+seed: 1394974706
+duration: 115.0
+t_go: 40.0
+station:
+- -3.962
+- 9.442
+- -2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -5.0499
+  - 8.4148
+  - 1.6983
+people:
+- name: stander_01
+  role: stander
+  height: 1.648
+  spot:
+  - -7.475
+  - 10.227
+  dist: 3.6
+- name: stander_02
+  role: stander
+  height: 1.523
+  spot:
+  - -7.193
+  - 9.478
+- name: background_01
+  role: background
+  height: 1.77
+  speed: 1.3
+person_like:
+- - -10.037
+  - 13.317
+- - -4.837
+  - 12.917
+- - -7.187
+  - 8.067
+- - -11.237
+  - 9.867
+- - -25.337
+  - 3.567
+- - -8.387
+  - 15.267
+- - -9.237
+  - -11.083
+- - -28.737
+  - 5.617
+- - -14.887
+  - -11.683
+- - 0.963
+  - -15.633
+- - -4.237
+  - -0.233
+- - -10.287
+  - 8.467
+- - 3.063
+  - -16.233
+- - -5.437
+  - 14.717
+- - -9.037
+  - -11.933
+- - -7.587
+  - 6.667
+- - -7.037
+  - 11.567
+counts:
+  people: 3
+  roles:
+    stander: 2
+    background: 1
+  objects: 25
+  unmapped_objects: 23
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"FIRST 2015 trash can" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 11
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

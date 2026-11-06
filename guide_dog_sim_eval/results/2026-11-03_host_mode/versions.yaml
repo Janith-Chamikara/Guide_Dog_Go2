@@ -1,0 +1,27 @@
+name: 'host_mode vs full: set 2 (40 open environments) + set 3 (25 more)'
+exported: 2026-11-03 22:28
+tracker:
+  package: guide_dog_tracking
+  commits:
+    full: 07a2278 (branch fix/occlusions; guide_dog_tracking last changed in d6c9407;
+      binary built 2026-10-27)
+    host_mode: 670295e (branch feat/host_mode; built from a separate checkout)
+sim_eval_commit: f870424 + uncommitted changes
+regenerate_worlds: 'set 3: ros2 run guide_dog_sim_eval fetch_assets --assets ASSETS
+  && ros2 run guide_dog_sim_eval gen_worlds --set open --out WORLDS --assets ASSETS
+  --seed 2028 --start-index 40 --count 25 --duration 120.0 --buildings distribution_warehouse,kitchen_dining
+  --families floor15,depot,open_office,corridor,lobby,cafeteria,warehouse,classroom,lab,library,retail,open_office,corridor,lobby,cafeteria,warehouse,classroom,lab,library,retail,lab,library,retail;
+  set 2: see ../2026-11-03_set2_open/versions.yaml'
+software:
+  ros_distro: jazzy
+  gz_sim: Gazebo Sim, version 8.15.0
+  rmw: rmw_fastrtps_cpp (default)
+machine:
+  cpu: Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz
+  gpu: Intel Corporation CometLake-U GT2 [UHD Graphics] (rev 02)
+  os: Ubuntu 24.04.5 LTS
+runs: 65
+worlds: 25
+other_worlds_in: 2026-11-03_set2_open
+not_included: raw per-cloud CSVs (gt, tracks, candidates, frames), logs, bags, world
+  files

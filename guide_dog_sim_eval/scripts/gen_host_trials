@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Generate host mission trials on floor_15 (see guide_dog_sim_eval/host_scenarios.py).
+
+  ros2 run guide_dog_sim_eval gen_host_trials --out ~/sim_eval/host_trials [--count 50] [--seed 2029]
+                                              [--stations 10] [--fuel] [--only 3,17]
+
+Trial i is scenario i mod 7 (walk_up, from_side, far_stop, busy, two_visitors,
+pass_by, standing) at a station that cycles so that each scenario visits
+different stations. The stations are the real one (config/host_mission.yaml)
+and others with open floor in front, written to stations.yaml. --fuel
+furnishes the floor with free Gazebo Fuel models, as set 3's floor_15.
+"""
+
+import argparse
+import multiprocessing
+import os
+import sys
+
+import numpy as np
+import yaml
+
+
+def _share(pkg):
+    try:
+        from ament_index_python.packages import get_package_share_directory
+        return get_package_share_directory(pkg)
+    except Exception:
+        return None
+
+
+def _job(args):
+    out, index, kind, station, seed, data_dir, catalog = args
+    from guide_dog_sim_eval.host_scenarios import generate_trial
+    err = None
+    for k in range(4):  # a scenario that does not fit (no route for a passer-by): the next seed
+        try:
+            return index, kind, generate_trial(out, index, kind, station, seed + k, data_dir, catalog), None
+        except RuntimeError as e:
+            err = f'{type(e).__name__}: {e}'
+    return index, kind, None, err
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--out', default='sim_eval/host_trials')
+    ap.add_argument('--count', type=int, default=50)
+    ap.add_argument('--seed', type=int, default=2029)
+    ap.add_argument('--stations', type=int, default=10)
+    ap.add_argument('--fuel', action='store_true', help='Fuel furniture (config/fuel_furniture.yaml)')
+    ap.add_argument('--only', help='comma-separated trial indices to (re)generate')
+    ap.add_argument('--jobs', type=int, default=max(1, min(6, os.cpu_count() or 1)))
+    a = ap.parse_args()
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, '..'))
+    from guide_dog_sim_eval import furniture as F
+    from guide_dog_sim_eval import geometry as G
+    from guide_dog_sim_eval import host_scenarios as H
+    from guide_dog_sim_eval import layouts as L
+    from guide_dog_sim_eval import motion as M
+    from guide_dog_sim_eval.generate import read_map
+
+    share = _share('guide_dog_sim_eval') or os.path.join(here, '..')
+    data_dir = os.path.join(share, 'data')
+    out = os.path.abspath(os.path.expanduser(a.out))
+    os.makedirs(out, exist_ok=True)
+    rng = np.random.default_rng(a.seed)
+
+    # Stations on the floor without its unmapped clutter
+    scene = L.floor15(np.random.default_rng(a.seed), data_dir)
+    scene.objects = [o for o in scene.objects if o.mapped]
+    info, img = read_map(scene.fixed_map)
+    res = float(info['resolution'])
+    ox, oy = info['origin'][:2]
+    fl = img[::-1]
+    planner = M.Planner(scene, fl > 250, G.Grid(ox, oy, ox + fl.shape[1] * res, oy + fl.shape[0] * res, res))
+    stations = H.stations(planner, rng, a.stations)
+    with open(os.path.join(out, 'stations.yaml'), 'w') as f:
+        yaml.safe_dump(dict(seed=a.seed, stations=[list(s) for s in stations]), f, sort_keys=False)
+    print(f'{len(stations)} stations (the first is config/host_mission.yaml\'s)', flush=True)
+
+    catalog = F.load_catalog(os.path.join(share, 'config', 'fuel_furniture.yaml')) if a.fuel else None
+    seeds = rng.integers(0, 2**31 - 1, a.count)
+    n = len(H.SCENARIOS)
+    only = {int(i) for i in a.only.split(',')} if a.only else None
+    jobs = [(out, i, H.SCENARIOS[i % n], stations[(i % n + i // n) % len(stations)], int(seeds[i]), data_dir, catalog)
+            for i in range(a.count) if only is None or i in only]
+    print(f'Generating {len(jobs)} trials in {out} with {a.jobs} jobs', flush=True)
+    results = []
+    with multiprocessing.Pool(a.jobs) as pool:
+        for index, kind, sc, err in pool.imap_unordered(_job, jobs):
+            if err:
+                print(f'  h{index:03d}_{kind}: FAILED ({err})', flush=True)
+                continue
+            results.append(sc)
+            roles = ', '.join(f'{k} {v}' for k, v in sc['counts']['roles'].items())
+            print(f'  {sc["world"]:22s} station {sc["station"][:2]}  {roles}  {sc["duration"]:.0f} s', flush=True)
+    index_path = os.path.join(out, 'index.yaml')
+    old = {}
+    if os.path.exists(index_path):
+        with open(index_path) as fh:
+            old = {w['world']: w for w in (yaml.safe_load(fh) or {}).get('trials', [])}
+    for sc in results:
+        old[sc['world']] = dict(world=sc['world'], kind=sc['kind'], expect=sc['expect'], seed=sc['seed'],
+                                station=sc['station'], roles=sc['counts']['roles'])
+    with open(index_path, 'w') as fh:
+        yaml.safe_dump(dict(seed=a.seed, count=a.count, fuel=bool(a.fuel), trials=[old[k] for k in sorted(old)]),
+                       fh, sort_keys=False)
+    print(f'Wrote {index_path}')
+
+
+if __name__ == '__main__':
+    main()

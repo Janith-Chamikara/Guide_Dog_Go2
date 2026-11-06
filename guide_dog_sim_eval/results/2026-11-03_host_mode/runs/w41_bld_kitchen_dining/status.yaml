@@ -1,0 +1,12 @@
+world: w41_bld_kitchen_dining
+world_dir: w41_bld_kitchen_dining
+configs:
+- full
+- host_mode
+domain: 21
+ok: true
+tracker_builds:
+  host_mode: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install/guide_dog_tracking
+wall_time_s: 148.1
+rtf: 0.915
+clouds: 1200

@@ -1,0 +1,33 @@
+world: h005_pass_by
+kind: pass_by
+expect: none
+result: success
+summary: success, 1 engagements (0 on nobody)
+station:
+- -7.162
+- 16.442
+- -1.8326
+t_start: 3.5
+t_watch: 5.3
+greeting: null
+engagements:
+- t: 82.06
+  track: 5
+  rule: is coming towards me
+  states:
+  - APPROACH
+  - ALIGN
+  - ORIENT
+  - APPROACH
+  - RETURN
+  ended: APPROACH LEFT
+  person: passer_01
+  role: passer
+reasons: []
+detail: {}
+robot:
+  walked_m: 4.94
+  nearest_person_m: 1.55
+  collisions: 0
+rtf: 0.654
+timing_ok: true

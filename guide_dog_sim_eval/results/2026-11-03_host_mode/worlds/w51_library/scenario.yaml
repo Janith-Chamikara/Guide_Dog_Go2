@@ -1,0 +1,105 @@
+world: w51_library
+index: 51
+family: library
+seed: 1699501070
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: medium
+  loc_error: medium
+  map_change: many
+robot:
+  mode: guide
+  speed: 0.295
+  pitch_bias_deg: -0.62
+  start:
+  - 10.35
+  - 6.05
+  - 1.3115
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.737
+  max_speed: 0.27
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.694
+  max_speed: 0.28
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.774
+  max_speed: 0.28
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.568
+  max_speed: 0.31
+- name: person_05
+  role: follower
+  group: -1
+  height: 1.525
+  max_speed: 0.29
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.644
+  max_speed: 1.05
+counts:
+  people: 6
+  roles:
+    stander: 4
+    follower: 1
+    walker: 1
+  objects: 46
+  unmapped_objects: 14
+  person_like_distractors: 4
+  moved_furniture: 4
+  walkable_area_m2: 154.6
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 48 viewpoints)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 1699501071
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Picking_Shelves" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"RecTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_table" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Industrial Empty Shelf" by mariaperez (Gazebo Fuel, mariaperez), CC BY 4.0'
+- '"Cafe table" by Nate Koenig (Gazebo Fuel, spotlightss), CC0 1.0'
+style:
+  fuel_models: 31
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 20.705004102114426
+- 15.084217975963671
+attrs: {}

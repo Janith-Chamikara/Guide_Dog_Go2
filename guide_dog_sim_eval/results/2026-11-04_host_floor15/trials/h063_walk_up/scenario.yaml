@@ -1,0 +1,100 @@
+world: h063_walk_up
+index: 63
+family: floor15
+kind: walk_up
+expect: greet
+seed: 1787227966
+duration: 120.13
+t_go: 40.0
+station:
+- -10.962
+- -8.358
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -11.4177
+  - -9.1245
+  - -2.5675
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.771
+  stop:
+  - -10.558
+  - -9.502
+  stop_dist: 1.21
+  stop_bearing_deg: 34.5
+  t_arrive: 68.65
+  t_leave: 105.13
+  speed: 0.94
+  order: 1
+  enrolled: false
+  face_name: ''
+person_like:
+- - -15.737
+  - 5.017
+- - -27.337
+  - 2.067
+- - -15.987
+  - -7.683
+- - -7.587
+  - -10.383
+- - -10.487
+  - -12.283
+- - 1.513
+  - -11.433
+- - -2.537
+  - -10.833
+- - -2.137
+  - 7.617
+- - -8.337
+  - 12.767
+- - -7.087
+  - 9.717
+- - -11.987
+  - 12.767
+- - -9.637
+  - 13.517
+- - -1.387
+  - 3.367
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 19
+  unmapped_objects: 17
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 8
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

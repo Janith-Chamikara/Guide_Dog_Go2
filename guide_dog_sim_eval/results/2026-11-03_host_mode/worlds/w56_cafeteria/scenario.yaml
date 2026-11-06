@@ -1,0 +1,88 @@
+world: w56_cafeteria
+index: 56
+family: cafeteria
+seed: 1776018208
+duration: 120.0
+factors:
+  robot_mode: static
+  density: low
+  loc_error: low
+  map_change: some
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 1.48
+  start:
+  - 14.15
+  - 11.25
+  - 0.0092
+people:
+- name: person_01
+  role: stop_go
+  group: -1
+  height: 1.774
+  max_speed: 0.98
+- name: person_02
+  role: stop_go
+  group: -1
+  height: 1.772
+  max_speed: 1.02
+- name: person_03
+  role: stop_go
+  group: -1
+  height: 1.56
+  max_speed: 1.23
+counts:
+  people: 3
+  roles:
+    stop_go: 3
+  objects: 92
+  unmapped_objects: 51
+  person_like_distractors: 12
+  moved_furniture: 2
+  walkable_area_m2: 138.6
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 39 viewpoints)
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 1776018209
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Fridge" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Table" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WhiteCabinet" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Cafe table" by Nate Koenig (Gazebo Fuel, spotlightss), CC0 1.0'
+style:
+  fuel_models: 74
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 19.260314755552933
+- 15.296177130486532
+attrs: {}

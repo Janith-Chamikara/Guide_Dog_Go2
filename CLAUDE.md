@@ -62,8 +62,29 @@ AMCL starts at the spawn pose (map origin) via `set_initial_pose` in the Nav2 pa
 - `guide_dog_interfaces`: `msg/DetectedFace` (name, confidence, normalized `center_offset_x/y` in [-0.5, 0.5]) and `srv/Speak` (text → success).
 - `guide_dog_perception`: subscribes `/d455/image` and publishes `/detected_face` for the highest-confidence COCO "person" (class 0, conf > 0.5). Despite the message name, it detects people, not faces.
 - `guide_dog_audio`: `/speak` service backed by `pyttsx3`.
+- `guide_dog_host`: the host-mode mission (`host_fsm`), copied from `feat/host_mode` @ `670295e` together with that branch's `guide_dog_interfaces` (`DetectedFace` gained a `std_msgs/Header`). It builds here but needs `unitree_go` (source `~/unitree_ros2/install/local_setup.bash` first). Its launch files are for the robot (RealSense, Cyclone DDS, `guide_dog_tracking`, `guide_dog_perception_extended`, which are not on this branch).
 
 Some state dependencies (`std_srvs`, `nav_msgs`) are used in code but not declared in `guide_dog_mission`'s `package.xml`/`CMakeLists.txt`. Declare them if you touch those files.
+
+## Test worlds (`guide_dog_sim_worlds`)
+
+`ros2 launch guide_dog_sim_worlds world.launch.py [world:=depot|hospital|bookstore|house|office] [headless:=true]` runs `slam.launch.py` with `worlds/<world>.sdf` and its map `maps/<world>.yaml`. These are hand-made test worlds, each a ready-made Gazebo environment (from Fuel or a pinned third-party repo) with people walking scripted loops. They are not the eval's generated worlds. See `guide_dog_sim_worlds/README.md`.
+- **Worlds and speed with the robot on this laptop** (`room.world`: 0.60):
+  - `depot`: the Fuel Depot. 0.55.
+  - `hospital`: AWS RoboMaker hospital. 0.48.
+  - `bookstore`: AWS RoboMaker bookstore. 0.41.
+  - `house`: AWS small house, via EasyNavigation. 0.46.
+  - `office`: Clearpath's office. 0.44.
+  - Each building is placed so that the robot, spawned at the origin facing +x, starts somewhere sensible. In all but the depot, a visitor stops 2.4 m in front of it: the D455 (level, about 0.30 m up) shows a whole head only from about 2.1 m, and host mode's `stop_range` is 2.5 m.
+- **Third-party assets:** they come from `fetch_world_assets` (pinned in `config/assets.yaml`, with sparse paths and text fixes, cloned to `~/.cache/guide_dog_sim_worlds`). An env hook adds their model folders to `GZ_SIM_RESOURCE_PATH` on `source install/setup.bash`, so plain `gz sim` finds them too.
+- **Generators:** `tools/make_<world>_world.py` writes each world, with helpers in `tools/worldgen.py` and `tools/building.py`. Build the map first, then regenerate, since the paths are checked against the map and the boxes are fitted to it.
+- **Collisions:** check the real-time factor without the robot first.
+  - Environments without collisions get invisible boxes fitted to the map (`hall_box_collisions` for the depot's single hall, `map_box_collisions` for the office: Hough wall segments plus furniture).
+  - Buildings of many models get every model's collisions moved into one link (`merged_collisions`). As separate static models gz-sim tested them against each other: the hospital ran at 0.08 even without the robot.
+  - Keep `<static>true</static>` on those includes: 46 hospital models are not static on their own and, without their collisions, fell through the floor.
+  - Floors whose collision is a flat sheet (house), and whole-building meshes used as collision (office), stopped the Go2 standing or walking. Use a ground plane at floor height instead, and test standing and one Nav2 goal.
+- **Maps:** `build_world_map` makes them with `guide_dog_sim_eval`'s LiDAR mapping, keeping points 0.15-1.5 m above the floor (the `/scan` slice) and at least 0.45 m from the LiDAR, which drops the rig's own legs. Give extra `--seed`s for rooms behind narrow aisles.
+- **Actors:** use `<interpolate_x>` only on walk clips with real root motion (the Mingfei walk). On the OpenRobotics Male visitor walk (1.5 cm per cycle), it stalled gz-sim 8 whenever a sensor rendered. Without it, gz-sim drops the clip's root (hip) height, so that actor's z is raised by 0.88 m. Check new actors' feet in a side-on render.
 
 ## Simulation results
 
@@ -72,7 +93,8 @@ Some state dependencies (`std_srvs`, `nav_msgs`) are used in code but not declar
 ## LiDAR tracker evaluation (`guide_dog_sim_eval`)
 
 Randomized Gazebo worlds with exact ground truth for the LiDAR person tracker `guide_dog_tracking` (which lives on branch `fix/occlusions`, not here: build it from that branch into the same workspace). See `guide_dog_sim_eval/README.md`. In short: `gen_worlds` writes world folders (SDF, `paths.csv` ground truth, map, `scenario.yaml`), `run_sim` / `run_batch` run one `lidar_tracker` per variant in `config/trackers.yaml` on the same clouds, `aggregate` writes tables and plots. Keep world and result folders outside the repo.
-- The `TrajectoryMover` world plugin (C++) moves the LiDAR rig and the people from `paths.csv`; the worlds have no physics. Skinned `<actor>`s with a `gpu_lidar` hung headless rendering on the Intel laptop, so people are shapes with swinging legs.
+- The `TrajectoryMover` world plugin (C++) moves the LiDAR rig and the people from `paths.csv`; the worlds have no physics. People are Gazebo Fuel models (`config/fuel_people.yaml`): walkers are actors whose trajectory pose and animation time the plugin sets (no `<script>`: scripts with hundreds of waypoints stall the render thread in `ActorTrajectoryAt` whenever a sensor renders), standers static models, seated people the sitting actor. Walk animations must have no root motion (the Mingfei `actor` walk moves its body up to 0.7 m off the path). The rig carries the Go2's own meshes from `unitree_go2_description`, standing (`go2.py`).
+- When testing Gazebo by hand, `gz sim -s` ignores SIGTERM: run it under `timeout -s KILL`, or stray servers pile up and slow every later test.
 - With conda active, its protobuf headers break the plugin build: build with conda off `PATH` and `--cmake-args -DCMAKE_IGNORE_PREFIX_PATH=$CONDA_PREFIX`.
 - `run_sim` sets a Fast DDS profile with a 16 MB shared-memory segment (`config/fastdds_large_shm.xml`): the ~0.9 MB simulated clouds otherwise went over UDP fragments and the tracker's best-effort subscription lost 15-70 % of them.
 - Result sets live in `guide_dog_sim_eval/results/<date>_<name>/` (tables, plots, per-run metrics, tracker commit in `versions.yaml`; written by `export_results`). Only the small files go in git: raw per-scan CSVs (~100 MB per set) and world files stay outside. `results/README.md` explains the approach and the results.

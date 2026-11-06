@@ -1,0 +1,106 @@
+world: h098_walk_up
+index: 98
+family: floor15
+kind: walk_up
+expect: greet
+seed: 1658211335
+duration: 115.0
+t_go: 40.0
+station:
+- -6.262
+- -2.458
+- 1.5708
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.4214
+  - -2.6278
+  - -2.2079
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.702
+  stop:
+  - -6.527
+  - -0.969
+  stop_dist: 1.51
+  stop_bearing_deg: 10.1
+  t_arrive: 49.79
+  t_leave: 95.71
+  speed: 0.98
+  order: 1
+  enrolled: false
+  face_name: ''
+person_like:
+- - -8.887
+  - 14.467
+- - -2.387
+  - -15.933
+- - -8.587
+  - 6.667
+- - -22.537
+  - 4.817
+- - -9.037
+  - -1.383
+- - -6.587
+  - -12.133
+- - -14.887
+  - 7.167
+- - -9.637
+  - 9.267
+- - -6.937
+  - 4.267
+- - -6.337
+  - 2.817
+- - -18.837
+  - 6.917
+- - -17.187
+  - 8.367
+- - -5.487
+  - 8.117
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 23
+  unmapped_objects: 21
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 8
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,12 @@
+world: w02_bld_aws_small_house
+world_dir: w02_bld_aws_small_house
+configs:
+- full
+- host_mode
+domain: 20
+ok: true
+tracker_builds:
+  host_mode: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install/guide_dog_tracking
+wall_time_s: 132.0
+rtf: 0.973
+clouds: 1200

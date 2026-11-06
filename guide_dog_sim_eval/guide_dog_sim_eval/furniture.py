@@ -399,36 +399,15 @@ def clothes_rack(name, x, y, yaw, rng):
     return Obj(name, 'clothes_rack', x, y, yaw, parts, mapped=False, person_like=True)
 
 
-def person_params(rng, child=False):
-    """Body measurements of one person (m)."""
-    height = rng.normal(1.70, 0.09) if not child else rng.uniform(1.15, 1.45)
-    height = float(min(max(height, 1.5 if not child else 1.1), 1.95))
-    return dict(
-        height=height,
-        hip_height=0.53 * height,
-        hip_half_width=rng.uniform(0.08, 0.11),
-        leg_radius=rng.uniform(0.06, 0.08),
-        torso_width=rng.uniform(0.34, 0.44) * height / 1.7,
-        torso_depth=rng.uniform(0.2, 0.3),
-        shoulder_height=0.82 * height,
-        head_radius=0.095 * height / 1.7 + 0.005,
-        shirt=SHIRTS[rng.integers(len(SHIRTS))],
-        trousers=TROUSERS[rng.integers(len(TROUSERS))],
-        skin=SKIN[rng.integers(len(SKIN))],
-    )
-
-
 def mannequin(name, x, y, yaw, rng):
-    """A static person-shaped display: a hard negative (retail only)."""
-    p = person_params(rng)
-    hip, sh = p['hip_height'], p['shoulder_height']
-    tl = sh - hip + 0.08
-    parts = [cyl(0, 0, 0, 0.2, 0.03, METAL[2]),
-             cyl(0, 0.09, 0.03, 0.065, hip - 0.03, p['trousers']),
-             cyl(0, -0.09, 0.03, 0.065, hip - 0.03, p['trousers']),
-             box(0, 0, hip - 0.08, p['torso_depth'], p['torso_width'], tl, p['shirt']),
-             sphere(0, 0, sh + 0.06 + p['head_radius'], p['head_radius'], (0.9, 0.9, 0.9))]
-    return Obj(name, 'mannequin', x, y, yaw, parts, mapped=False, person_like=True)
+    """A static person-shaped display: a hard negative (retail only). A Fuel
+    standing person (config/fuel_people.yaml) that never moves; parts hold
+    its footprint for the map and the planner."""
+    from . import people
+    e = people.choose(rng, 'stand')
+    parts = [cyl(0, 0, 0, 0.25, float(e['height']), (0.8, 0.8, 0.8))]
+    return Obj(name, 'mannequin', x, y, yaw, parts, mapped=False, person_like=True, uri=e['uri'],
+               extra=dict(license=e['license'], attribution=e['attribution']))
 
 
 # ---- Gazebo Fuel models instead of shapes ----

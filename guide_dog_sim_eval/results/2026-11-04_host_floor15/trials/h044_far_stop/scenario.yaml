@@ -1,0 +1,104 @@
+world: h044_far_stop
+index: 44
+family: floor15
+kind: far_stop
+expect: greet
+seed: 938383605
+duration: 122.96
+t_go: 40.0
+station:
+- -10.462
+- -13.858
+- 1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -9.8934
+  - -14.5552
+  - -0.1589
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.64
+  stop:
+  - -10.675
+  - -10.035
+  stop_dist: 3.83
+  stop_bearing_deg: -11.8
+  t_arrive: 53.65
+  t_leave: 107.96
+  speed: 1.35
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.691
+  speed: 0.99
+person_like:
+- - -28.587
+  - -1.933
+- - -0.287
+  - -15.233
+- - -14.537
+  - 5.217
+- - -9.437
+  - -9.783
+- - -6.087
+  - 0.067
+- - -7.837
+  - 5.317
+- - -6.037
+  - -16.733
+- - -4.887
+  - -0.733
+- - -18.287
+  - -11.633
+- - 0.113
+  - -8.283
+- - -9.387
+  - 13.267
+- - -12.287
+  - 8.567
+- - -11.137
+  - 14.667
+counts:
+  people: 2
+  roles:
+    visitor: 1
+    background: 1
+  objects: 18
+  unmapped_objects: 16
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 6
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

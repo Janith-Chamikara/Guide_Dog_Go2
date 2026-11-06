@@ -1,0 +1,1135 @@
+seed: 2029
+count: 105
+fuel: true
+trials:
+- world: h000_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 285381296
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    visitor: 1
+    background: 1
+- world: h001_from_side
+  kind: from_side
+  expect: greet
+  seed: 1476207288
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    visitor: 1
+- world: h002_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 1013765173
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 1
+- world: h003_busy
+  kind: busy
+  expect: greet
+  seed: 966849088
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+    passer: 4
+- world: h004_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 282037200
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 2
+    background: 1
+- world: h005_pass_by
+  kind: pass_by
+  expect: none
+  seed: 786888192
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    passer: 3
+    background: 1
+- world: h006_standing
+  kind: standing
+  expect: none
+  seed: 869848142
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    stander: 2
+- world: h007_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1241036505
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    visitor: 1
+    background: 2
+- world: h008_from_side
+  kind: from_side
+  expect: greet
+  seed: 174981418
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 1
+    background: 1
+- world: h009_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 127072717
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 2
+- world: h010_busy
+  kind: busy
+  expect: greet
+  seed: 433391172
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+    passer: 5
+    background: 1
+- world: h011_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 651947157
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 2
+    background: 1
+- world: h012_pass_by
+  kind: pass_by
+  expect: none
+  seed: 842142031
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    passer: 3
+    background: 2
+- world: h013_standing
+  kind: standing
+  expect: none
+  seed: 143213887
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    stander: 1
+- world: h014_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1038598510
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 1
+    background: 2
+- world: h015_from_side
+  kind: from_side
+  expect: greet
+  seed: 69575681
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 2
+- world: h016_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 1138651925
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+- world: h017_busy
+  kind: busy
+  expect: greet
+  seed: 2144916300
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 1
+    passer: 3
+    background: 1
+- world: h018_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 850841401
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 2
+    background: 2
+- world: h019_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1845126956
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    passer: 4
+    background: 1
+- world: h020_standing
+  kind: standing
+  expect: none
+  seed: 396561206
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    stander: 1
+    background: 2
+- world: h021_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 608303959
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 2
+- world: h022_from_side
+  kind: from_side
+  expect: greet
+  seed: 1743719611
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+    background: 2
+- world: h023_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 452838943
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 1
+- world: h024_busy
+  kind: busy
+  expect: greet
+  seed: 1043953183
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 1
+    passer: 4
+    background: 1
+- world: h025_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 120762147
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    visitor: 2
+    background: 2
+- world: h026_pass_by
+  kind: pass_by
+  expect: none
+  seed: 699637828
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    passer: 4
+    background: 2
+- world: h027_standing
+  kind: standing
+  expect: none
+  seed: 607976126
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    stander: 1
+    background: 2
+- world: h028_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 472526574
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+    background: 2
+- world: h029_from_side
+  kind: from_side
+  expect: greet
+  seed: 229634272
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 1
+    background: 2
+- world: h030_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 938816602
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 1
+- world: h031_busy
+  kind: busy
+  expect: greet
+  seed: 2060615808
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    visitor: 1
+    passer: 3
+- world: h032_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 1092908146
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    visitor: 2
+    background: 1
+- world: h033_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1540550446
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    passer: 4
+- world: h034_standing
+  kind: standing
+  expect: none
+  seed: 726935244
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    stander: 2
+- world: h035_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 225780532
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 1
+- world: h036_from_side
+  kind: from_side
+  expect: greet
+  seed: 1791554978
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 1
+- world: h037_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 822413104
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    visitor: 1
+    background: 2
+- world: h038_busy
+  kind: busy
+  expect: greet
+  seed: 2112873684
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    visitor: 1
+    passer: 5
+    background: 1
+- world: h039_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 1475447511
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    visitor: 2
+    background: 1
+- world: h040_pass_by
+  kind: pass_by
+  expect: none
+  seed: 277369394
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    passer: 3
+    background: 2
+- world: h041_standing
+  kind: standing
+  expect: none
+  seed: 539162086
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    stander: 2
+    background: 1
+- world: h042_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1947827248
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 2
+- world: h043_from_side
+  kind: from_side
+  expect: greet
+  seed: 845104092
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    visitor: 1
+    background: 2
+- world: h044_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 938383605
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    visitor: 1
+    background: 1
+- world: h045_busy
+  kind: busy
+  expect: greet
+  seed: 905413836
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    visitor: 1
+    passer: 3
+- world: h046_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 1197742351
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    visitor: 2
+- world: h047_pass_by
+  kind: pass_by
+  expect: none
+  seed: 543863159
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    passer: 3
+- world: h048_standing
+  kind: standing
+  expect: none
+  seed: 1394974706
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    stander: 2
+    background: 1
+- world: h049_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 451319789
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    visitor: 1
+- world: h050_from_side
+  kind: from_side
+  expect: greet
+  seed: 1841213645
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    visitor: 1
+- world: h051_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 1996589059
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    visitor: 1
+- world: h052_busy
+  kind: busy
+  expect: greet
+  seed: 1848821791
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    visitor: 1
+    passer: 4
+- world: h053_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 1940293831
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    visitor: 2
+    background: 2
+- world: h054_pass_by
+  kind: pass_by
+  expect: none
+  seed: 848732435
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    passer: 4
+    background: 1
+- world: h055_standing
+  kind: standing
+  expect: none
+  seed: 55250516
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    stander: 1
+    background: 1
+- world: h056_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1414605868
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    visitor: 1
+    background: 2
+- world: h057_from_side
+  kind: from_side
+  expect: greet
+  seed: 281134169
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    visitor: 1
+    background: 1
+- world: h058_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 2041050019
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    visitor: 1
+    background: 2
+- world: h059_busy
+  kind: busy
+  expect: greet
+  seed: 1834008777
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    visitor: 1
+    passer: 4
+    background: 1
+- world: h060_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 1454715430
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 2
+    background: 1
+- world: h061_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1371146580
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    passer: 4
+    background: 2
+- world: h062_standing
+  kind: standing
+  expect: none
+  seed: 1902598316
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    stander: 1
+    background: 1
+- world: h063_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1787227966
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    visitor: 1
+- world: h064_from_side
+  kind: from_side
+  expect: greet
+  seed: 1577544713
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    visitor: 1
+    background: 2
+- world: h065_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 843932584
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    visitor: 1
+    background: 1
+- world: h066_busy
+  kind: busy
+  expect: greet
+  seed: 644314303
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 1
+    passer: 3
+- world: h067_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 1013901682
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 2
+- world: h068_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1573190059
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    passer: 3
+- world: h069_standing
+  kind: standing
+  expect: none
+  seed: 1681853415
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    stander: 1
+- world: h070_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1852695421
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    visitor: 1
+- world: h071_from_side
+  kind: from_side
+  expect: greet
+  seed: 1735677284
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    visitor: 1
+    background: 1
+- world: h072_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 687520466
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 1
+    background: 2
+- world: h073_busy
+  kind: busy
+  expect: greet
+  seed: 338049391
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+    passer: 3
+    background: 2
+- world: h074_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 213340057
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 2
+    background: 1
+- world: h075_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1616551849
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    passer: 2
+    background: 1
+- world: h076_standing
+  kind: standing
+  expect: none
+  seed: 947479375
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    stander: 1
+- world: h077_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1260741573
+  station:
+  - -2.462
+  - -1.158
+  - 2.8798
+  roles:
+    visitor: 1
+    background: 2
+- world: h078_from_side
+  kind: from_side
+  expect: greet
+  seed: 1387363936
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 1
+- world: h079_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 1677462257
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 1
+- world: h080_busy
+  kind: busy
+  expect: greet
+  seed: 751058759
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+    passer: 3
+    background: 2
+- world: h081_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 441089414
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 2
+    background: 2
+- world: h082_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1976798098
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    passer: 3
+- world: h083_standing
+  kind: standing
+  expect: none
+  seed: 1888092744
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    stander: 1
+- world: h084_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 2051666088
+  station:
+  - -3.962
+  - 9.442
+  - -2.8798
+  roles:
+    visitor: 1
+- world: h085_from_side
+  kind: from_side
+  expect: greet
+  seed: 85533568
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 1
+- world: h086_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 515565001
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+    background: 2
+- world: h087_busy
+  kind: busy
+  expect: greet
+  seed: 1484785603
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 1
+    passer: 3
+    background: 2
+- world: h088_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 963286279
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 2
+- world: h089_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1058254505
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    passer: 3
+    background: 2
+- world: h090_standing
+  kind: standing
+  expect: none
+  seed: 1879994116
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    stander: 2
+    background: 1
+- world: h091_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1551387529
+  station:
+  - -4.062
+  - 13.742
+  - 3.1416
+  roles:
+    visitor: 1
+- world: h092_from_side
+  kind: from_side
+  expect: greet
+  seed: 1875952631
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+    background: 1
+- world: h093_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 671438848
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 1
+- world: h094_busy
+  kind: busy
+  expect: greet
+  seed: 824305976
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 1
+    passer: 4
+    background: 2
+- world: h095_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 1701820197
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    visitor: 2
+    background: 2
+- world: h096_pass_by
+  kind: pass_by
+  expect: none
+  seed: 1548131095
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    passer: 2
+- world: h097_standing
+  kind: standing
+  expect: none
+  seed: 1906409903
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    stander: 2
+    background: 2
+- world: h098_walk_up
+  kind: walk_up
+  expect: greet
+  seed: 1658211335
+  station:
+  - -6.262
+  - -2.458
+  - 1.5708
+  roles:
+    visitor: 1
+- world: h099_from_side
+  kind: from_side
+  expect: greet
+  seed: 1030787799
+  station:
+  - -7.162
+  - 16.442
+  - -1.8326
+  roles:
+    visitor: 1
+- world: h100_far_stop
+  kind: far_stop
+  expect: greet
+  seed: 2072047893
+  station:
+  - -7.362
+  - 7.142
+  - 3.1416
+  roles:
+    visitor: 1
+    background: 1
+- world: h101_busy
+  kind: busy
+  expect: greet
+  seed: 125183561
+  station:
+  - -7.462
+  - 11.542
+  - 1.309
+  roles:
+    visitor: 1
+    passer: 3
+    background: 2
+- world: h102_two_visitors
+  kind: two_visitors
+  expect: greet_first
+  seed: 955939373
+  station:
+  - -10.462
+  - -13.858
+  - 1.8326
+  roles:
+    visitor: 2
+- world: h103_pass_by
+  kind: pass_by
+  expect: none
+  seed: 227520315
+  station:
+  - -10.962
+  - -8.358
+  - -1.8326
+  roles:
+    passer: 4
+- world: h104_standing
+  kind: standing
+  expect: none
+  seed: 1812980229
+  station:
+  - -7.2759
+  - 2.9321
+  - 0.0
+  roles:
+    stander: 2

@@ -1,0 +1,109 @@
+world: h008_from_side
+index: 8
+family: floor15
+kind: from_side
+expect: greet
+seed: 174981418
+duration: 119.06
+t_go: 40.0
+station:
+- -3.962
+- 9.442
+- -2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -4.8723
+  - 8.9902
+  - -1.3038
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.697
+  stop:
+  - -2.561
+  - 10.963
+  stop_dist: 2.07
+  stop_bearing_deg: -147.7
+  t_arrive: 57.61
+  t_leave: 104.06
+  speed: 1.08
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.72
+  speed: 0.96
+person_like:
+- - -7.437
+  - 16.417
+- - -7.787
+  - 12.367
+- - -11.587
+  - 1.417
+- - -28.087
+  - 4.267
+- - -12.487
+  - 7.967
+- - -7.637
+  - -3.383
+- - -18.037
+  - 14.367
+- - -26.687
+  - 3.017
+- - -11.237
+  - 8.317
+- - -11.537
+  - 4.917
+- - -6.837
+  - -9.333
+- - -5.487
+  - -16.333
+- - -23.537
+  - 4.917
+- - -4.987
+  - -15.183
+counts:
+  people: 2
+  roles:
+    visitor: 1
+    background: 1
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 10
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,160 @@
+world: w48_warehouse
+index: 48
+family: warehouse
+seed: 231452515
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: low
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 3.5
+  start:
+  - 19.95
+  - 6.85
+  - 1.353
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.601
+  max_speed: 0.3
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.756
+  max_speed: 0.27
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.589
+  max_speed: 0.28
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.617
+  max_speed: 1.35
+- name: person_05
+  role: crosser
+  group: -1
+  height: 1.778
+  max_speed: 1.19
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.629
+  max_speed: 1.39
+- name: person_07
+  role: stop_go
+  group: -1
+  height: 1.809
+  max_speed: 1.34
+- name: person_08
+  role: crosser
+  group: -1
+  height: 1.516
+  max_speed: 1.19
+- name: person_09
+  role: crosser
+  group: -1
+  height: 1.546
+  max_speed: 1.23
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.5
+  max_speed: 0.83
+- name: person_11
+  role: stop_go
+  group: -1
+  height: 1.573
+  max_speed: 1.4
+- name: person_12
+  role: walker
+  group: -1
+  height: 1.766
+  max_speed: 1.36
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.715
+  max_speed: 1.14
+- name: person_14
+  role: stop_go
+  group: -1
+  height: 1.73
+  max_speed: 1.17
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.632
+  max_speed: 1.15
+- name: person_16
+  role: crosser
+  group: -1
+  height: 1.728
+  max_speed: 1.14
+- name: person_17
+  role: stop_go
+  group: -1
+  height: 1.69
+  max_speed: 1.0
+- name: person_18
+  role: crosser
+  group: -1
+  height: 1.564
+  max_speed: 1.38
+counts:
+  people: 18
+  roles:
+    stander: 3
+    walker: 4
+    crosser: 7
+    stop_go: 4
+  objects: 25
+  unmapped_objects: 8
+  person_like_distractors: 0
+  moved_furniture: 0
+  walkable_area_m2: 459.6
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 128 viewpoints)
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 231452516
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Construction Barrel" by Cole Biesemeyer, Nate Koenig (Gazebo Fuel, OpenRobotics),
+  CC0 1.0'
+- "\"Euro pallet\" by G\xE9rald Lelong (Gazebo Fuel, OpenRobotics), CC0 1.0"
+- '"Large Crate" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 8
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 40.970219517331
+- 20.01204315026492
+attrs: {}

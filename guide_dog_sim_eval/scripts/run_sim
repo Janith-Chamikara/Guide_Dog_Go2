@@ -17,8 +17,6 @@ is evaluated into RESULTS/<world>/metrics.yaml.
 import argparse
 import os
 import shutil
-import signal
-import subprocess
 import sys
 import time
 
@@ -26,6 +24,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
+from guide_dog_sim_eval.procs import Procs  # noqa: E402
 
 
 def share(pkg):
@@ -33,54 +32,42 @@ def share(pkg):
     return get_package_share_directory(pkg)
 
 
+def tracker_prefix(install, name):
+    """A variant's `install`: another build of guide_dog_tracking (its colcon install folder or
+    the package prefix inside it), for comparing tracker versions on the same clouds."""
+    p = os.path.expanduser(os.path.expandvars(str(install)))
+    if '$' in p:
+        raise SystemExit(f'tracker variant {name}: set the environment variable in install: {install}')
+    if os.path.isdir(os.path.join(p, 'guide_dog_tracking', 'lib')):
+        p = os.path.join(p, 'guide_dog_tracking')
+    exe = os.path.join(p, 'lib', 'guide_dog_tracking', 'lidar_tracker')
+    if not os.access(exe, os.X_OK):
+        raise SystemExit(f'tracker variant {name}: no lidar_tracker in {p}')
+    return os.path.abspath(p)
+
+
 def tracker_params(variants_file, names, out_dir):
-    """Writes one params file per variant; returns {node_name: file}."""
+    """Writes one params file per variant; returns {node_name: (file, package prefix or None)}."""
     with open(variants_file) as f:
         variants = yaml.safe_load(f)
-    with open(os.path.join(share('guide_dog_tracking'), 'config', 'lidar_tracker.yaml')) as f:
-        base = yaml.safe_load(f)['lidar_tracker']['ros__parameters']
     os.makedirs(out_dir, exist_ok=True)
     files = {}
     for name in names:
         if name not in variants['variants']:
             raise SystemExit(f'unknown tracker variant {name} (see {variants_file})')
-        params = dict(base)
-        params.update(variants['variants'][name] or {})
+        overrides = dict(variants['variants'][name] or {})
+        prefix = tracker_prefix(overrides.pop('install'), name) if 'install' in overrides else None
+        base_dir = os.path.join(prefix, 'share', 'guide_dog_tracking') if prefix else share('guide_dog_tracking')
+        with open(os.path.join(base_dir, 'config', 'lidar_tracker.yaml')) as f:
+            params = dict(yaml.safe_load(f)['lidar_tracker']['ros__parameters'])
+        params.update(overrides)
         params['use_sim_time'] = True
         node = f'trk_{name}'
         path = os.path.join(out_dir, f'{node}.yaml')
         with open(path, 'w') as f:
             yaml.safe_dump({node: {'ros__parameters': params}}, f, sort_keys=False)
-        files[node] = path
+        files[node] = (path, prefix)
     return files
-
-
-class Procs:
-    def __init__(self, env, log_dir):
-        self.env = env
-        self.log_dir = log_dir
-        self.procs = {}
-
-    def start(self, name, cmd, cwd=None):
-        log = open(os.path.join(self.log_dir, f'{name}.log'), 'w')
-        self.procs[name] = subprocess.Popen(cmd, env=self.env, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
-                                            start_new_session=True)
-        return self.procs[name]
-
-    def stop(self):
-        alive = {n: p for n, p in self.procs.items() if p.poll() is None}
-        for sig, wait in ((signal.SIGINT, 6.0), (signal.SIGTERM, 3.0), (signal.SIGKILL, 2.0)):
-            for p in alive.values():
-                try:
-                    os.killpg(p.pid, sig)
-                except ProcessLookupError:
-                    pass
-            end = time.monotonic() + wait
-            while time.monotonic() < end and any(p.poll() is None for p in alive.values()):
-                time.sleep(0.1)
-            alive = {n: p for n, p in alive.items() if p.poll() is None}
-            if not alive:
-                break
 
 
 def main():
@@ -144,6 +131,9 @@ def main():
 
     timeout = a.timeout or duration * 4 + 180
     status = dict(world=world, world_dir=world_dir, configs=names, domain=int(env['ROS_DOMAIN_ID']), ok=False)
+    builds = {n[len('trk_'):]: prefix for n, (_, prefix) in params.items() if prefix}
+    if builds:  # variants run from another build of the tracker
+        status['tracker_builds'] = builds
     pr = Procs(env, logs)
     t0 = time.monotonic()
     try:
@@ -155,9 +145,10 @@ def main():
                             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
                             '/lidar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
                             '--ros-args', '-r', '/lidar/points:=/lidar_points'])
-        for node, path in params.items():
-            pr.start(node, ['ros2', 'run', 'guide_dog_tracking', 'lidar_tracker', '--ros-args',
-                            '-r', f'__node:={node}', '--params-file', path])
+        for node, (path, prefix) in params.items():
+            exe = [os.path.join(prefix, 'lib', 'guide_dog_tracking', 'lidar_tracker')] if prefix else \
+                ['ros2', 'run', 'guide_dog_tracking', 'lidar_tracker']
+            pr.start(node, exe + ['--ros-args', '-r', f'__node:={node}', '--params-file', path])
         trk = '[' + ','.join(params) + ']'
         node = pr.start('sim_eval', ['ros2', 'run', 'guide_dog_sim_eval', 'sim_eval_node', '--ros-args',
                                      '-p', f'world_dir:={world_dir}', '-p', f'out_dir:={out}',

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Pool all evaluated runs into tables and plots for the paper.
 
-  ros2 run guide_dog_sim_eval aggregate RESULTS_DIR [--out DIR]
+  ros2 run guide_dog_sim_eval aggregate RESULTS_DIR [--out DIR] [--compare full,host_mode]
 
 Writes (default RESULTS_DIR/_summary): results.md, tables.tex (booktabs),
 overall_*.csv, by_<family|factor>.csv, recall_by_role.csv, recall_by_range.csv,
 per_world.csv, and mota_idf1_by_family / mota_by_factor / recall_by_range
-(.png and .pdf).
+(.png and .pdf). --compare A,B adds B - A with paired bootstrap intervals
+(compare_A_B.csv and in results.md).
 """
 
 import argparse
@@ -21,8 +22,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('results')
     ap.add_argument('--out')
+    ap.add_argument('--compare', help='two variants, A,B: differences B - A')
     a = ap.parse_args()
-    out = aggregate(os.path.abspath(os.path.expanduser(a.results)), a.out)
+    pair = a.compare.split(',') if a.compare else None
+    if pair and len(pair) != 2:
+        raise SystemExit('--compare takes two variants: A,B')
+    out = aggregate(os.path.abspath(os.path.expanduser(a.results)), a.out, pair)
     print(f'Wrote {out}')
 
 

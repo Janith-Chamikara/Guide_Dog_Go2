@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Run every host mission trial of a folder, several at a time, then report.
+
+  ros2 run guide_dog_sim_eval run_host_batch --trials DIR [--results DIR] [--jobs 2] [--only h003,h010] [--force]
+
+As run_batch: each parallel trial gets its own ROS domain and Gazebo
+partition, and trials with a successful status.yaml are skipped unless
+--force. Needs GUIDE_DOG_HOST_INSTALL and GUIDE_DOG_HOST_TRACKER (see run_host_trial).
+"""
+
+import argparse
+import glob
+import os
+import queue
+import subprocess
+import sys
+import threading
+import time
+
+import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--trials', required=True)
+    ap.add_argument('--results', default='sim_eval/host_results')
+    ap.add_argument('--jobs', type=int, default=1)
+    ap.add_argument('--only', help='comma-separated trial names or prefixes')
+    ap.add_argument('--force', action='store_true')
+    ap.add_argument('--domain-base', type=int, default=40)
+    ap.add_argument('--host-params', help='extra host_fsm parameters for every trial')
+    ap.add_argument('--turn-deadband', type=float, help='see run_host_trial')
+    a = ap.parse_args()
+    trials_dir = os.path.abspath(os.path.expanduser(a.trials))
+    results = os.path.abspath(os.path.expanduser(a.results))
+    trials = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(trials_dir, 'h*', 'scenario.yaml')))
+    if a.only:
+        trials = [w for w in trials if any(os.path.basename(w).startswith(p) for p in a.only.split(','))]
+    todo = []
+    for w in trials:
+        st = os.path.join(results, os.path.basename(w), 'status.yaml')
+        if not a.force and os.path.exists(st):
+            with open(st) as f:
+                if (yaml.safe_load(f) or {}).get('ok'):
+                    continue
+        todo.append(w)
+    print(f'{len(todo)} of {len(trials)} trials to run, {a.jobs} at a time', flush=True)
+    q = queue.Queue()
+    for w in todo:
+        q.put(w)
+    done = []
+    lock = threading.Lock()
+
+    def worker(slot):
+        while True:
+            try:
+                w = q.get_nowait()
+            except queue.Empty:
+                return
+            cmd = ['ros2', 'run', 'guide_dog_sim_eval', 'run_host_trial', w, '--results', results,
+                   '--domain', str(a.domain_base + slot)]
+            if a.host_params:
+                cmd += ['--host-params', os.path.abspath(a.host_params)]
+            if a.turn_deadband is not None:
+                cmd += ['--turn-deadband', str(a.turn_deadband)]
+            t = time.monotonic()
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            if r.returncode != 0 and 'never came up' in r.stdout:
+                r = subprocess.run(cmd, capture_output=True, text=True)  # a startup race (see run_host_trial): once more
+            with lock:
+                done.append((os.path.basename(w), r.returncode == 0))
+                print(f'--- {done[-1][0]} ({len(done)}/{len(todo)}, {time.monotonic() - t:.0f} s, slot {slot})',
+                      flush=True)
+                for ln in [ln for ln in r.stdout.splitlines() if ln.startswith('[')][-3:]:
+                    print('   ', ln, flush=True)
+
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(max(1, a.jobs))]
+    for i, th in enumerate(threads):
+        th.start()
+        time.sleep(5.0 if i < len(threads) - 1 else 0)
+    for th in threads:
+        th.join()
+    failed = [w for w, ok in done if not ok]
+    print(f'Finished: {len(done) - len(failed)} ok, {len(failed)} failed {failed if failed else ""}')
+    from guide_dog_sim_eval.host_metrics import report
+    print('Report:', report(results))
+
+
+if __name__ == '__main__':
+    main()

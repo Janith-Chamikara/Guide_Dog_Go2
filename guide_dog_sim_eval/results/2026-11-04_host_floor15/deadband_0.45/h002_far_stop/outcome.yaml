@@ -1,0 +1,47 @@
+world: h002_far_stop
+kind: far_stop
+expect: greet
+result: success
+summary: success, greeted visitor_01 after 6.58 s, 1 engagements (0 on nobody)
+station:
+- -3.962
+- 9.442
+- -2.8798
+t_start: 3.0
+t_watch: 5.1
+greeting:
+  t: 58.7
+  text: Hello Guest0021! Please follow me, I will take you to the fridge. Stay close
+    behind me.
+  person: visitor_01
+  role: visitor
+  then:
+    distance_m: 2.45
+    speed: 0.06
+    moving: still
+engagements:
+- t: 54.1
+  track: 31
+  rule: stopped further away
+  states:
+  - APPROACH
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: visitor_01
+  role: visitor
+reasons: []
+detail:
+  visitor_arrived: 52.12
+  time_to_greet_s: 6.58
+  time_to_engage_s: 1.98
+  engage_rule: stopped further away
+  name: right name
+robot:
+  walked_m: 1.99
+  nearest_person_m: 2.24
+  collisions: 0
+rtf: 0.573
+timing_ok: true

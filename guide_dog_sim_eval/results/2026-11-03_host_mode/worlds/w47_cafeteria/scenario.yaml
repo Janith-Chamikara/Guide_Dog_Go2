@@ -1,0 +1,111 @@
+world: w47_cafeteria
+index: 47
+family: cafeteria
+seed: 1772215234
+duration: 120.0
+factors:
+  robot_mode: static
+  density: high
+  loc_error: none
+  map_change: many
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 3.55
+  start:
+  - 9.05
+  - 10.55
+  - -0.5382
+people:
+- name: person_01
+  role: seated
+  group: -1
+  height: 1.654
+  max_speed: 0.0
+- name: person_02
+  role: seated
+  group: -1
+  height: 1.733
+  max_speed: 0.0
+- name: person_03
+  role: seated
+  group: -1
+  height: 1.67
+  max_speed: 0.0
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.765
+  max_speed: 0.34
+- name: person_05
+  role: crosser
+  group: -1
+  height: 1.625
+  max_speed: 1.22
+- name: person_06
+  role: group
+  group: 1
+  height: 1.807
+  max_speed: 1.28
+- name: person_07
+  role: group
+  group: 1
+  height: 1.841
+  max_speed: 10.96
+counts:
+  people: 7
+  roles:
+    seated: 3
+    stander: 1
+    crosser: 1
+    group: 2
+  objects: 65
+  unmapped_objects: 32
+  person_like_distractors: 9
+  moved_furniture: 7
+  walkable_area_m2: 86.2
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 30 viewpoints)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1772215235
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTable" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MetalCabinet" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Table" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Cafe table" by Nate Koenig (Gazebo Fuel, spotlightss), CC0 1.0'
+style:
+  fuel_models: 51
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 15.477928496354613
+- 13.804104630338134
+attrs: {}

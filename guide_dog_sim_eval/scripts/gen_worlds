@@ -8,6 +8,12 @@ Default set: 38 worlds (9 generated families x 3, the real floor_15 x 6, the
 Fuel Depot x 5); --include-nc adds the Nav2 Warehouse x 3 (CC-BY-NC-ND).
 Factors (robot motion, people density, localization error, map changes) are
 balanced over the set. The same --seed gives the same worlds.
+
+A further open set, pooled with the first (spare buildings, floor_15 and the
+Depot with Fuel furniture, new layouts; numbered from 40, new seed):
+
+  ros2 run guide_dog_sim_eval gen_worlds --set open --out DIR --seed 2028 --start-index 40 --count 25 \\
+      --buildings husarion_office,kitchen_dining,distribution_warehouse --families floor15,depot,...
 """
 
 import argparse
@@ -57,6 +63,11 @@ def main():
                     help='open: one world per open building in the manifest, then generated layouts furnished '
                     'with free Fuel models, up to --count (default 40), each unique')
     ap.add_argument('--manifest', help='open buildings (default: config/open_buildings.yaml)')
+    ap.add_argument('--buildings', help='open set: comma-separated manifest buildings instead of all that are not '
+                    'spares (spares allowed)')
+    ap.add_argument('--start-index', type=int, default=0,
+                    help='number of the first world (w<index>_...), so a further set can be pooled with an '
+                    'earlier one without name clashes')
     ap.add_argument('--catalog', help='Fuel furniture catalogue (default: config/fuel_furniture.yaml)')
     ap.add_argument('--assets', help='assets root (default: $GUIDE_DOG_SIM_ASSETS or ~/sim_eval/assets)')
     ap.add_argument('--map-jobs', type=int, default=2, help='Gazebo instances building maps at once')
@@ -79,8 +90,15 @@ def main():
     buildings = {}
     if a.set == 'open':
         manifest = a.manifest or os.path.join(share, 'config', 'open_buildings.yaml')
-        buildings = {k: v for k, v in B.load(manifest, a.assets).items()
-                     if (v.get('verified') or {}).get('loads', True) and not v.get('spare')}
+        every = B.load(manifest, a.assets)
+        if a.buildings:
+            unknown = [k for k in a.buildings.split(',') if k not in every]
+            if unknown:
+                raise SystemExit(f'not in {manifest}: {unknown}')
+            buildings = {k: every[k] for k in a.buildings.split(',')}
+        else:
+            buildings = {k: v for k, v in every.items()
+                         if (v.get('verified') or {}).get('loads', True) and not v.get('spare')}
         catalog = F.load_catalog(a.catalog or os.path.join(share, 'config', 'fuel_furniture.yaml'))
         count = a.count or 40
         fams = a.families.split(',') if a.families else list(GENERATED)
@@ -122,8 +140,8 @@ def main():
             r = subprocess.run(['ros2', 'run', 'guide_dog_sim_eval', 'build_map', fam, '--out', maps_dir])
             if r.returncode != 0:
                 print(f'build_map {fam} failed: its worlds use the Nav2 map (poor match)', file=sys.stderr)
-    jobs = [(out, i, fam, int(seeds[i]), factors[i], a.duration, data_dir, nav2_maps, maps_dir, extra)
-            for i, fam in enumerate(plan) if only is None or i in only]
+    jobs = [(out, a.start_index + i, fam, int(seeds[i]), factors[i], a.duration, data_dir, nav2_maps, maps_dir,
+             extra) for i, fam in enumerate(plan) if only is None or a.start_index + i in only]
     print(f'Generating {len(jobs)} worlds in {out} with {a.jobs} jobs')
     results = []
     with multiprocessing.Pool(a.jobs) as pool:

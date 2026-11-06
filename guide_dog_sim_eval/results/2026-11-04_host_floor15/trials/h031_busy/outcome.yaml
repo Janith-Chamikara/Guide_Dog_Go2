@@ -1,0 +1,44 @@
+world: h031_busy
+kind: busy
+expect: greet
+result: wrong_person
+summary: wrong_person, greeted passer_03 after 4.36 s, 1 engagements (0 on nobody)
+station:
+- -7.462
+- 11.542
+- 1.309
+t_start: 2.0
+t_watch: 3.78
+greeting:
+  t: 60.4
+  text: Hello! Please follow me, I will take you to the fridge. Stay close behind
+    me.
+  person: passer_03
+  role: passer
+  then:
+    distance_m: 1.68
+    speed: 1.27
+    moving: away
+engagements:
+- t: 46.24
+  track: 5
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: passer_03
+  role: passer
+reasons: []
+detail:
+  visitor_arrived: 56.04
+  time_to_greet_s: 4.36
+  name: no name, not enrolled
+robot:
+  walked_m: 0.59
+  nearest_person_m: 0.59
+  collisions: 0
+rtf: 0.65
+timing_ok: true

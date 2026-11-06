@@ -1,0 +1,8 @@
+world: h016_far_stop
+trial_dir: h016_far_stop
+domain: 41
+ok: true
+host_build: ~/guide-dog-go2_ws/sim_eval/host/host_670295e/install
+tracker_build: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install
+wall_time_s: 107.0
+rtf: 0.663

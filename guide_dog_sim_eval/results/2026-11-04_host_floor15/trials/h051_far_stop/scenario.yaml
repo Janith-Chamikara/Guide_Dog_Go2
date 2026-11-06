@@ -1,0 +1,101 @@
+world: h051_far_stop
+index: 51
+family: floor15
+kind: far_stop
+expect: greet
+seed: 1996589059
+duration: 121.51
+t_go: 40.0
+station:
+- -10.962
+- -8.358
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -12.2596
+  - -9.0267
+  - -1.6911
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.798
+  stop:
+  - -10.391
+  - -12.256
+  stop_dist: 3.94
+  stop_bearing_deg: 23.3
+  t_arrive: 46.38
+  t_leave: 106.51
+  speed: 1.38
+  order: 1
+  enrolled: false
+  face_name: ''
+person_like:
+- - -4.887
+  - -3.183
+- - -12.087
+  - -12.733
+- - -17.287
+  - 6.667
+- - -4.737
+  - 14.317
+- - -5.737
+  - -1.783
+- - -6.737
+  - -16.733
+- - -6.437
+  - 6.417
+- - -5.387
+  - 6.567
+- - -15.637
+  - -8.333
+- - -20.787
+  - 6.117
+- - -4.637
+  - 12.667
+- - -27.187
+  - 2.367
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 18
+  unmapped_objects: 16
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 8
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

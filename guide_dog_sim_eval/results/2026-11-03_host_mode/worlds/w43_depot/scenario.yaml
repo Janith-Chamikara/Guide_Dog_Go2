@@ -1,0 +1,107 @@
+world: w43_depot
+index: 43
+family: depot
+seed: 24525332
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: low
+  loc_error: medium
+  map_change: none
+robot:
+  mode: patrol
+  speed: 0.295
+  pitch_bias_deg: 2.21
+  start:
+  - 22.01
+  - 5.72
+  - -2.6606
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.731
+  max_speed: 0.28
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.832
+  max_speed: 0.3
+- name: person_03
+  role: crosser
+  group: -1
+  height: 1.563
+  max_speed: 0.9
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.774
+  max_speed: 1.67
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.589
+  max_speed: 1.55
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.786
+  max_speed: 1.54
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.668
+  max_speed: 1.31
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.728
+  max_speed: 1.24
+counts:
+  people: 8
+  roles:
+    stander: 2
+    crosser: 1
+    walker: 5
+  objects: 11
+  unmapped_objects: 11
+  person_like_distractors: 7
+  moved_furniture: 0
+  walkable_area_m2: 360.3
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 24525333
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Depot: OpenRobotics, Gazebo Fuel, CC-BY 4.0'
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -8.14
+- -8.83
+- 24.060000000000002
+- 8.520000000000001
+attrs: {}

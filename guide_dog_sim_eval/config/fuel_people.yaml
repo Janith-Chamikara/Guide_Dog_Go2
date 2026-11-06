@@ -1,0 +1,132 @@
+# People for the guide_dog_sim_eval worlds: Gazebo Fuel models (checked 2026-11-04, gz-sim 8.15).
+#
+# kind:
+#   walk   an actor with one walk animation; the TrajectoryMover moves it along the person's path
+#          (trajectory pose) and advances the animation with the distance walked, so a stop
+#          stands still
+#   sit    an actor with the sitting animation, on a seat
+#   stand  a static model (standing pose), for people who never walk and for mannequins
+# mesh: the COLLADA file of an actor, inside the model (files/<mesh>)
+# height: top of the rendered model (actors: COLLADA bind pose, Z up, unit 1; stand models: gpu_lidar
+#   scan from 1 m high, 2.5 m away)
+# z_offset: the actor's own z that puts the feet on the floor (the Mingfei actor's origin is at the hips)
+# forward_offset: how far ahead of its origin the body is along its heading (LiDAR centroid of a
+#   walk past the rig). Measured, not applied: within the 6 cm the near-side surface already shifts
+#   a LiDAR centroid. The Luca walk animations have no forward root motion (gz-sim warns and
+#   ignores <interpolate_x>), hence the animation is timed by distance, not by the script.
+# Not scripted: actors with <script> waypoints made from the paths (hundreds each) stalled the
+# render thread in SceneManager's ActorTrajectoryAt whenever a sensor rendered.
+# Walkers need a walk animation without root motion: the Mingfei "actor" walk.dae moves its body
+# 0.1-0.7 m ahead of the trajectory pose over each cycle (median 0.46 m) when the animation time
+# is set from outside, so it only sits here (its sitting.dae).
+# license: from the Fuel API (license_name). CC BY 4.0 needs the attribution wherever worlds or
+# renders are published.
+- key: male_visitor
+  kind: walk
+  uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Male visitor/2
+  mesh: meshes/MaleVisitorWalk.dae
+  height: 1.77
+  z_offset: 0.0
+  forward_offset: 0.0
+  license: CC0 1.0
+  attribution: '"Male visitor" by OpenRobotics (Gazebo Fuel; author Wan Yi Seow), CC0 1.0'
+- key: female_visitor
+  kind: walk
+  uri: https://fuel.gazebosim.org/1.0/luca/models/femalevisitorwalk/1
+  mesh: meshes/FemaleVisitorWalk.dae
+  height: 1.58
+  z_offset: 0.0
+  forward_offset: 0.0
+  license: CC-BY 4.0
+  attribution: '"FemaleVisitorWalk" by Luca (Gazebo Fuel), CC BY 4.0'
+- key: nurse
+  kind: walk
+  uri: https://fuel.gazebosim.org/1.0/luca/models/nursefemalewalk/1
+  mesh: meshes/NurseFemaleWalk.dae
+  height: 1.61
+  z_offset: 0.0
+  forward_offset: 0.0
+  license: CC-BY 4.0
+  attribution: '"NurseFemaleWalk" by Luca (Gazebo Fuel), CC BY 4.0'
+- key: doctor
+  kind: walk
+  uri: https://fuel.gazebosim.org/1.0/luca/models/doctorfemalewalk/1
+  mesh: meshes/DoctorFemaleWalk.dae
+  height: 1.72
+  z_offset: 0.0
+  forward_offset: 0.0
+  license: CC-BY 4.0
+  attribution: '"DoctorFemaleWalk" by Luca (Gazebo Fuel), CC BY 4.0'
+- key: surgeon
+  kind: walk
+  uri: https://fuel.gazebosim.org/1.0/luca/models/opscrubswalk/1
+  mesh: meshes/OpScrubsWalk.dae
+  height: 1.59
+  z_offset: 0.0
+  forward_offset: 0.0
+  license: CC-BY 4.0
+  attribution: '"OpScrubsWalk" by Luca (Gazebo Fuel), CC BY 4.0'
+- key: patient_cane
+  kind: walk
+  uri: https://fuel.gazebosim.org/1.0/luca/models/patientwalkingcane/1
+  mesh: meshes/PatientWalkingCane.dae
+  height: 1.58
+  z_offset: 0.0
+  forward_offset: 0.05
+  license: CC-BY 4.0
+  attribution: '"PatientWalkingCane" by Luca (Gazebo Fuel), CC BY 4.0'
+- key: child
+  kind: walk
+  uri: https://fuel.gazebosim.org/1.0/luca/models/visitorkidwalk/1
+  mesh: meshes/VisitorKidWalk.dae
+  height: 1.14
+  z_offset: 0.0
+  forward_offset: 0.0
+  child: true
+  license: CC-BY 4.0
+  attribution: '"VisitorKidWalk" by Luca (Gazebo Fuel), CC BY 4.0'
+- key: man_sitting
+  kind: sit
+  uri: https://fuel.gazebosim.org/1.0/mingfei/models/actor/1
+  mesh: meshes/sitting.dae
+  height: 1.72
+  z_offset: 0.0
+  forward_offset: 0.0
+  license: CC-BY 4.0
+  attribution: '"actor" by Mingfei (Gazebo Fuel), CC BY 4.0'
+- key: standing_man
+  kind: stand
+  uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person/3
+  height: 1.91
+  license: CC0 1.0
+  attribution: '"Standing person" by OpenRobotics (Gazebo Fuel), CC0 1.0; made with MakeHuman'
+- key: casual_female
+  kind: stand
+  uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Casual female/4
+  height: 1.65
+  license: CC0 1.0
+  attribution: '"Casual female" by OpenRobotics (Gazebo Fuel), CC0 1.0; made with MakeHuman'
+- key: female_visitor_standing
+  kind: stand
+  uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/FemaleVisitor/2
+  height: 1.63
+  license: CC-BY 4.0
+  attribution: '"FemaleVisitor" by OpenRobotics (Gazebo Fuel), CC BY 4.0'
+- key: male_visitor_phone
+  kind: stand
+  uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/MaleVisitorPhone/1
+  height: 1.75
+  license: CC-BY 4.0
+  attribution: '"MaleVisitorPhone" by OpenRobotics (Gazebo Fuel), CC BY 4.0'
+- key: surgeon_standing
+  kind: stand
+  uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/OpScrubs/3
+  height: 1.57
+  license: CC-BY 4.0
+  attribution: '"OpScrubs" by OpenRobotics (Gazebo Fuel), CC BY 4.0'
+- key: scrubs_standing
+  kind: stand
+  uri: https://fuel.gazebosim.org/1.0/OpenRobotics/models/Scrubs/2
+  height: 1.60
+  license: CC-BY 4.0
+  attribution: '"Scrubs" by OpenRobotics (Gazebo Fuel), CC BY 4.0'

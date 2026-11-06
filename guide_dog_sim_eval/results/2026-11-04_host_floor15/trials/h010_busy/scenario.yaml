@@ -1,0 +1,131 @@
+world: h010_busy
+index: 10
+family: floor15
+kind: busy
+expect: greet
+seed: 433391172
+duration: 123.42
+t_go: 40.0
+station:
+- -6.262
+- -2.458
+- 1.5708
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -4.8885
+  - -2.2281
+  - -2.1244
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.721
+  stop:
+  - -6.593
+  - -0.554
+  stop_dist: 1.93
+  stop_bearing_deg: 9.8
+  t_arrive: 53.9
+  t_leave: 108.42
+  speed: 1.37
+  order: 1
+  enrolled: true
+  face_name: Guest0101
+- name: passer_01
+  role: passer
+  height: 1.688
+  closest: 2.72
+  t_start: 64.61
+  speed: 1.48
+- name: passer_02
+  role: passer
+  height: 1.84
+  closest: 2.75
+  t_start: 36.62
+  speed: 1.07
+- name: passer_03
+  role: passer
+  height: 1.707
+  closest: 2.72
+  t_start: 37.24
+  speed: 1.05
+- name: passer_04
+  role: passer
+  height: 1.694
+  closest: 2.35
+  t_start: 39.35
+  speed: 1.24
+- name: passer_05
+  role: passer
+  height: 1.816
+  closest: 2.75
+  t_start: 59.12
+  speed: 0.93
+- name: background_01
+  role: background
+  height: 1.645
+  speed: 0.87
+person_like:
+- - -15.587
+  - -10.533
+- - -26.687
+  - -1.183
+- - -24.637
+  - 3.717
+- - -3.987
+  - 0.267
+- - -16.587
+  - 4.417
+- - -30.237
+  - 5.417
+- - -11.937
+  - 8.717
+- - -28.237
+  - 3.467
+- - -10.437
+  - 12.017
+- - -13.687
+  - 4.467
+- - -2.837
+  - 14.617
+counts:
+  people: 7
+  roles:
+    visitor: 1
+    passer: 5
+    background: 1
+  objects: 17
+  unmapped_objects: 15
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 5
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

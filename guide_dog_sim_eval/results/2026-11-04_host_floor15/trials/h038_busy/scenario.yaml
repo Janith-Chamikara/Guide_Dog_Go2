@@ -1,0 +1,125 @@
+world: h038_busy
+index: 38
+family: floor15
+kind: busy
+expect: greet
+seed: 2112873684
+duration: 115.5
+t_go: 40.0
+station:
+- -10.462
+- -13.858
+- 1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -10.7638
+  - -13.3166
+  - 0.9987
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.625
+  stop:
+  - -11.421
+  - -11.791
+  stop_dist: 2.28
+  stop_bearing_deg: 9.9
+  t_arrive: 51.69
+  t_leave: 100.5
+  speed: 1.06
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: passer_01
+  role: passer
+  height: 1.506
+  closest: 2.72
+  t_start: 35.26
+  speed: 0.93
+- name: passer_02
+  role: passer
+  height: 1.816
+  closest: 2.5
+  t_start: 59.49
+  speed: 1.05
+- name: passer_03
+  role: passer
+  height: 1.736
+  closest: 2.57
+  t_start: 60.53
+  speed: 1.29
+- name: passer_04
+  role: passer
+  height: 1.655
+  closest: 2.39
+  t_start: 38.61
+  speed: 1.22
+- name: passer_05
+  role: passer
+  height: 1.646
+  closest: 2.65
+  t_start: 47.32
+  speed: 1.45
+- name: background_01
+  role: background
+  height: 1.719
+  speed: 0.8
+person_like:
+- - -3.587
+  - 10.317
+- - -16.237
+  - 4.867
+- - -4.687
+  - -11.783
+- - -18.687
+  - -9.183
+- - -8.587
+  - 2.617
+- - -22.587
+  - 7.217
+- - -8.787
+  - -2.733
+counts:
+  people: 7
+  roles:
+    visitor: 1
+    passer: 5
+    background: 1
+  objects: 13
+  unmapped_objects: 11
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 4
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,151 @@
+world: w40_bld_distribution_warehouse
+index: 40
+family: bld_distribution_warehouse
+seed: 2131382984
+duration: 120.0
+factors:
+  robot_mode: static
+  density: medium
+  loc_error: high
+  map_change: none
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 2.8
+  start:
+  - 18.65
+  - -21.95
+  - 0.0869
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.699
+  max_speed: 0.28
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.553
+  max_speed: 0.29
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.739
+  max_speed: 0.29
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.834
+  max_speed: 0.35
+- name: person_05
+  role: stop_go
+  group: -1
+  height: 1.689
+  max_speed: 0.89
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.616
+  max_speed: 1.14
+- name: person_07
+  role: walker
+  group: -1
+  height: 1.666
+  max_speed: 1.19
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.843
+  max_speed: 1.17
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.707
+  max_speed: 1.73
+- name: person_10
+  role: walker
+  group: -1
+  height: 1.603
+  max_speed: 1.04
+- name: person_11
+  role: walker
+  group: -1
+  height: 1.634
+  max_speed: 1.3
+- name: person_12
+  role: walker
+  group: -1
+  height: 1.686
+  max_speed: 1.44
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.637
+  max_speed: 0.97
+- name: person_14
+  role: walker
+  group: -1
+  height: 1.767
+  max_speed: 1.42
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.512
+  max_speed: 1.16
+- name: person_16
+  role: walker
+  group: -1
+  height: 1.713
+  max_speed: 1.1
+counts:
+  people: 16
+  roles:
+    stander: 4
+    stop_go: 2
+    walker: 9
+    crosser: 1
+  objects: 4
+  unmapped_objects: 4
+  person_like_distractors: 0
+  moved_furniture: 0
+  walkable_area_m2: 3272.5
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 2131382985
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Gazebo distribution warehouse: CC-BY-4.0. Distribution_Warehouse model, Open Robotics,
+  Gazebo Fuel (CC-BY 4.0)'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+style:
+  fuel_models: 3
+  map_mode: lidar
+resource_paths:
+- buildings/distribution_warehouse/models
+map_bounds:
+- -31.4
+- -31.4
+- 31.4
+- 31.4
+attrs:
+  seed_xy: (0.0, 10.0)

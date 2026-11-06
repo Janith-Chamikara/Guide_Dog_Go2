@@ -1,0 +1,123 @@
+world: h061_pass_by
+index: 61
+family: floor15
+kind: pass_by
+expect: none
+seed: 1371146580
+duration: 115.0
+t_go: 40.0
+station:
+- -4.062
+- 13.742
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -4.5795
+  - 14.56
+  - 2.856
+people:
+- name: passer_01
+  role: passer
+  height: 1.703
+  closest: 3.55
+  t_start: 46.52
+  speed: 1.0
+- name: passer_02
+  role: passer
+  height: 1.832
+  closest: 3.61
+  t_start: 68.06
+  speed: 1.33
+- name: passer_03
+  role: passer
+  height: 1.671
+  closest: 3.57
+  t_start: 77.73
+  speed: 1.32
+- name: passer_04
+  role: passer
+  height: 1.617
+  closest: 3.62
+  t_start: 63.0
+  speed: 1.06
+- name: background_01
+  role: background
+  height: 1.675
+  speed: 1.03
+- name: background_02
+  role: background
+  height: 1.808
+  speed: 0.92
+person_like:
+- - -5.287
+  - -3.483
+- - -7.837
+  - -0.033
+- - -10.637
+  - 12.617
+- - -27.887
+  - -2.733
+- - -8.987
+  - 1.617
+- - -11.437
+  - 9.717
+- - -5.037
+  - 2.817
+- - -15.837
+  - -7.233
+- - -10.787
+  - -14.983
+- - -27.837
+  - 2.217
+- - -8.637
+  - 15.767
+- - -20.737
+  - 5.067
+- - -12.587
+  - 6.767
+counts:
+  people: 6
+  roles:
+    passer: 4
+    background: 2
+  objects: 24
+  unmapped_objects: 22
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 14
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

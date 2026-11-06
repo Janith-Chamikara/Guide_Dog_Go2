@@ -4,6 +4,10 @@
   ros2 run guide_dog_sim_eval export_results --results ~/sim_eval/results --worlds ~/sim_eval/worlds \\
       --dest src/guide_dog_sim_eval/results/2026-11-02_set1 --tracker-commit 07a2278 --name "Set 1"
 
+With several tracker builds, one --tracker-commit VARIANT=COMMIT each. Worlds
+exported with an earlier set can be left out of --worlds and named with
+--worlds-in (a folder next to dest).
+
 Copies the summary (tables, plots), each run's metrics.yaml / run.yaml /
 status.yaml, each world's scenario.yaml and preview.png and the worlds'
 index.yaml, and writes versions.yaml (tracker commit, software, machine,
@@ -34,7 +38,9 @@ def main():
     ap.add_argument('--results', required=True)
     ap.add_argument('--worlds', required=True)
     ap.add_argument('--dest', required=True)
-    ap.add_argument('--tracker-commit', required=True, help='guide_dog_tracking commit the runs used')
+    ap.add_argument('--tracker-commit', required=True, action='append',
+                    help='guide_dog_tracking commit the runs used, or VARIANT=COMMIT (repeat per variant)')
+    ap.add_argument('--worlds-in', help='earlier export that has the worlds of the runs not in --worlds')
     ap.add_argument('--name', default='')
     ap.add_argument('--gen-command', help='command that regenerates the worlds (default: from index.yaml)')
     a = ap.parse_args()
@@ -59,6 +65,9 @@ def main():
                 status = yaml.safe_load(fi) or {}
             if status.get('world_dir'):  # an absolute path on the machine that ran it
                 status['world_dir'] = os.path.basename(os.path.normpath(status['world_dir']))
+            home = os.path.expanduser('~')
+            for k, p in (status.get('tracker_builds') or {}).items():
+                status['tracker_builds'][k] = '~' + p[len(home):] if p.startswith(home + os.sep) else p
             with open(os.path.join(out, 'status.yaml'), 'w') as fo:
                 yaml.safe_dump(status, fo, sort_keys=False)
         if os.path.isdir(os.path.join(src, 'params')):
@@ -94,7 +103,9 @@ def main():
         break
     versions = dict(
         name=a.name, exported=time.strftime('%Y-%m-%d %H:%M'),
-        tracker=dict(package='guide_dog_tracking', commit=a.tracker_commit),
+        tracker=dict(package='guide_dog_tracking', **(
+            dict(commit=a.tracker_commit[0]) if len(a.tracker_commit) == 1 and '=' not in a.tracker_commit[0] else
+            dict(commits=dict(c.split('=', 1) for c in a.tracker_commit)))),
         sim_eval_commit=sim_eval,
         regenerate_worlds=gen,
         software=dict(ros_distro=os.environ.get('ROS_DISTRO'), gz_sim=_cmd(['gz', 'sim', '--version']).splitlines()[0] if _cmd(['gz', 'sim', '--version']) else None,
@@ -102,7 +113,7 @@ def main():
         machine=dict(cpu=_cmd(['sh', '-c', "lscpu | sed -n 's/^Model name: *//p'"]) or platform.processor(),
                      gpu=_cmd(['sh', '-c', "lspci | grep -iE 'vga|3d' | cut -d: -f3"]) or None,
                      os=_cmd(['sh', '-c', '. /etc/os-release && echo $PRETTY_NAME'])),
-        runs=n_runs, worlds=n_worlds,
+        runs=n_runs, worlds=n_worlds, **(dict(other_worlds_in=a.worlds_in) if a.worlds_in else {}),
         not_included='raw per-cloud CSVs (gt, tracks, candidates, frames), logs, bags, world files',
     )
     with open(os.path.join(dest, 'versions.yaml'), 'w') as f:

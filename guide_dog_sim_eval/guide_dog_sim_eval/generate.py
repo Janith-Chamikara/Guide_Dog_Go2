@@ -5,7 +5,6 @@ Each world folder holds everything one run needs, with relative paths only
 
   world.sdf      Gazebo world (no physics; TrajectoryMover moves people and rig)
   paths.csv      timed poses of the rig (go2_rig) and every person: ground truth
-  walkers.csv    leg models of each person (swinging legs)
   map.pgm/.yaml  the static map the tracker gets on /map (world frame)
   scenario.yaml  family, factors, people and their roles, licences
   preview.png    top view: map, objects, robot and people paths
@@ -21,6 +20,7 @@ from PIL import Image
 from . import furniture as F
 from . import layouts as L
 from . import motion as M
+from . import people as P
 from . import sdf
 from .geometry import Grid
 
@@ -208,28 +208,22 @@ def generate(out_root, index, family, seed, factors, duration, data_dir, nav2_ma
 
     # SDF
     body = [o.to_sdf() for o in scene.objects] + list(scene.includes) + [sdf.rig_model()]
-    walkers = []
     plist = []
+    used = []
     for p in people:
-        prm = F.person_params(rng)
-        if p.role == 'seated':
-            body.append(sdf.seated_person_model(p.name, (p.xy[0, 0], p.xy[0, 1], p.yaw[0]), prm))
-        else:
-            text, row = sdf.person_models(p.name, prm, tuple(p.xy[0]))
-            body.append(text)
-            walkers.append(row)
-        plist.append(dict(name=p.name, role=p.role, group=int(p.group), height=round(prm['height'], 3),
+        # Fuel people (config/fuel_people.yaml): walkers are actors on their paths,
+        # standers static standing models, seated people the sitting actor
+        text, e = P.person_sdf(p.name, p.role, p.t, p.xy, p.yaw, rng, still=True if p.role == 'stander' else None)
+        body.append(text)
+        used.append(e)
+        plist.append(dict(name=p.name, role=p.role, group=int(p.group), height=float(e['height']), model=e['key'],
                           max_speed=round(float(p.params.get('speed', 0.0)), 2)))
     with open(os.path.join(folder, 'paths.csv'), 'w') as f:
         f.write('name,t,x,y,z,roll,pitch,yaw\n')
         for tr in [robot] + people:
             f.write('\n'.join(tr.rows()) + '\n')
-    with open(os.path.join(folder, 'walkers.csv'), 'w') as f:
-        f.write('body,leg_left,leg_right,hip_height,hip_half_width\n')
-        for w in walkers:
-            f.write(f'{w[0]},{w[1]},{w[2]},{w[3]:.4f},{w[4]:.4f}\n')
     with open(os.path.join(folder, 'world.sdf'), 'w') as f:
-        f.write(sdf.world(name, '\n'.join(body), 'paths.csv', 'walkers.csv'))
+        f.write(sdf.world(name, '\n'.join(body), 'paths.csv'))
 
     std_xy, std_yaw = LOC_ERROR[factors['loc_error']]
     roles = {}
@@ -253,7 +247,7 @@ def generate(out_root, index, family, seed, factors, duration, data_dir, nav2_ma
         lidar=dict(model='Hesai XT16-like gpu_lidar', samples=1800, rings=16, vertical_fov_deg=30.0,
                    rate_hz=10.0, noise_std_m=0.02, frame=sdf.LIDAR_FRAME,
                    base_to_lidar=list(sdf.LIDAR_XYZ), base_height=sdf.BASE_HEIGHT),
-        licenses=list(scene.licenses) + _fuel_licenses(scene),
+        licenses=list(scene.licenses) + _fuel_licenses(scene) + P.licenses(used),
         style=dict(fuel_models=n_fuel, map_mode=map_mode),
         resource_paths=list(scene.attrs.get('resource_paths', [])),
         map_bounds=[float(scene.bounds[0] - 1.0), float(scene.bounds[1] - 1.0),

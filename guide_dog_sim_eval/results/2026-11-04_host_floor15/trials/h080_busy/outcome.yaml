@@ -1,0 +1,56 @@
+world: h080_busy
+kind: busy
+expect: greet
+result: success
+summary: success, greeted visitor_01 after 6.29 s, 2 engagements (0 on nobody)
+station:
+- -6.262
+- -2.458
+- 1.5708
+t_start: 5.0
+t_watch: 8.6
+greeting:
+  t: 57.44
+  text: Hello! Please follow me, I will take you to the fridge. Stay close behind
+    me.
+  person: visitor_01
+  role: visitor
+  then:
+    distance_m: 1.56
+    speed: 0.05
+    moving: still
+engagements:
+- t: 9.2
+  track: 43
+  rule: is coming towards me
+  states:
+  - APPROACH
+  - RETURN
+  ended: APPROACH LEFT
+  person: background_02
+  role: background
+- t: 47.82
+  track: 57
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: visitor_01
+  role: visitor
+reasons:
+- 'APPROACH: track 43 is walking away, not following.'
+detail:
+  visitor_arrived: 51.15
+  time_to_greet_s: 6.29
+  time_to_engage_s: -3.33
+  engage_rule: is coming towards me
+  name: no name, not enrolled
+robot:
+  walked_m: 2.38
+  nearest_person_m: 0.33
+  collisions: 0
+rtf: 0.636
+timing_ok: true

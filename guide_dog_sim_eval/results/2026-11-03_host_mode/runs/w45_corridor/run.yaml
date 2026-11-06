@@ -1,0 +1,12 @@
+world: w45_corridor
+duration: 120.0
+sim_time_end: 120.0
+wall_time_s: 120.3
+rtf: 0.998
+clouds: 1200
+trackers:
+- trk_full
+- trk_host_mode
+track_messages:
+  trk_full: 1198
+  trk_host_mode: 1198

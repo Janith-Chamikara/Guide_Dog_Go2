@@ -1,0 +1,12 @@
+world: w30_classroom
+world_dir: w30_classroom
+configs:
+- full
+- host_mode
+domain: 20
+ok: true
+tracker_builds:
+  host_mode: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install/guide_dog_tracking
+wall_time_s: 128.3
+rtf: 0.998
+clouds: 1199

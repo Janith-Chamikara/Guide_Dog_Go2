@@ -1,0 +1,13 @@
+# Adds the third-party model folders that fetch_world_assets put in the assets folder
+# (~/.cache/guide_dog_sim_worlds, or $GUIDE_DOG_SIM_WORLDS_ASSETS; listed in its
+# resource_paths file) to Gazebo's resource path, so that `gz sim <world>.sdf` finds
+# them without world.launch.py.
+_gdsw_list="${GUIDE_DOG_SIM_WORLDS_ASSETS:-$HOME/.cache/guide_dog_sim_worlds}/resource_paths"
+if [ -f "$_gdsw_list" ]; then
+  while IFS= read -r _gdsw_models || [ -n "$_gdsw_models" ]; do
+    if [ -n "$_gdsw_models" ] && [ -d "$_gdsw_models" ]; then
+      ament_prepend_unique_value GZ_SIM_RESOURCE_PATH "$_gdsw_models"
+    fi
+  done < "$_gdsw_list"
+fi
+unset _gdsw_list _gdsw_models

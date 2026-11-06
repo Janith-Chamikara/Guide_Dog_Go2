@@ -1,0 +1,46 @@
+world: h046_two_visitors
+kind: two_visitors
+expect: greet_first
+result: success
+summary: success, greeted visitor_01 after 5.08 s, 1 engagements (0 on nobody)
+station:
+- -7.2759
+- 2.9321
+- 0.0
+t_start: 2.5
+t_watch: 4.68
+greeting:
+  t: 56.0
+  text: Hello Guest0461! Please follow me, I will take you to the fridge. Stay close
+    behind me.
+  person: visitor_01
+  role: visitor
+  then:
+    distance_m: 1.69
+    speed: 0.08
+    moving: still
+engagements:
+- t: 51.84
+  track: 5
+  rule: walked up and stopped
+  states:
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: visitor_01
+  role: visitor
+reasons: []
+detail:
+  visitor_arrived: 50.92
+  time_to_greet_s: 5.08
+  time_to_engage_s: 0.92
+  engage_rule: walked up and stopped
+  name: right name
+robot:
+  walked_m: 1.05
+  nearest_person_m: 1.65
+  collisions: 0
+rtf: 0.647
+timing_ok: true

@@ -1,0 +1,131 @@
+world: w61_retail
+index: 61
+family: retail
+seed: 117308986
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: high
+  loc_error: medium
+  map_change: many
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 1.86
+  start:
+  - 20.95
+  - 7.25
+  - 0.4801
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.858
+  max_speed: 0.31
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.757
+  max_speed: 0.31
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.74
+  max_speed: 0.33
+- name: person_04
+  role: stander
+  group: -1
+  height: 1.898
+  max_speed: 0.26
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.815
+  max_speed: 1.11
+- name: person_06
+  role: walker
+  group: -1
+  height: 1.662
+  max_speed: 1.2
+- name: person_07
+  role: crosser
+  group: -1
+  height: 1.673
+  max_speed: 1.2
+- name: person_08
+  role: walker
+  group: -1
+  height: 1.673
+  max_speed: 1.05
+- name: person_09
+  role: walker
+  group: -1
+  height: 1.776
+  max_speed: 1.0
+- name: person_10
+  role: stop_go
+  group: -1
+  height: 1.653
+  max_speed: 1.37
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.741
+  max_speed: 1.12
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.695
+  max_speed: 1.48
+- name: person_13
+  role: crosser
+  group: -1
+  height: 1.537
+  max_speed: 1.31
+counts:
+  people: 13
+  roles:
+    stander: 4
+    walker: 4
+    crosser: 4
+    stop_go: 1
+  objects: 26
+  unmapped_objects: 10
+  person_like_distractors: 8
+  moved_furniture: 1
+  walkable_area_m2: 198.8
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 54 viewpoints)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 117308987
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"PhonesDisplay" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 5
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 22.8463079202253
+- 15.360496763598272
+attrs: {}

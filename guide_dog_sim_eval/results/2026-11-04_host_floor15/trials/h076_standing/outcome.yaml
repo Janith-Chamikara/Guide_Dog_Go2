@@ -1,0 +1,21 @@
+world: h076_standing
+kind: standing
+expect: none
+result: success
+summary: success, 0 engagements (0 on nobody)
+station:
+- -7.362
+- 7.142
+- 3.1416
+t_start: 3.5
+t_watch: 7.4
+greeting: null
+engagements: []
+reasons: []
+detail: {}
+robot:
+  walked_m: 0.72
+  nearest_person_m: 1.52
+  collisions: 0
+rtf: 0.677
+timing_ok: true

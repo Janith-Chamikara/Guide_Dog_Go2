@@ -1,0 +1,120 @@
+world: h101_busy
+index: 101
+family: floor15
+kind: busy
+expect: greet
+seed: 125183561
+duration: 115.0
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.3328
+  - 10.8308
+  - 1.9167
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.702
+  stop:
+  - -7.239
+  - 13.385
+  stop_dist: 1.86
+  stop_bearing_deg: 8.1
+  t_arrive: 53.13
+  t_leave: 97.69
+  speed: 1.09
+  order: 1
+  enrolled: true
+  face_name: Guest1011
+- name: passer_01
+  role: passer
+  height: 1.588
+  closest: 1.8
+  t_start: 56.2
+  speed: 1.39
+- name: passer_02
+  role: passer
+  height: 1.769
+  closest: 1.24
+  t_start: 56.11
+  speed: 1.33
+- name: passer_03
+  role: passer
+  height: 1.788
+  closest: 1.09
+  t_start: 60.54
+  speed: 1.05
+- name: background_01
+  role: background
+  height: 1.758
+  speed: 1.21
+- name: background_02
+  role: background
+  height: 1.6
+  speed: 1.25
+person_like:
+- - -26.537
+  - -0.233
+- - -6.387
+  - -0.583
+- - -0.937
+  - -2.183
+- - -4.837
+  - -15.783
+- - -16.037
+  - 12.317
+- - -4.237
+  - 13.667
+- - -4.287
+  - -9.483
+- - -34.787
+  - 5.567
+- - -21.937
+  - 5.617
+- - -28.537
+  - 1.567
+counts:
+  people: 6
+  roles:
+    visitor: 1
+    passer: 3
+    background: 2
+  objects: 17
+  unmapped_objects: 15
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 4
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

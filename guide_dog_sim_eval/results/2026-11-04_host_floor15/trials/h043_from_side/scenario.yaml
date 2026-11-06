@@ -1,0 +1,107 @@
+world: h043_from_side
+index: 43
+family: floor15
+kind: from_side
+expect: greet
+seed: 845104092
+duration: 115.18
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -6.9927
+  - 12.1012
+  - 0.0086
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.767
+  stop:
+  - -7.667
+  - 10.125
+  stop_dist: 1.43
+  stop_bearing_deg: -173.2
+  t_arrive: 53.71
+  t_leave: 100.18
+  speed: 1.05
+  order: 1
+  enrolled: true
+  face_name: Guest0431
+- name: background_01
+  role: background
+  height: 1.771
+  speed: 0.92
+- name: background_02
+  role: background
+  height: 1.74
+  speed: 0.87
+person_like:
+- - -7.537
+  - 5.567
+- - -15.537
+  - -11.483
+- - -2.637
+  - 7.167
+- - -23.587
+  - 5.867
+- - -26.587
+  - 4.867
+- - -2.087
+  - 2.617
+- - -3.787
+  - 0.167
+- - -7.937
+  - 1.867
+- - -5.287
+  - 8.917
+- - 0.963
+  - -15.733
+counts:
+  people: 3
+  roles:
+    visitor: 1
+    background: 2
+  objects: 18
+  unmapped_objects: 16
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

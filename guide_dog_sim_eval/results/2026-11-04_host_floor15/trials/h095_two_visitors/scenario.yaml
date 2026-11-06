@@ -1,0 +1,117 @@
+world: h095_two_visitors
+index: 95
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 1701820197
+duration: 148.82
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.1642
+  - 11.3952
+  - -2.705
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.721
+  stop:
+  - -6.839
+  - 12.742
+  stop_dist: 1.35
+  stop_bearing_deg: -12.4
+  t_arrive: 60.17
+  t_leave: 105.38
+  speed: 0.98
+  order: 1
+  enrolled: true
+  face_name: Guest0951
+- name: visitor_02
+  role: visitor
+  height: 1.687
+  stop:
+  - -9.139
+  - 15.368
+  stop_dist: 4.18
+  stop_bearing_deg: 38.7
+  t_arrive: 76.31
+  t_leave: 133.82
+  speed: 1.06
+  order: 2
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.767
+  speed: 1.16
+- name: background_02
+  role: background
+  height: 1.796
+  speed: 1.04
+person_like:
+- - -27.337
+  - -0.983
+- - -29.037
+  - 4.417
+- - -22.437
+  - 7.317
+- - -5.737
+  - 0.167
+- - -9.237
+  - 4.117
+- - -3.487
+  - 9.867
+- - -7.837
+  - 7.717
+- - -21.887
+  - 5.067
+- - -26.037
+  - 2.117
+counts:
+  people: 4
+  roles:
+    visitor: 2
+    background: 2
+  objects: 19
+  unmapped_objects: 17
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"FIRST 2015 trash can" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

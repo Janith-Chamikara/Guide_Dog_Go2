@@ -1,0 +1,105 @@
+world: h036_from_side
+index: 36
+family: floor15
+kind: from_side
+expect: greet
+seed: 1791554978
+duration: 115.0
+t_go: 40.0
+station:
+- -7.362
+- 7.142
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.3277
+  - 8.2997
+  - -1.2696
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.772
+  stop:
+  - -7.773
+  - 9.295
+  stop_dist: 2.19
+  stop_bearing_deg: -79.2
+  t_arrive: 55.58
+  t_leave: 90.65
+  speed: 1.26
+  order: 1
+  enrolled: false
+  face_name: ''
+person_like:
+- - -17.237
+  - 11.467
+- - -2.237
+  - 9.967
+- - -8.437
+  - 14.567
+- - -6.987
+  - 15.017
+- - -15.737
+  - 5.067
+- - -4.537
+  - 12.617
+- - -4.737
+  - 0.067
+- - -9.487
+  - 0.067
+- - -11.487
+  - -11.483
+- - -34.587
+  - 0.067
+- - -12.187
+  - 5.617
+- - -14.787
+  - 8.067
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 10
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

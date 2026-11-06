@@ -1,0 +1,112 @@
+world: h031_busy
+index: 31
+family: floor15
+kind: busy
+expect: greet
+seed: 2060615808
+duration: 119.12
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.4063
+  - 10.8093
+  - 3.1144
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.809
+  stop:
+  - -8.29
+  - 13.651
+  stop_dist: 2.27
+  stop_bearing_deg: 36.4
+  t_arrive: 56.04
+  t_leave: 104.12
+  speed: 1.04
+  order: 1
+  enrolled: true
+  face_name: Guest0311
+- name: passer_01
+  role: passer
+  height: 1.611
+  closest: 1.41
+  t_start: 38.43
+  speed: 1.39
+- name: passer_02
+  role: passer
+  height: 1.691
+  closest: 2.74
+  t_start: 41.81
+  speed: 1.22
+- name: passer_03
+  role: passer
+  height: 1.659
+  closest: 1.0
+  t_start: 38.76
+  speed: 1.27
+person_like:
+- - -6.487
+  - -16.983
+- - -6.637
+  - 14.817
+- - -27.187
+  - 6.317
+- - -14.437
+  - -6.983
+- - -7.687
+  - -16.883
+- - -5.837
+  - -8.933
+- - -7.737
+  - -0.133
+- - -10.237
+  - -6.633
+counts:
+  people: 4
+  roles:
+    visitor: 1
+    passer: 3
+  objects: 19
+  unmapped_objects: 17
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 10
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,95 @@
+world: w64_retail
+index: 64
+family: retail
+seed: 506249354
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: low
+  loc_error: high
+  map_change: some
+robot:
+  mode: patrol
+  speed: 0.275
+  pitch_bias_deg: 2.3
+  start:
+  - 8.75
+  - 16.55
+  - 2.5104
+people:
+- name: person_01
+  role: group
+  group: 1
+  height: 1.611
+  max_speed: 0.92
+- name: person_02
+  role: group
+  group: 1
+  height: 1.727
+  max_speed: 10.9
+- name: person_03
+  role: crosser
+  group: -1
+  height: 1.759
+  max_speed: 1.28
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.662
+  max_speed: 0.98
+- name: person_05
+  role: crosser
+  group: -1
+  height: 1.757
+  max_speed: 1.19
+- name: person_06
+  role: crosser
+  group: -1
+  height: 1.603
+  max_speed: 1.54
+counts:
+  people: 6
+  roles:
+    group: 2
+    crosser: 3
+    walker: 1
+  objects: 25
+  unmapped_objects: 7
+  person_like_distractors: 7
+  moved_furniture: 1
+  walkable_area_m2: 288.6
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 63 viewpoints)
+localization_error:
+  std_xy: 0.3
+  std_yaw_deg: 4.0
+  time_constant_s: 8.0
+  seed: 506249355
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"PhonesDisplay" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 4
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 24.56113545139913
+- 19.550992586298566
+attrs: {}

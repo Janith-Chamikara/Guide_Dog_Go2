@@ -1,0 +1,57 @@
+world: h038_busy
+kind: busy
+expect: greet
+result: success
+summary: success, greeted visitor_01 after 6.22 s, 2 engagements (0 on nobody)
+station:
+- -10.462
+- -13.858
+- 1.8326
+t_start: 1.99
+t_watch: 3.55
+greeting:
+  t: 57.91
+  text: Hello Guest999! Please follow me, I will take you to the fridge. Stay close
+    behind me.
+  person: visitor_01
+  role: visitor
+  then:
+    distance_m: 2.36
+    speed: 0.07
+    moving: still
+engagements:
+- t: 41.07
+  track: 5
+  rule: is coming towards me
+  states: []
+  ended: ORIENT LOST
+  person: passer_04
+  role: passer
+- t: 45.53
+  track: 18
+  rule: is coming towards me
+  states:
+  - APPROACH
+  - ALIGN
+  - ORIENT
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: visitor_01
+  role: visitor
+reasons:
+- 'ORIENT: track 5 gone.'
+detail:
+  visitor_arrived: 51.69
+  time_to_greet_s: 6.22
+  time_to_engage_s: -6.16
+  engage_rule: is coming towards me
+  name: wrong name
+robot:
+  walked_m: 1.06
+  nearest_person_m: 0.05
+  collisions: 0
+rtf: 0.597
+timing_ok: true

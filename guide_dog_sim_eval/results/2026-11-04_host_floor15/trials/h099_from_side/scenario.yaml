@@ -1,0 +1,93 @@
+world: h099_from_side
+index: 99
+family: floor15
+kind: from_side
+expect: greet
+seed: 1030787799
+duration: 116.49
+t_go: 40.0
+station:
+- -7.162
+- 16.442
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -6.4083
+  - 15.7278
+  - -0.8115
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.729
+  stop:
+  - -5.833
+  - 15.737
+  stop_dist: 1.5
+  stop_bearing_deg: 77.0
+  t_arrive: 53.41
+  t_leave: 101.49
+  speed: 0.98
+  order: 1
+  enrolled: true
+  face_name: Guest0991
+person_like:
+- - -0.387
+  - -15.983
+- - -10.237
+  - -11.983
+- - -7.287
+  - 9.017
+- - -2.137
+  - -9.933
+- - -7.337
+  - -16.683
+- - -1.337
+  - -9.033
+- - -17.987
+  - -8.783
+- - -3.737
+  - -9.333
+- - -8.537
+  - -1.933
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 18
+  unmapped_objects: 16
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 6
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,12 @@
+world: w15_bld_willow_garage
+world_dir: w15_bld_willow_garage
+configs:
+- full
+- host_mode
+domain: 21
+ok: true
+tracker_builds:
+  host_mode: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install/guide_dog_tracking
+wall_time_s: 128.6
+rtf: 0.998
+clouds: 1199

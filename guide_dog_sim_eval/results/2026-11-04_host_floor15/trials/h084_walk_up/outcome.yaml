@@ -1,0 +1,46 @@
+world: h084_walk_up
+kind: walk_up
+expect: greet
+result: success
+summary: success, greeted visitor_01 after 10.28 s, 1 engagements (0 on nobody)
+station:
+- -3.962
+- 9.442
+- -2.8798
+t_start: 2.0
+t_watch: 4.5
+greeting:
+  t: 61.2
+  text: Hello! Please follow me, I will take you to the fridge. Stay close behind
+    me.
+  person: visitor_01
+  role: visitor
+  then:
+    distance_m: 2.28
+    speed: 0.05
+    moving: still
+engagements:
+- t: 51.88
+  track: 20
+  rule: walked up and stopped
+  states:
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: visitor_01
+  role: visitor
+reasons: []
+detail:
+  visitor_arrived: 50.92
+  time_to_greet_s: 10.28
+  time_to_engage_s: 0.96
+  engage_rule: walked up and stopped
+  name: no name, not enrolled
+robot:
+  walked_m: 1.05
+  nearest_person_m: 1.81
+  collisions: 0
+rtf: 0.65
+timing_ok: true

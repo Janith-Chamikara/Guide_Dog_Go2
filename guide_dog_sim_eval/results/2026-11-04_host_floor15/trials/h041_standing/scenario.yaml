@@ -1,0 +1,97 @@
+world: h041_standing
+index: 41
+family: floor15
+kind: standing
+expect: none
+seed: 539162086
+duration: 115.0
+t_go: 40.0
+station:
+- -2.462
+- -1.158
+- 2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -3.594
+  - -0.9172
+  - -1.9224
+people:
+- name: stander_01
+  role: stander
+  height: 1.699
+  spot:
+  - -5.91
+  - -0.808
+  dist: 3.47
+- name: stander_02
+  role: stander
+  height: 1.582
+  spot:
+  - -5.37
+  - -0.218
+- name: background_01
+  role: background
+  height: 1.64
+  speed: 0.82
+person_like:
+- - -6.237
+  - 0.417
+- - -2.437
+  - 2.867
+- - -15.687
+  - -11.283
+- - -28.137
+  - 4.167
+- - -7.637
+  - 14.367
+- - -10.437
+  - 7.867
+- - -6.437
+  - -17.133
+counts:
+  people: 3
+  roles:
+    stander: 2
+    background: 1
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"FIRST 2015 trash can" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 11
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

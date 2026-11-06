@@ -1,0 +1,8 @@
+world: h014_walk_up
+trial_dir: h014_walk_up
+domain: 40
+ok: true
+host_build: ~/guide-dog-go2_ws/sim_eval/host/host_670295e/install
+tracker_build: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install
+wall_time_s: 90.2
+rtf: 0.626

@@ -1,0 +1,21 @@
+world: h034_standing
+kind: standing
+expect: none
+result: success
+summary: success, 0 engagements (0 on nobody)
+station:
+- -7.2759
+- 2.9321
+- 0.0
+t_start: 2.0
+t_watch: 6.2
+greeting: null
+engagements: []
+reasons: []
+detail: {}
+robot:
+  walked_m: 1.24
+  nearest_person_m: 1.55
+  collisions: 0
+rtf: 0.657
+timing_ok: true

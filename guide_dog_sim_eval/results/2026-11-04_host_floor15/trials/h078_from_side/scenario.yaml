@@ -1,0 +1,90 @@
+world: h078_from_side
+index: 78
+family: floor15
+kind: from_side
+expect: greet
+seed: 1387363936
+duration: 115.0
+t_go: 40.0
+station:
+- -3.962
+- 9.442
+- -2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -5.2151
+  - 9.6902
+  - 1.275
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.541
+  stop:
+  - -2.222
+  - 10.472
+  stop_dist: 2.02
+  stop_bearing_deg: -164.4
+  t_arrive: 50.88
+  t_leave: 87.26
+  speed: 1.25
+  order: 1
+  enrolled: false
+  face_name: ''
+person_like:
+- - -0.337
+  - -3.083
+- - -10.837
+  - 11.467
+- - -4.637
+  - -2.583
+- - -11.287
+  - -10.283
+- - -19.887
+  - 5.117
+- - -7.687
+  - -0.783
+- - -21.387
+  - 5.567
+- - -2.837
+  - 5.917
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 14
+  unmapped_objects: 12
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

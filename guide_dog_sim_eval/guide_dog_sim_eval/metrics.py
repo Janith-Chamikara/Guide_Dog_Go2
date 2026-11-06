@@ -15,6 +15,10 @@ coasting). Matching per cloud follows CLEAR-MOT: last cloud's pairs are kept
 while within match_threshold (0.5 m), the rest are paired by the Hungarian
 method on distance. IDF1 pairs whole ground-truth and track identities
 (Ristani et al. 2016) over the same counted detections.
+
+Each tracker's output is also replayed through the host mission's WATCH
+engage rules (watch.py): the camera checks it would cause, and how many of
+the people WATCH should engage it does.
 """
 
 import math
@@ -24,6 +28,8 @@ from collections import defaultdict
 import numpy as np
 import yaml
 from scipy.optimize import linear_sum_assignment
+
+from .watch import evaluate_watch, visitors
 
 DEFAULTS = dict(
     match_threshold=0.5,  # m
@@ -401,11 +407,13 @@ def evaluate_run(out_dir, world_dir=None, **overrides):
             scenario = yaml.safe_load(f)
     roles = {p['name']: p['role'] for p in scenario.get('people', [])}
     res = dict(world=run['world'], run_name=os.path.basename(os.path.normpath(out_dir)), params=params,
-               trackers={}, candidates={})
+               trackers={}, candidates={}, watch={})
+    truth = visitors(gt, frames, params['warmup'], params['min_points'])
     for key in run['trackers']:
         tracks = load_tracks(os.path.join(out_dir, f'tracks_{key}.csv'))
         name = key[4:] if key.startswith('trk_') else key
         res['trackers'][name] = evaluate_tracker(gt, frames, tracks, roles, params)
+        res['watch'][name] = evaluate_watch(gt, frames, tracks, truth, params)
         res['candidates'][name] = evaluate_candidates(
             gt, frames, load_candidates(os.path.join(out_dir, f'candidates_{key}.csv')), params)
     if scenario:

@@ -1,0 +1,124 @@
+world: h017_busy
+index: 17
+family: floor15
+kind: busy
+expect: greet
+seed: 2144916300
+duration: 124.29
+t_go: 40.0
+station:
+- -7.162
+- 16.442
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -6.8315
+  - 15.217
+  - 1.7463
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.755
+  stop:
+  - -7.407
+  - 14.449
+  stop_dist: 2.01
+  stop_bearing_deg: 8.0
+  t_arrive: 59.89
+  t_leave: 109.29
+  speed: 0.93
+  order: 1
+  enrolled: true
+  face_name: Guest0171
+- name: passer_01
+  role: passer
+  height: 1.783
+  closest: 3.79
+  t_start: 40.51
+  speed: 1.09
+- name: passer_02
+  role: passer
+  height: 1.781
+  closest: 2.55
+  t_start: 34.75
+  speed: 1.37
+- name: passer_03
+  role: passer
+  height: 1.745
+  closest: 2.05
+  t_start: 47.82
+  speed: 0.99
+- name: background_01
+  role: background
+  height: 1.695
+  speed: 0.83
+person_like:
+- - -26.437
+  - -1.383
+- - -7.937
+  - 3.467
+- - -7.137
+  - -12.083
+- - -16.287
+  - 11.117
+- - -26.087
+  - 5.867
+- - 1.113
+  - -14.533
+- - -3.837
+  - 9.867
+- - -10.287
+  - 5.117
+- - 3.363
+  - -16.133
+- - -4.637
+  - -8.733
+- - -5.787
+  - 5.317
+- - -9.687
+  - 9.017
+counts:
+  people: 5
+  roles:
+    visitor: 1
+    passer: 3
+    background: 1
+  objects: 21
+  unmapped_objects: 19
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

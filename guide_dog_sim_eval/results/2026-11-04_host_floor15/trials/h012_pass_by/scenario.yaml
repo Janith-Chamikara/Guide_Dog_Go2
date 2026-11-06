@@ -1,0 +1,103 @@
+world: h012_pass_by
+index: 12
+family: floor15
+kind: pass_by
+expect: none
+seed: 842142031
+duration: 115.0
+t_go: 40.0
+station:
+- -7.362
+- 7.142
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.1761
+  - 7.7748
+  - -0.0443
+people:
+- name: passer_01
+  role: passer
+  height: 1.706
+  closest: 1.93
+  t_start: 67.52
+  speed: 1.33
+- name: passer_02
+  role: passer
+  height: 1.754
+  closest: 1.68
+  t_start: 53.51
+  speed: 1.44
+- name: passer_03
+  role: passer
+  height: 1.891
+  closest: 2.5
+  t_start: 65.33
+  speed: 1.47
+- name: background_01
+  role: background
+  height: 1.792
+  speed: 1.22
+- name: background_02
+  role: background
+  height: 1.689
+  speed: 1.22
+person_like:
+- - -28.287
+  - -2.083
+- - -26.487
+  - 2.617
+- - -5.187
+  - 13.917
+- - -6.787
+  - -0.883
+- - -28.787
+  - 0.517
+- - -7.437
+  - -14.133
+- - -9.387
+  - 6.367
+- - -11.387
+  - 15.367
+- - -5.687
+  - -2.583
+counts:
+  people: 5
+  roles:
+    passer: 3
+    background: 2
+  objects: 14
+  unmapped_objects: 12
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 3
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,129 @@
+world: h026_pass_by
+index: 26
+family: floor15
+kind: pass_by
+expect: none
+seed: 699637828
+duration: 115.0
+t_go: 40.0
+station:
+- -10.462
+- -13.858
+- 1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -10.3576
+  - -14.6056
+  - 0.7627
+people:
+- name: passer_01
+  role: passer
+  height: 1.672
+  closest: 2.7
+  t_start: 79.26
+  speed: 0.91
+- name: passer_02
+  role: passer
+  height: 1.95
+  closest: 2.38
+  t_start: 73.81
+  speed: 1.31
+- name: passer_03
+  role: passer
+  height: 1.632
+  closest: 2.65
+  t_start: 56.56
+  speed: 0.94
+- name: passer_04
+  role: passer
+  height: 1.738
+  closest: 3.41
+  t_start: 70.88
+  speed: 1.36
+- name: background_01
+  role: background
+  height: 1.609
+  speed: 1.27
+- name: background_02
+  role: background
+  height: 1.649
+  speed: 0.84
+person_like:
+- - -2.337
+  - 15.617
+- - -5.287
+  - 3.867
+- - -12.987
+  - -11.933
+- - -11.587
+  - 10.017
+- - -8.387
+  - -16.583
+- - -3.687
+  - 1.567
+- - -3.037
+  - -17.383
+- - -7.987
+  - 8.517
+- - -0.037
+  - -6.033
+- - -11.137
+  - -8.533
+- - 4.013
+  - -10.483
+- - -29.287
+  - 2.667
+- - -16.137
+  - -7.233
+- - -5.537
+  - 15.417
+- - -12.237
+  - 7.117
+counts:
+  people: 6
+  roles:
+    passer: 4
+    background: 2
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 8
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

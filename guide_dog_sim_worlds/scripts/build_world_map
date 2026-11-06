@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Builds a world's Nav2 map with the simulated LiDAR, as the robot would see it.
+
+  build_world_map worlds/depot.sdf --out maps/depot --region -7.5 -8.0 23.8 7.9
+
+Uses guide_dog_sim_eval's mapping (build it in the same workspace). The
+world's top-level <include> and <model> elements are kept, except people
+(includes named "person_*", also inside models); actors are left out.
+--resource-path adds model folders (a world's third-party assets). A LiDAR rig at the
+Go2's height explores from each --seed (default the spawn point, the origin)
+within --region, each followed by a coverage pass. Points 0.15-1.5 m above the
+floor, the slice slam.launch.py cuts /scan from, mark occupied cells and
+the rays to them free cells; points within 0.45 m (the scan's range_min)
+are dropped, as they are the rig's own legs. Writes <out>.pgm and <out>.yaml.
+"""
+
+import argparse
+import os
+import re
+import shutil
+import time
+
+from PIL import Image
+import yaml
+
+BAND = (0.15, 1.5)
+RANGE_MIN = 0.45
+
+
+def static_body(world_sdf):
+    """The world's top-level includes and models, without people and actors."""
+    with open(world_sdf) as f:
+        text = f.read()
+    text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+    text = re.sub(r'<actor\b.*?</actor>', '', text, flags=re.S)
+    text = re.sub(r'<include>(?:(?!</include>).)*?<name>person_[^<]*</name>.*?</include>', '', text, flags=re.S)
+    out = []
+    for m in re.finditer(r'<(include|model)\b[^>]*>.*?</\1>', text, re.S):
+        block = m.group(0)
+        name = re.search(r'<name>([^<]+)</name>', block) if m.group(1) == 'include' else \
+            re.match(r'<model\s+name="([^"]+)"', block)
+        if name and name.group(1).startswith('person_'):
+            continue
+        out.append(block)
+    return '\n'.join(out)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('world', help='world SDF')
+    ap.add_argument('--out', required=True, help='output path without extension (writes .pgm and .yaml)')
+    ap.add_argument('--region', type=float, nargs=4, required=True, metavar=('XMIN', 'YMIN', 'XMAX', 'YMAX'),
+                    help='floor area to explore (world frame)')
+    ap.add_argument('--seed', type=float, nargs=2, action='append', metavar=('X', 'Y'),
+                    help='explore from here (default the origin); repeat it for floors the first '
+                         'exploration cannot reach through narrow aisles')
+    ap.add_argument('--coverage', type=float, default=3.0, help='coverage pass grid (m)')
+    ap.add_argument('--res', type=float, default=0.05)
+    ap.add_argument('--clearance', type=float, default=0.45, help='viewpoint clearance from obstacles (m)')
+    ap.add_argument('--max-viewpoints', type=int, default=300)
+    ap.add_argument('--resource-path', action='append', default=[], help='extra model folder (repeatable)')
+    ap.add_argument('--keep', action='store_true', help='keep the mapping world folder')
+    a = ap.parse_args()
+
+    import numpy as np
+    from guide_dog_sim_eval import mapping
+    mapping.BAND = BAND
+
+    class Accumulator(mapping.Accumulator):
+        def add(self, xyz, pose):
+            super().add(xyz[np.hypot(xyz[:, 0], xyz[:, 1]) >= RANGE_MIN], pose)
+
+    t0 = time.monotonic()
+    out = os.path.abspath(a.out)
+    work = out + '_mapping_run'
+    body = static_body(a.world)
+    xmin, ymin, xmax, ymax = a.region
+    acc = Accumulator((xmin - 1, ymin - 1, xmax + 1, ymax + 1), a.res)
+    mapper = mapping.GzMapper(work, body, [os.path.abspath(os.path.expanduser(p)) for p in a.resource_path],
+                              name='map_' + os.path.basename(out))
+    seeds = [tuple(p) for p in (a.seed or [(0.0, 0.0)])]
+    vps = []
+    try:
+        for seed in seeds:
+            if len(vps) >= a.max_viewpoints:
+                break
+            vps += mapping.explore(mapper, acc, seed, tuple(a.region), clearance=a.clearance,
+                                   max_viewpoints=a.max_viewpoints - len(vps), coverage=a.coverage)
+    finally:
+        mapper.close()
+    if acc.clouds < 5:
+        raise SystemExit(f'too few clouds ({acc.clouds}): see {work}/gz.log')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    Image.fromarray(acc.image()).save(out + '.pgm')
+    with open(out + '.yaml', 'w') as f:
+        f.write(f'# Built from {os.path.basename(a.world)} by build_world_map ({time.strftime("%Y-%m-%d")}): '
+                f'simulated LiDAR, {len(vps)} viewpoints,\n# points {BAND[0]}-{BAND[1]} m above the floor\n')
+        yaml.safe_dump(dict(image=os.path.basename(out) + '.pgm', mode='trinary', resolution=float(a.res),
+                            origin=[round(float(acc.grid.x0), 3), round(float(acc.grid.y0), 3), 0.0], negate=0,
+                            occupied_thresh=0.65, free_thresh=0.25), f, sort_keys=False)
+    if not a.keep:
+        shutil.rmtree(work, ignore_errors=True)
+    occ, free = int(acc.occupied().sum()), int(acc.free().sum())
+    print(f'Wrote {out}.yaml: {occ} occupied, {free} free cells, {len(vps)} viewpoints, '
+          f'{time.monotonic() - t0:.0f} s; free at the first seed: {bool(acc.grid.value_at(acc.free(), *seeds[0]))}')
+
+
+if __name__ == '__main__':
+    main()

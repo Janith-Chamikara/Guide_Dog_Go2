@@ -36,6 +36,7 @@ def main():
     ap.add_argument('--duration', type=float)
     ap.add_argument('--domain-base', type=int, default=20)
     ap.add_argument('--bag', action='store_true')
+    ap.add_argument('--assets', help='assets root for open buildings (passed to run_sim)')
     ap.add_argument('--loc-error', help='none/low/medium/high for every world, or "sweep": each world at all four '
                     '(a controlled comparison; use its own --results folder)')
     a = ap.parse_args()
@@ -82,6 +83,8 @@ def main():
                 cmd += ['--duration', str(a.duration)]
             if a.bag:
                 cmd += ['--bag']
+            if a.assets:
+                cmd += ['--assets', os.path.abspath(os.path.expanduser(a.assets))]
             if lv:
                 cmd += ['--loc-error', lv]
             t = time.monotonic()

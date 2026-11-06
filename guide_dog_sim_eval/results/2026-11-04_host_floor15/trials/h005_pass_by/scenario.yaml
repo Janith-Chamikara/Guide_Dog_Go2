@@ -1,0 +1,93 @@
+world: h005_pass_by
+index: 5
+family: floor15
+kind: pass_by
+expect: none
+seed: 786888192
+duration: 115.0
+t_go: 40.0
+station:
+- -7.162
+- 16.442
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -6.2151
+  - 16.1292
+  - 2.6871
+people:
+- name: passer_01
+  role: passer
+  height: 1.81
+  closest: 1.78
+  t_start: 78.23
+  speed: 1.4
+- name: passer_02
+  role: passer
+  height: 1.707
+  closest: 2.69
+  t_start: 65.9
+  speed: 0.9
+- name: passer_03
+  role: passer
+  height: 1.659
+  closest: 2.59
+  t_start: 66.85
+  speed: 1.01
+- name: background_01
+  role: background
+  height: 1.809
+  speed: 0.9
+person_like:
+- - -6.987
+  - 12.417
+- - -11.087
+  - 11.667
+- - -6.287
+  - 1.467
+- - -2.537
+  - 6.467
+- - -3.187
+  - -1.133
+- - -10.837
+  - -17.833
+- - -6.037
+  - 7.217
+counts:
+  people: 4
+  roles:
+    passer: 3
+    background: 1
+  objects: 12
+  unmapped_objects: 10
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 1
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

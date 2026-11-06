@@ -1,0 +1,10 @@
+kind,trials,scored,success,rate,ci_low,ci_high,other,time_to_greet_median_s,engagements_per_trial,on_nobody_per_trial,names
+walk_up,15,15,13,0.8666666666666667,0.6211750079348376,0.9626395301086407,wrong_person 2,7.92,1.0666666666666667,0.0,"no name, enrolled 1, no name, not enrolled 8, right name 4"
+from_side,15,14,14,1.0,0.7846829880728186,1.0,late_start 1,6.245,1.2142857142857142,0.0,"no name, not enrolled 6, right name 7, wrong name 1"
+far_stop,15,15,14,0.9333333333333333,0.7018292244757601,0.9881334113938051,wrong_person 1,10.05,1.0666666666666667,0.0,"no name, not enrolled 3, right name 8, wrong name 3"
+busy,15,14,12,0.8571428571428571,0.600580922361363,0.9599069262620787,"late_start 1, wrong_person 2",7.055,1.4285714285714286,0.0,"no name, not enrolled 5, right name 6, wrong name 1"
+two_visitors,15,14,14,1.0,0.7846829880728186,1.0,late_start 1,9.36,1.0714285714285714,0.0,"no name, not enrolled 5, right name 7, wrong name 2"
+pass_by,15,15,13,0.8666666666666667,0.6211750079348376,0.9626395301086407,false_greet 2,nan,0.6,0.0,
+standing,15,15,14,0.9333333333333333,0.7018292244757601,0.9881334113938051,false_greet 1,nan,0.2,0.0,
+all visitor trials,75,72,67,0.9305555555555556,0.847518240672898,0.9699750611561773,"late_start 3, wrong_person 5",7.92,1.1666666666666667,0.0,"no name, enrolled 1, no name, not enrolled 27, right name 32, wrong name 7"
+all no-visitor trials,30,30,27,0.9,0.7437855868473339,0.9654007400402839,false_greet 3,nan,0.4,0.0,

@@ -1,0 +1,12 @@
+world: w08_bld_pal_office
+world_dir: w08_bld_pal_office
+configs:
+- full
+- host_mode
+domain: 20
+ok: true
+tracker_builds:
+  host_mode: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install/guide_dog_tracking
+wall_time_s: 129.3
+rtf: 0.999
+clouds: 1199

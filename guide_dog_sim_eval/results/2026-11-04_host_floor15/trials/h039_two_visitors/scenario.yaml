@@ -1,0 +1,125 @@
+world: h039_two_visitors
+index: 39
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 1475447511
+duration: 150.0
+t_go: 40.0
+station:
+- -10.962
+- -8.358
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -10.9725
+  - -7.3824
+  - -3.1009
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.686
+  stop:
+  - -11.623
+  - -10.308
+  stop_dist: 2.06
+  stop_bearing_deg: -3.7
+  t_arrive: 58.41
+  t_leave: 99.01
+  speed: 0.99
+  order: 1
+  enrolled: true
+  face_name: Guest0391
+- name: visitor_02
+  role: visitor
+  height: 1.807
+  stop:
+  - -13.463
+  - -10.246
+  stop_dist: 3.13
+  stop_bearing_deg: -37.9
+  t_arrive: 103.01
+  t_leave: 167.94
+  speed: 0.94
+  order: 2
+  enrolled: true
+  face_name: Guest0392
+- name: background_01
+  role: background
+  height: 1.613
+  speed: 0.99
+person_like:
+- - -7.137
+  - 9.467
+- - -8.337
+  - 11.967
+- - -26.787
+  - 1.867
+- - -17.287
+  - 3.317
+- - -17.137
+  - 7.367
+- - -7.437
+  - -10.383
+- - -8.337
+  - -1.683
+- - 1.513
+  - -15.233
+- - -20.787
+  - -10.533
+- - -1.837
+  - 15.917
+- - -4.787
+  - 1.517
+- - -4.637
+  - -12.133
+- - -13.987
+  - -11.783
+- - -1.837
+  - -9.233
+- - -13.437
+  - 4.067
+counts:
+  people: 3
+  roles:
+    visitor: 2
+    background: 1
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 9
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

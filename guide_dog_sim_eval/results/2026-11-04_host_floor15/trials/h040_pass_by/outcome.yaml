@@ -1,0 +1,33 @@
+world: h040_pass_by
+kind: pass_by
+expect: none
+result: success
+summary: success, 1 engagements (0 on nobody)
+station:
+- -7.2759
+- 2.9321
+- 0.0
+t_start: 3.0
+t_watch: 6.26
+greeting: null
+engagements:
+- t: 61.08
+  track: 24
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - ORIENT
+  - APPROACH
+  - RETURN
+  ended: APPROACH LEFT
+  person: background_02
+  role: background
+reasons:
+- 'APPROACH: track 24 is walking away, not following.'
+detail: {}
+robot:
+  walked_m: 3.55
+  nearest_person_m: 0.72
+  collisions: 0
+rtf: 0.653
+timing_ok: true

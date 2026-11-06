@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""The robot, its IMU and camera, and the TTS for a host mission trial.
+
+Started by run_host_trial, next to Gazebo, the tracker, Nav2 and host_fsm.
+
+- Robot: integrates /cmd_vel (the latest, dropped after 0.5 s; x, y and yaw:
+  the Go2 walks sideways too) with a rough Go2 response: 0.2 s dead time and
+  acceleration limits (the slow yaw acceleration matches heading_controller.hpp's
+  pulse calibration, ~14.6 deg/s after 0.21 s, to within about 2x). Parameter
+  turn_deadband (rad/s, default 0): turns on the spot slower than this are
+  ignored. heading_controller.hpp says "below ~0.5 the Go2 stops turning"; at
+  0.45 a pilot robot never turned around to walk back to its station (DWB
+  ramps the turn up from what odometry reports, ~0.06 rad/s per step), so it
+  is off unless a run sets it. Moves the rig in Gazebo
+  with pose commands, stops at walls (map cells) and publishes /odom, TF
+  map -> odom -> base_footprint -> base_link -> LiDAR, /amcl_pose, /map and
+  /sportmodestate (IMU yaw), as the robot's drivers do. Localization is
+  exact (map -> odom is the identity).
+- Camera: /detected_face from the ground truth (guide_dog_sim_eval/host_camera.py).
+- /speak: answers at once, records the text.
+- /start_mission: called once Nav2, the tracker and host_fsm are up.
+- Records robot.csv, detections.csv, tracks.csv, events.csv (FSM states from
+  /fsm_viewer, /announce, /speak, collisions) and run.yaml; ends the trial
+  2 s after the greeting or at the scenario's duration.
+"""
+
+import collections
+import math
+import os
+import sys
+import time
+
+import numpy as np
+import rclpy
+import yaml
+from builtin_interfaces.msg import Time as TimeMsg
+from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped, Twist
+from lifecycle_msgs.srv import GetState
+from nav2_msgs.action import NavigateToPose
+from nav_msgs.msg import OccupancyGrid, Odometry
+from PIL import Image
+from rclpy.action import ActionClient
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rosgraph_msgs.msg import Clock as ClockMsg
+from sensor_msgs.msg import PointCloud2
+from sensor_msgs_py import point_cloud2
+from std_msgs.msg import String
+from std_srvs.srv import Trigger
+from tf2_msgs.msg import TFMessage
+
+from guide_dog_interfaces.msg import DetectedFace
+from guide_dog_interfaces.srv import Speak
+from unitree_go.msg import SportModeState
+from yasmin_msgs.msg import StateMachine
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from guide_dog_sim_eval import host_camera  # noqa: E402
+from guide_dog_sim_eval import paths as P  # noqa: E402
+
+ROBOT = dict(dead_time=0.2, v_max=0.5, vy_max=0.15, w_max=1.0, v_up=0.6, v_down=1.0, w_up=0.6, w_down=2.0,
+             w_min_spot=0.0, cmd_timeout=0.5, radius=0.25, dt=0.02, imu_yaw_noise_deg=0.2)
+
+
+def stamp_msg(t):
+    sec = int(math.floor(t))
+    return TimeMsg(sec=sec, nanosec=int(round((t - sec) * 1e9)) % 1000000000)
+
+
+def to_sec(stamp):
+    return stamp.sec + stamp.nanosec * 1e-9
+
+
+def approach(x, target, up, down, dt):
+    """x towards target with acceleration limits (speeding up / slowing down)."""
+    rate = up if abs(target) > abs(x) and x * target >= 0 else down
+    step = rate * dt
+    return target if abs(target - x) <= step else x + math.copysign(step, target - x)
+
+
+class HostSim(Node):
+    def __init__(self):
+        super().__init__('host_sim')
+        self.declare_parameter('world_dir', '')
+        self.declare_parameter('out_dir', '')
+        self.declare_parameter('seed', 0)
+        self.declare_parameter('turn_deadband', ROBOT['w_min_spot'])
+        ROBOT['w_min_spot'] = float(self.get_parameter('turn_deadband').value)
+        self.world_dir = self.get_parameter('world_dir').value
+        self.out_dir = self.get_parameter('out_dir').value
+        with open(os.path.join(self.world_dir, 'scenario.yaml')) as f:
+            self.sc = yaml.safe_load(f)
+        self.duration = float(self.sc['duration'])
+        self.paths = P.load(os.path.join(self.world_dir, 'paths.csv'))
+        self.people = [dict(name=p['name'], face_name=p.get('face_name', '')) for p in self.sc['people']]
+        self.objects = [tuple(o) for o in self.sc.get('person_like', [])]
+        lidar = self.sc['lidar']
+        self.lidar_offset = [float(v) for v in lidar['base_to_lidar']]
+        self.lidar_frame = lidar['frame']
+        self.base_height = float(lidar['base_height'])
+        self.rng = np.random.default_rng(int(self.get_parameter('seed').value) or self.sc['seed'] + 7)
+        self.load_map()
+        self.camera = host_camera.FaceCamera(self.rng, self.occupied)
+
+        # Robot state
+        x, y, yaw = self.sc['robot']['start']
+        self.x, self.y, self.yaw, self.v, self.vy, self.w = float(x), float(y), float(yaw), 0.0, 0.0, 0.0
+        self.cmds = collections.deque()  # (t received, v, vy, w)
+        self.t = 0.0
+        self.last_step = None
+        self.last_cam = -1.0
+        self.pending = collections.deque()  # (t to publish, DetectedFace, record)
+        self.collisions = 0
+
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                             reliability=ReliabilityPolicy.RELIABLE)
+        self.map_pub = self.create_publisher(OccupancyGrid, '/map', latched)
+        self.tf_pub = self.create_publisher(TFMessage, '/tf', 100)
+        self.tf_static_pub = self.create_publisher(TFMessage, '/tf_static', latched)
+        self.odom_pub = self.create_publisher(Odometry, '/odom', 20)
+        self.amcl_pub = self.create_publisher(PoseWithCovarianceStamped, '/amcl_pose', latched)
+        self.state_pub = self.create_publisher(SportModeState, '/sportmodestate', 20)
+        self.face_pub = self.create_publisher(DetectedFace, '/detected_face', 10)
+        self.publish_map()
+        self.publish_static_tf()
+        self.create_subscription(ClockMsg, '/clock', self.on_clock, 50)
+        self.create_subscription(Twist, '/cmd_vel', self.on_cmd, 50)
+        self.create_subscription(String, '/announce', lambda m: self.event('announce', m.data), 10)
+        self.create_subscription(StateMachine, '/fsm_viewer', self.on_fsm, 10)
+        self.create_subscription(PointCloud2, '/lidar_tracker/tracks', self.on_tracks, 20)
+        self.create_service(Speak, '/speak', self.on_speak)
+        self.start_client = self.create_client(Trigger, '/start_mission')
+        self.nav_state = self.create_client(GetState, '/bt_navigator/get_state')
+        self.nav_active = False
+        self.nav_query = None
+        self.nav_client = ActionClient(self, NavigateToPose, '/navigate_to_pose')
+        self.started = False
+        self.start_future = None
+        self.tracks_seen = 0
+        self.state = None
+        self.end_at = None
+        self.done = False
+
+        import gz.transport13 as gzt
+        from gz.msgs10.pose_pb2 import Pose
+        self.gz = gzt.Node()
+        self.gz_pose = Pose
+        self.gz_pub = self.gz.advertise(self.sc.get('pose_topic', '/sim_eval/set_pose'), Pose)
+
+        self.rows_robot, self.rows_det, self.rows_tracks, self.rows_events = [], [], [], []
+        self.t_wall0 = time.monotonic()
+        self.create_timer(0.5, self.try_start)
+        self.get_logger().info(f'{self.sc["world"]}: {self.sc["kind"]}, {len(self.people)} people, '
+                               f'station {self.sc["station"]}, {self.duration:.0f} s')
+
+    # ---------------------------------------------------------------- map
+    def load_map(self):
+        with open(os.path.join(self.world_dir, 'map.yaml')) as f:
+            self.map_info = yaml.safe_load(f)
+        img = np.array(Image.open(os.path.join(self.world_dir, self.map_info['image'])).convert('L'))[::-1]
+        occ = 1.0 - img.astype(float) / 255.0
+        self.map_data = np.full(img.shape, -1, np.int8)
+        self.map_data[occ > self.map_info['occupied_thresh']] = 100
+        self.map_data[occ < self.map_info['free_thresh']] = 0
+        self.map_res = float(self.map_info['resolution'])
+        self.map_origin = [float(v) for v in self.map_info['origin'][:2]]
+        self.blocked = self.map_data == 100
+
+    def occupied(self, x, y):
+        c = int((x - self.map_origin[0]) / self.map_res)
+        r = int((y - self.map_origin[1]) / self.map_res)
+        if not (0 <= r < self.blocked.shape[0] and 0 <= c < self.blocked.shape[1]):
+            return True
+        return bool(self.blocked[r, c])
+
+    def hits_wall(self, x, y):
+        r = ROBOT['radius']
+        return any(self.occupied(x + r * math.cos(a), y + r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 12,
+                                                                                                endpoint=False))
+
+    def publish_map(self):
+        m = OccupancyGrid()
+        m.header.frame_id = 'map'
+        m.info.resolution = self.map_res
+        m.info.height, m.info.width = self.map_data.shape
+        m.info.origin.position.x, m.info.origin.position.y = self.map_origin
+        m.info.origin.orientation.w = 1.0
+        m.data = self.map_data.ravel().tolist()
+        self.map_pub.publish(m)
+
+    def publish_static_tf(self):
+        t = TransformStamped()
+        t.header.frame_id = 'base_link'
+        t.child_frame_id = self.lidar_frame
+        t.transform.translation.x, t.transform.translation.y, t.transform.translation.z = self.lidar_offset
+        t.transform.rotation.w = 1.0
+        self.tf_static_pub.publish(TFMessage(transforms=[t]))
+
+    # -------------------------------------------------------------- robot
+    def on_cmd(self, msg):
+        self.cmds.append((self.t, float(msg.linear.x), float(msg.linear.y), float(msg.angular.z)))
+
+    def command(self, t):
+        """The command in effect at t: the latest older than the dead time, if fresh."""
+        while len(self.cmds) > 1 and self.cmds[1][0] <= t - ROBOT['dead_time']:
+            self.cmds.popleft()
+        if not self.cmds or self.cmds[0][0] > t - ROBOT['dead_time'] or \
+                t - ROBOT['dead_time'] - self.cmds[0][0] > ROBOT['cmd_timeout']:
+            return 0.0, 0.0, 0.0
+        return self.cmds[0][1:]
+
+    def step(self, dt):
+        vc, vyc, wc = self.command(self.t)
+        vc = max(-ROBOT['v_max'], min(ROBOT['v_max'], vc))
+        vyc = max(-ROBOT['vy_max'], min(ROBOT['vy_max'], vyc))
+        wc = max(-ROBOT['w_max'], min(ROBOT['w_max'], wc))
+        if math.hypot(vc, vyc) < 0.05 and abs(wc) < ROBOT['w_min_spot']:
+            wc = 0.0  # too slow to turn on the spot
+        self.v = approach(self.v, vc, ROBOT['v_up'], ROBOT['v_down'], dt)
+        self.vy = approach(self.vy, vyc, ROBOT['v_up'], ROBOT['v_down'], dt)
+        self.w = approach(self.w, wc, ROBOT['w_up'], ROBOT['w_down'], dt)
+        yaw = self.yaw + self.w * dt
+        c, s = math.cos(yaw), math.sin(yaw)
+        x = self.x + (self.v * c - self.vy * s) * dt
+        y = self.y + (self.v * s + self.vy * c) * dt
+        if (self.v != 0.0 or self.vy != 0.0) and self.hits_wall(x, y):
+            self.collisions += 1
+            if self.collisions == 1 or self.collisions % 50 == 0:
+                self.event('collision', f'{x:.2f},{y:.2f}')
+            x, y, self.v, self.vy = self.x, self.y, 0.0, 0.0
+        self.x, self.y, self.yaw = x, y, math.remainder(yaw, 2 * math.pi)
+        return vc, wc
+
+    def on_clock(self, msg):
+        t = to_sec(msg.clock)
+        if self.last_step is None:
+            self.last_step = t
+            self.t = t
+        if t - self.last_step < ROBOT['dt'] - 1e-6:
+            return
+        dt = t - self.last_step
+        self.last_step = t
+        self.t = t
+        vc, wc = self.step(min(dt, 0.1))
+        self.publish_robot(t)
+        if not self.rows_robot or t - self.rows_robot[-1][0] >= 0.1 - 1e-6:
+            self.rows_robot.append((t, self.x, self.y, self.yaw, self.v, self.w, vc, wc))
+        if t - self.last_cam >= 1.0 / self.camera.p['rate_hz']:
+            self.last_cam = t
+            self.camera_frame(t)
+        while self.pending and self.pending[0][0] <= t:
+            _, m, rec = self.pending.popleft()
+            self.face_pub.publish(m)
+            self.rows_det.append(rec + (t,))
+        if self.end_at is None and t >= self.duration:
+            self.end_at = t
+            self.event('end', 'duration')
+        if self.end_at is not None and t >= self.end_at:
+            self.done = True
+
+    def publish_robot(self, t):
+        pose = self.gz_pose()
+        pose.name = 'go2_rig'
+        pose.position.x, pose.position.y, pose.position.z = self.x, self.y, self.base_height
+        q = P.quaternion(0.0, 0.0, self.yaw)
+        pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w = q
+        self.gz_pub.publish(pose)
+
+        # TF a little ahead, as the robot's drivers' latest transform is when a cloud arrives
+        ts = t + 0.05
+        c, s = math.cos(self.yaw), math.sin(self.yaw)
+        xa = self.x + (self.v * c - self.vy * s) * 0.05
+        ya = self.y + (self.v * s + self.vy * c) * 0.05
+        yawa = self.yaw + self.w * 0.05
+        mo = TransformStamped()
+        mo.header.stamp = stamp_msg(ts)
+        mo.header.frame_id = 'map'
+        mo.child_frame_id = 'odom'
+        mo.transform.rotation.w = 1.0
+        ob = TransformStamped()
+        ob.header.stamp = stamp_msg(ts)
+        ob.header.frame_id = 'odom'
+        ob.child_frame_id = 'base_footprint'
+        ob.transform.translation.x, ob.transform.translation.y = xa, ya
+        q = P.quaternion(0.0, 0.0, yawa)
+        ob.transform.rotation.x, ob.transform.rotation.y, ob.transform.rotation.z, ob.transform.rotation.w = q
+        bl = TransformStamped()
+        bl.header.stamp = stamp_msg(ts)
+        bl.header.frame_id = 'base_footprint'
+        bl.child_frame_id = 'base_link'
+        bl.transform.translation.z = self.base_height
+        bl.transform.rotation.w = 1.0
+        self.tf_pub.publish(TFMessage(transforms=[mo, ob, bl]))
+
+        od = Odometry()
+        od.header.stamp = stamp_msg(t)
+        od.header.frame_id = 'odom'
+        od.child_frame_id = 'base_footprint'
+        od.pose.pose.position.x, od.pose.pose.position.y = self.x, self.y
+        q = P.quaternion(0.0, 0.0, self.yaw)
+        (od.pose.pose.orientation.x, od.pose.pose.orientation.y,
+         od.pose.pose.orientation.z, od.pose.pose.orientation.w) = q
+        od.twist.twist.linear.x, od.twist.twist.linear.y, od.twist.twist.angular.z = self.v, self.vy, self.w
+        self.odom_pub.publish(od)
+
+        sm = SportModeState()
+        sm.imu_state.rpy = [0.0, 0.0, float(math.remainder(
+            self.yaw + math.radians(self.rng.normal(0.0, ROBOT['imu_yaw_noise_deg'])), 2 * math.pi))]
+        sm.imu_state.gyroscope = [0.0, 0.0, float(self.w)]
+        sm.velocity = [float(self.v * c - self.vy * s), float(self.v * s + self.vy * c), 0.0]
+        sm.yaw_speed = float(self.w)
+        sm.position = [float(self.x), float(self.y), float(self.base_height)]
+        self.state_pub.publish(sm)
+
+        if not hasattr(self, 'last_amcl') or t - self.last_amcl >= 0.5:
+            self.last_amcl = t
+            a = PoseWithCovarianceStamped()
+            a.header.stamp = stamp_msg(t)
+            a.header.frame_id = 'map'
+            a.pose.pose = od.pose.pose
+            cov = [0.0] * 36
+            cov[0] = cov[7] = 0.02 ** 2
+            cov[35] = math.radians(0.5) ** 2
+            a.pose.covariance = cov
+            self.amcl_pub.publish(a)
+
+    # ------------------------------------------------------------- camera
+    def camera_frame(self, t):
+        people = []
+        for p in self.people:
+            x, y, _, _, _, yaw = self.paths[p['name']].pose(t)
+            people.append(dict(name=p['name'], x=float(x), y=float(y), yaw=float(yaw), face_name=p['face_name']))
+        d = self.camera.frame(t, (self.x, self.y, self.yaw), people, self.objects)
+        if d is None:
+            return
+        m = DetectedFace()
+        m.header.stamp = stamp_msg(t)
+        m.header.frame_id = 'camera_color_optical_frame'
+        m.name = d['name']
+        m.confidence = float(d['confidence'])
+        m.center_offset_x = float(d['offset'])
+        m.center_offset_y = 0.0
+        self.pending.append((t + self.camera.p['latency_s'], m, (t, d['name'], d['person'], d['confidence'],
+                                                                 round(d['offset'], 3))))
+
+    # -------------------------------------------------------- mission I/O
+    def event(self, kind, text):
+        self.rows_events.append((self.t, kind, text.replace('\n', ' ')))
+
+    def on_speak(self, req, res):
+        self.event('speak', req.text)
+        if self.end_at is None and req.text.startswith('Hello') and 'follow me' in req.text:
+            self.end_at = self.t + 2.0  # the greeting: the trial is over (GUIDE is tested later)
+        res.success = True
+        return res
+
+    def on_fsm(self, msg):
+        if not msg.states:
+            return
+        root = msg.states[0]
+        cur = next((s.name for s in msg.states if s.id == root.current_state and s.parent == root.id), None)
+        if cur and cur != self.state:
+            self.state = cur
+            self.event('state', cur)
+
+    def on_tracks(self, msg):
+        self.tracks_seen += 1
+        names = [f.name for f in msg.fields]
+        flag = 'candidate' if 'candidate' in names else 'person'
+        for p in point_cloud2.read_points(msg, field_names=('x', 'y', 'id', 'vx', 'vy', 'state', flag),
+                                          skip_nans=True):
+            self.rows_tracks.append((to_sec(msg.header.stamp), int(p[2]), float(p[0]), float(p[1]),
+                                     float(p[3]), float(p[4]), int(p[5]), int(p[6] > 0.5)))
+
+    def try_start(self):
+        if self.started or self.t <= 0.0:
+            return
+        if not self.nav_active:
+            # Nav2's action server exists before bt_navigator is active, and rejects goals until then
+            if self.nav_query is not None and self.nav_query.done():
+                self.nav_active = self.nav_query.result().current_state.id == 3
+                self.nav_query = None
+            if not self.nav_active and self.nav_query is None and self.nav_state.service_is_ready():
+                self.nav_query = self.nav_state.call_async(GetState.Request())
+            return
+        if not (self.start_client.service_is_ready() and self.nav_client.server_is_ready() and self.tracks_seen):
+            return
+        self.started = True
+        self.start_future = self.start_client.call_async(Trigger.Request())
+        self.event('start', f'wall {time.monotonic() - self.t_wall0:.1f} s')
+        self.get_logger().info(f'Nav2, tracker and host_fsm up at t = {self.t:.1f} s: /start_mission')
+
+    # -------------------------------------------------------------- files
+    def finish(self):
+        os.makedirs(self.out_dir, exist_ok=True)
+
+        def write(name, header, rows, fmt):
+            with open(os.path.join(self.out_dir, name), 'w') as f:
+                f.write(header + '\n')
+                for r in rows:
+                    f.write(fmt.format(*r) + '\n')
+        write('robot.csv', 't,x,y,yaw,v,w,v_cmd,w_cmd', self.rows_robot,
+              '{:.3f},{:.4f},{:.4f},{:.5f},{:.3f},{:.3f},{:.3f},{:.3f}')
+        write('detections.csv', 't_capture,name,person,confidence,offset,t_published', self.rows_det,
+              '{:.3f},{},{},{:.3f},{:.3f},{:.3f}')
+        write('tracks.csv', 't,id,x,y,vx,vy,state,candidate', self.rows_tracks,
+              '{:.3f},{},{:.4f},{:.4f},{:.3f},{:.3f},{},{}')
+        with open(os.path.join(self.out_dir, 'events.csv'), 'w') as f:
+            f.write('t,kind,text\n')
+            for t, k, text in self.rows_events:
+                f.write(f'{t:.3f},{k},"{text.replace(chr(34), chr(39))}"\n')
+        wall = time.monotonic() - self.t_wall0
+        with open(os.path.join(self.out_dir, 'run.yaml'), 'w') as f:
+            yaml.safe_dump(dict(world=self.sc['world'], sim_time=round(self.t, 2), wall_time_s=round(wall, 1),
+                                rtf=round(self.t / wall, 3) if wall > 0 else None, started=self.started,
+                                tracks_msgs=self.tracks_seen, detections=len(self.rows_det),
+                                collisions=self.collisions, robot_model=ROBOT, camera=self.camera.p),
+                           f, sort_keys=False)
+
+
+def main():
+    rclpy.init()
+    node = HostSim()
+    try:
+        while rclpy.ok() and not node.done:
+            rclpy.spin_once(node, timeout_sec=0.05)
+    except KeyboardInterrupt:
+        node.get_logger().warn('Interrupted: writing what was recorded')
+    finally:
+        node.finish()
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,94 @@
+world: h045_busy
+index: 45
+family: floor15
+kind: busy
+expect: greet
+seed: 905413836
+duration: 115.0
+t_go: 40.0
+station:
+- -10.962
+- -8.358
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -11.6013
+  - -7.4603
+  - -1.4942
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.708
+  stop:
+  - -12.341
+  - -9.767
+  stop_dist: 1.97
+  stop_bearing_deg: -29.4
+  t_arrive: 55.81
+  t_leave: 92.69
+  speed: 1.28
+  order: 1
+  enrolled: true
+  face_name: Guest0451
+- name: passer_01
+  role: passer
+  height: 1.641
+  closest: 3.3
+  t_start: 33.4
+  speed: 0.92
+- name: passer_02
+  role: passer
+  height: 1.839
+  closest: 1.53
+  t_start: 50.2
+  speed: 1.1
+- name: passer_03
+  role: passer
+  height: 1.715
+  closest: 2.17
+  t_start: 39.81
+  speed: 0.94
+person_like:
+- - -7.637
+  - -2.633
+- - -2.087
+  - 2.767
+counts:
+  people: 4
+  roles:
+    visitor: 1
+    passer: 3
+  objects: 12
+  unmapped_objects: 10
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 3
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

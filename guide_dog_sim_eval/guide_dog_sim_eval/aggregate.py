@@ -4,21 +4,25 @@ Metrics are pooled over runs from their counts (MOTA from summed misses,
 false positives and switches over summed ground-truth detections, IDF1 from
 summed identity matches, and so on), not averaged per run, so long and busy
 runs weigh more, as in the MOTChallenge benchmarks. Per-world numbers are in
-per_world.csv.
+per_world.csv. With compare=(a, b), the differences b - a come with 95 %
+intervals from a paired bootstrap over worlds (both variants saw the same
+clouds, so a world's difference carries no scene-to-scene variance).
 """
 
 import csv
 import glob
 import math
 import os
+import statistics
 from collections import defaultdict
 
 import yaml
 
 # Tracker variants in a fixed order and colour (categorical slots of the
 # validated default palette; the same variant always has the same colour)
-VARIANT_ORDER = ['full', 'no_split', 'no_still', 'no_map_match', 'no_occlusion_rule', 'no_fade']
-COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300']
+VARIANT_ORDER = ['full', 'no_split', 'no_still', 'no_map_match', 'no_occlusion_rule', 'no_fade', 'host_mode']
+# host_mode: palette slot 8 (red); slot 7 (violet) failed the validator next to full's blue
+COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#e34948']
 FACTOR_ORDER = {
     'robot_mode': ['static', 'rotate', 'patrol', 'guide'],
     'density': ['low', 'medium', 'high'],
@@ -27,7 +31,14 @@ FACTOR_ORDER = {
 }
 COLUMNS = ['runs', 'gt', 'mota', 'motp', 'idf1', 'recall', 'precision', 'idsw', 'idsw_per_min',
            'fp_per_frame', 'mt', 'ml', 'frag', 'vel_rmse', 'id_kept_occl', 'false_moving_per_min',
-           'det_recall', 'det_precision']
+           'false_tracks_per_min', 'det_recall', 'det_precision']
+# The host mission's WATCH replayed on each tracker (watch.py)
+WATCH_COLUMNS = ['watch_visitors', 'watch_visitor_recall', 'watch_recall_stopped', 'watch_recall_coming',
+                 'watch_recall_far_stop', 'watch_checks_per_min', 'watch_false_per_min', 'watch_repeat_per_min',
+                 'watch_latency_s']
+WATCH_RULES = {1: 'stopped', 2: 'coming', 3: 'far_stop'}  # watch_state.cpp's rules
+PCT = ('mota', 'idf1', 'recall', 'precision', 'id_kept_occl', 'det_recall', 'det_precision', 'watch_visitor_recall',
+       'watch_recall_stopped', 'watch_recall_coming', 'watch_recall_far_stop')
 
 
 def load(results):
@@ -52,6 +63,7 @@ def color(v):
 def pool(runs, variant, subset='all'):
     s = defaultdict(float)
     n = 0
+    latency = []
     for r in runs:
         if variant not in r['trackers'] or subset not in r['trackers'][variant]:
             continue  # e.g. a run scored before the subset existed
@@ -80,10 +92,21 @@ def pool(runs, variant, subset='all'):
             s['occl_events'] += ev
             s['occl_kept'] += (a.get('id_kept_through_occlusion') or 0.0) * ev
             s['false_moving'] += (a.get('false_moving_per_min') or 0.0) * minutes
+            # Distinct tracks never matched to a person: each is a camera check the mission may make
+            s['false_tracks'] += a.get('spurious_person_tracks') or 0
             c = r['candidates'].get(variant, {})
             s['det_tp'] += c.get('tp', 0)
             s['det_fp'] += c.get('fp', 0)
             s['det_fn'] += c.get('fn', 0)
+            w = (r.get('watch') or {}).get(variant)
+            if w:
+                s['w_minutes'] += minutes
+                for k in ('engagements', 'false_alarm', 'repeat', 'visitors', 'visitors_engaged'):
+                    s['w_' + k] += w[k]
+                latency += w['latency_s']
+                for rule, (hit, total) in w['visitors_by_rule'].items():
+                    s[f'w_hit_{rule}'] += hit
+                    s[f'w_total_{rule}'] += total
 
     def div(a, b):
         return a / b if b else float('nan')
@@ -98,10 +121,20 @@ def pool(runs, variant, subset='all'):
                vel_rmse=math.sqrt(div(s['vsq'], s['vn'])) if s['vn'] else float('nan'),
                id_kept_occl=div(s['occl_kept'], s['occl_events']),
                false_moving_per_min=div(s['false_moving'], s['minutes']),
+               false_tracks_per_min=div(s['false_tracks'], s['minutes']),
                det_recall=div(s['det_tp'], s['det_tp'] + s['det_fn']),
-               det_precision=div(s['det_tp'], s['det_tp'] + s['det_fp']))
+               det_precision=div(s['det_tp'], s['det_tp'] + s['det_fp']),
+               watch_visitors=int(s['w_visitors']),
+               watch_visitor_recall=div(s['w_visitors_engaged'], s['w_visitors']),
+               watch_checks_per_min=div(s['w_engagements'], s['w_minutes']),
+               watch_false_per_min=div(s['w_false_alarm'], s['w_minutes']),
+               watch_repeat_per_min=div(s['w_repeat'], s['w_minutes']),
+               watch_latency_s=float(statistics.median(latency)) if latency else float('nan'),
+               **{f'watch_recall_{name}': div(s[f'w_hit_{rule}'], s[f'w_total_{rule}'])
+                  for rule, name in WATCH_RULES.items()})
     if subset != 'all':
-        for k in ('id_kept_occl', 'false_moving_per_min', 'det_recall', 'det_precision'):
+        for k in ['id_kept_occl', 'false_moving_per_min', 'false_tracks_per_min', 'det_recall',
+                  'det_precision'] + WATCH_COLUMNS:
             out[k] = float('nan')
     return out
 
@@ -120,7 +153,7 @@ def fmt(v, k=''):
     if isinstance(v, float):
         if math.isnan(v):
             return '-'
-        if k in ('mota', 'idf1', 'recall', 'precision', 'id_kept_occl', 'det_recall', 'det_precision'):
+        if k in PCT:
             return f'{100 * v:.1f}'
         return f'{v:.2f}'
     return str(v)
@@ -148,7 +181,27 @@ def tex_table(caption, label, header, rows):
             f'\\bottomrule\n\\end{{tabular}}\n\\end{{table}}\n')
 
 
-def aggregate(results, out=None):
+def compare(runs, a, b, samples=2000, seed=0):
+    """Pooled b - a per measure, with a 95 % paired bootstrap interval over runs."""
+    import numpy as np
+    keys = ['recall', 'precision', 'mota', 'idf1', 'idsw_per_min', 'false_tracks_per_min', 'false_moving_per_min',
+            'vel_rmse', 'id_kept_occl', 'det_recall'] + WATCH_COLUMNS[1:-1]  # latency: steps of one cloud
+    pa, pb = pool(runs, a), pool(runs, b)
+    rng = np.random.default_rng(seed)
+    boot = defaultdict(list)
+    for _ in range(samples):
+        rs = [runs[i] for i in rng.integers(0, len(runs), len(runs))]
+        ra, rb = pool(rs, a), pool(rs, b)
+        for k in keys:
+            boot[k].append(rb[k] - ra[k])
+    rows = []
+    for k in keys:
+        lo, hi = np.nanpercentile(boot[k], [2.5, 97.5]) if not all(map(math.isnan, boot[k])) else (math.nan,) * 2
+        rows.append([k, pa[k], pb[k], pb[k] - pa[k], float(lo), float(hi)])
+    return rows
+
+
+def aggregate(results, out=None, compare_variants=None):
     runs = load(results)
     if not runs:
         raise SystemExit(f'no metrics.yaml under {results}')
@@ -159,7 +212,8 @@ def aggregate(results, out=None):
           'MOTA, IDF1, recall, precision and detection numbers in %; pooled over runs.\n']
     tex = []
     show = ['runs', 'gt', 'mota', 'motp', 'idf1', 'recall', 'precision', 'idsw_per_min', 'fp_per_frame',
-            'mt', 'ml', 'vel_rmse', 'id_kept_occl', 'false_moving_per_min', 'det_recall', 'det_precision']
+            'mt', 'ml', 'vel_rmse', 'id_kept_occl', 'false_moving_per_min', 'false_tracks_per_min', 'det_recall',
+            'det_precision']
 
     # Overall, walking / standing people, and by how much of them is hidden.
     # Subsets: only the measures on the people's side (every unmatched track
@@ -176,6 +230,31 @@ def aggregate(results, out=None):
             keys = ['mota', 'idf1', 'recall', 'precision', 'idsw_per_min', 'fp_per_frame', 'motp']
             tex.append(tex_table('Person tracking over all simulated worlds (pooled).', 'tab:sim_overall', hdr,
                                  [[v] + [fmt(pool(runs, v)[k], k) for k in keys] for v in vs]))
+            if any(r.get('watch') for r in runs):
+                write_csv(os.path.join(out, 'watch.csv'), ['variant'] + WATCH_COLUMNS,
+                          [[v] + [pool(runs, v)[k] for k in WATCH_COLUMNS] for v in vs])
+                md.append('## Host mission WATCH, replayed on the tracks\n\n'
+                          'Visitors: people the engage rules pick with perfect tracking; recall: the share of them '
+                          'the tracker gets engaged, overall and by the rule that picks them (walked up and stopped, '
+                          'coming towards the robot, stopped further away). Checks: track IDs that qualify (a turn '
+                          'and a camera check), false: with nobody within 1 m, repeat: a person engaged again under a '
+                          'new track ID; per minute. Latency: median s after the perfect-tracking engagement. See '
+                          'watch.py.\n\n' +
+                          md_table(['variant'] + WATCH_COLUMNS,
+                                   [[v] + [fmt(pool(runs, v)[k], k) for k in WATCH_COLUMNS] for v in vs]) + '\n')
+    if compare_variants:
+        a, b = compare_variants
+        if a in vs and b in vs:
+            rows = compare(runs, a, b)
+            write_csv(os.path.join(out, f'compare_{a}_{b}.csv'), ['measure', a, b, 'diff', 'ci_low', 'ci_high'],
+                      rows)
+            scale = lambda k: 100 if k in PCT else 1  # noqa: E731
+            md.append(f'## {b} vs {a}, paired\n\n{b} - {a} over the same {len(runs)} runs; 95 % interval from a '
+                      'paired bootstrap over runs (percentage points for %).\n\n' +
+                      md_table(['measure', a, b, 'difference', '95 % interval'],
+                               [[k, fmt(x, k), fmt(y, k), f'{scale(k) * d:+.2f}',
+                                 f'[{scale(k) * lo:+.2f}, {scale(k) * hi:+.2f}]'] for k, x, y, d, lo, hi in rows]) +
+                      '\n')
 
     # By family and by factor, per variant
     groups = {'family': lambda r: r.get('scenario', {}).get('family', '?')}

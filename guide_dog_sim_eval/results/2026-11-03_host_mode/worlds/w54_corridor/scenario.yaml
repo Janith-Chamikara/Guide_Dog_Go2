@@ -1,0 +1,172 @@
+world: w54_corridor
+index: 54
+family: corridor
+seed: 809956098
+duration: 120.0
+factors:
+  robot_mode: static
+  density: high
+  loc_error: none
+  map_change: none
+robot:
+  mode: static
+  speed: 0.0
+  pitch_bias_deg: 3.33
+  start:
+  - 4.05
+  - 7.55
+  - 0.3129
+people:
+- name: person_01
+  role: seated
+  group: -1
+  height: 1.736
+  max_speed: 0.0
+- name: person_02
+  role: stander
+  group: -1
+  height: 1.648
+  max_speed: 0.26
+- name: person_03
+  role: stander
+  group: -1
+  height: 1.778
+  max_speed: 0.29
+- name: person_04
+  role: seated
+  group: -1
+  height: 1.633
+  max_speed: 0.0
+- name: person_05
+  role: stander
+  group: -1
+  height: 1.533
+  max_speed: 0.29
+- name: person_06
+  role: stander
+  group: -1
+  height: 1.678
+  max_speed: 0.28
+- name: person_07
+  role: seated
+  group: -1
+  height: 1.658
+  max_speed: 0.0
+- name: person_08
+  role: group
+  group: 1
+  height: 1.734
+  max_speed: 1.17
+- name: person_09
+  role: group
+  group: 1
+  height: 1.692
+  max_speed: 10.84
+- name: person_10
+  role: group
+  group: 1
+  height: 1.592
+  max_speed: 21.68
+- name: person_11
+  role: crosser
+  group: -1
+  height: 1.663
+  max_speed: 1.32
+- name: person_12
+  role: crosser
+  group: -1
+  height: 1.556
+  max_speed: 1.31
+- name: person_13
+  role: stop_go
+  group: -1
+  height: 1.725
+  max_speed: 1.16
+- name: person_14
+  role: crosser
+  group: -1
+  height: 1.715
+  max_speed: 1.03
+- name: person_15
+  role: crosser
+  group: -1
+  height: 1.702
+  max_speed: 0.88
+- name: person_16
+  role: crosser
+  group: -1
+  height: 1.873
+  max_speed: 1.29
+- name: person_17
+  role: crosser
+  group: -1
+  height: 1.737
+  max_speed: 1.17
+counts:
+  people: 17
+  roles:
+    seated: 3
+    stander: 4
+    group: 3
+    crosser: 6
+    stop_go: 1
+  objects: 74
+  unmapped_objects: 19
+  person_like_distractors: 7
+  moved_furniture: 0
+  walkable_area_m2: 269.7
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 64 viewpoints)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 809956099
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"AdjTable" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Bookshelf" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"Fridge" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"Picking_Shelves" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SmallCubicle" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Sofa" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Table" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VendingMachine" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WhiteCabinet" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Cafe table" by Nate Koenig (Gazebo Fuel, spotlightss), CC0 1.0'
+style:
+  fuel_models: 30
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 35.716734278513954
+- 14.034256960930861
+attrs:
+  corridor_y: (5.297415270552309, 7.736841690378552)

@@ -1,14 +1,16 @@
 """SDF text for the evaluation worlds (gz-sim 8, SDF 1.9).
 
 Everything is kinematic: the TrajectoryMover system sets the poses of the
-people and the LiDAR rig, and the world has no Physics system. Links have no
-collisions; the GPU LiDAR renders visuals only.
+LiDAR rig and of the standing people, walking and seated people are Fuel
+actors on their own scripts (people.py), and the world has no Physics system.
+Links have no collisions; the GPU LiDAR renders visuals only.
 """
 
 from xml.sax.saxutils import escape
 
 # The real robot (guide_dog_tracking config): base_link ~0.30 m above the
-# floor, Hesai XT16 at x +0.2, z +0.12 from base_link
+# floor, Hesai XT16 at x +0.2, z +0.12 from base_link (unitree_go2_description
+# mounts its LiDAR at x +0.2, z +0.118)
 BASE_HEIGHT = 0.30
 LIDAR_XYZ = (0.2, 0.0, 0.12)
 LIDAR_FRAME = 'hesai_lidar'
@@ -54,73 +56,19 @@ def moving_model(name, visuals, pose=(0.0, 0.0, 0.0)):
             f'<gravity>false</gravity>{"".join(visuals)}</link></model>')
 
 
-def person_models(name, p, pose=(0.0, 0.0)):
-    """A person as three moving models: body (torso, arms, head) and two legs.
-
-    p: dict with hip_height, hip_half_width, leg_radius, torso_width,
-    torso_depth, shoulder_height, head_radius, shirt, trousers, skin (rgb).
-    The body model's origin is on the floor under the person's centre; each
-    leg's origin is its hip. Returns (sdf, walker_row) where walker_row is
-    (body, leg_left, leg_right, hip_height, hip_half_width).
-    """
-    hip = p['hip_height']
-    sh = p['shoulder_height']
-    tw, td = p['torso_width'], p['torso_depth']
-    torso_len = sh - hip + 0.08
-    arm_r = 0.045
-    arm_len = sh - (hip - 0.05)
-    head_r = p['head_radius']
-    body = [
-        box_visual('torso', (td, tw, torso_len), (0, 0, hip - 0.08 + torso_len / 2), p['shirt']),
-        cylinder_visual('arm_l', arm_r, arm_len, (0, tw / 2 + arm_r, sh - arm_len / 2), p['shirt']),
-        cylinder_visual('arm_r', arm_r, arm_len, (0, -tw / 2 - arm_r, sh - arm_len / 2), p['shirt']),
-        cylinder_visual('neck', 0.05, 0.08, (0, 0, sh + 0.04), p['skin']),
-        sphere_visual('head', head_r, (0.01, 0, sh + 0.06 + head_r), p['skin']),
-    ]
-    out = [moving_model(name, body, (pose[0], pose[1], 0.0))]
-    legs = []
-    for side, sign in (('l', 1.0), ('r', -1.0)):
-        leg = f'{name}__leg_{side}'
-        legs.append(leg)
-        out.append(moving_model(
-            leg,
-            [cylinder_visual('leg', p['leg_radius'], hip, (0, 0, -hip / 2), p['trousers']),
-             box_visual('foot', (0.24, 0.1, 0.07), (0.05, 0, -hip + 0.035), (0.15, 0.15, 0.15))],
-            (pose[0], pose[1] + sign * p['hip_half_width'], hip)))
-    return ''.join(out), (name, legs[0], legs[1], hip, p['hip_half_width'])
-
-
-def seated_person_model(name, pose, p):
-    """A seated person on a chair the caller places (top ~1.2-1.35 m). A
-    moving model like the others: its single path row puts it in place."""
-    seat = 0.46
-    tw, td = p['torso_width'], p['torso_depth']
-    torso_len = p['shoulder_height'] - p['hip_height'] + 0.08
-    head_r = p['head_radius']
-    vis = [
-        box_visual('torso', (td, tw, torso_len), (-0.05, 0, seat + torso_len / 2), p['shirt']),
-        box_visual('thighs', (0.45, tw * 0.9, 0.14), (0.15, 0, seat + 0.07), p['trousers']),
-        box_visual('shins', (0.12, tw * 0.9, seat), (0.36, 0, seat / 2), p['trousers']),
-        sphere_visual('head', head_r, (-0.04, 0, seat + torso_len + 0.06 + head_r), p['skin']),
-    ]
-    return moving_model(name, vis, (pose[0], pose[1], 0.0))
-
-
 def rig_model(name='go2_rig', samples=1800, rings=16, fov_deg=15.0, min_range=0.3,
-              max_range=30.0, noise_std=0.02, rate=10.0, topic='lidar'):
-    """The LiDAR rig: a Go2-sized body and a Hesai XT16-like gpu_lidar.
+              max_range=30.0, noise_std=0.02, rate=10.0, topic='lidar', pose=(0.0, 0.0, 0.0)):
+    """The LiDAR rig: the Go2 (unitree_go2_description, standing) and a Hesai
+    XT16-like gpu_lidar at the description's LiDAR mount.
 
     The model origin is base_link (put the path's z at BASE_HEIGHT). The
-    LiDAR sees the body's own legs and head, as on the real robot; the
-    tracker's body box removes them.
+    LiDAR could see the robot's own body, as on the real robot; the tracker's
+    body box removes it. pose (x, y, yaw): where it stands before its path or
+    a pose command moves it.
     """
+    from . import go2
     lx, ly, lz = LIDAR_XYZ
-    grey, dark = (0.55, 0.55, 0.58), (0.2, 0.2, 0.22)
-    vis = [box_visual('trunk', (0.38, 0.19, 0.11), (0, 0, 0), grey),
-           box_visual('head', (0.12, 0.17, 0.09), (0.25, 0, 0.02), dark),
-           cylinder_visual('lidar_body', 0.05, 0.07, (lx, ly, lz - 0.02), dark)]
-    for i, (fx, fy) in enumerate(((0.19, 0.12), (0.19, -0.12), (-0.19, 0.12), (-0.19, -0.12))):
-        vis.append(cylinder_visual(f'leg{i}', 0.025, BASE_HEIGHT, (fx, fy, -BASE_HEIGHT / 2), dark))
+    vis = go2.visuals(BASE_HEIGHT)
     fov = fov_deg * 3.141592653589793 / 180.0
     sensor = f'''<sensor name="xt16" type="gpu_lidar">{_pose(lx, ly, lz)}
   <topic>{topic}</topic><gz_frame_id>{LIDAR_FRAME}</gz_frame_id>
@@ -136,7 +84,7 @@ def rig_model(name='go2_rig', samples=1800, rings=16, fov_deg=15.0, min_range=0.
     <noise><type>gaussian</type><mean>0</mean><stddev>{noise_std}</stddev></noise>
   </lidar>
 </sensor>'''
-    return (f'<model name="{name}">{_pose(0, 0, BASE_HEIGHT)}<link name="base_link">'
+    return (f'<model name="{name}">{_pose(pose[0], pose[1], BASE_HEIGHT, 0, 0, pose[2])}<link name="base_link">'
             f'<gravity>false</gravity>{"".join(vis)}{sensor}</link></model>')
 
 
@@ -148,9 +96,12 @@ def include(uri, name, pose=(0.0, 0.0, 0.0, 0.0), static=True):
 
 
 def world(name, body, paths_csv, walkers_csv=None, step=0.01, rtf=1.0, render_engine='ogre2',
-          ambient=(0.6, 0.6, 0.6)):
-    """The whole world file around `body` (models and includes)."""
+          ambient=(0.6, 0.6, 0.6), pose_topic=None):
+    """The whole world file around `body` (models and includes). pose_topic: the
+    TrajectoryMover also takes pose commands there (a robot driven from outside)."""
     walkers = f'<walkers>{escape(walkers_csv)}</walkers>' if walkers_csv else ''
+    if pose_topic:
+        walkers += f'<pose_topic>{escape(pose_topic)}</pose_topic>'
     a = ' '.join(f'{v:.2f}' for v in ambient)
     return f'''<?xml version="1.0"?>
 <!-- Generated by guide_dog_sim_eval; do not edit -->
@@ -182,3 +133,4 @@ def world(name, body, paths_csv, walkers_csv=None, step=0.01, rtf=1.0, render_en
 </world>
 </sdf>
 '''
+

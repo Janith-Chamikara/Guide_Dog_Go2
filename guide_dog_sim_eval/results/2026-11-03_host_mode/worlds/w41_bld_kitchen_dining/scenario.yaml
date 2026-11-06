@@ -1,0 +1,82 @@
+world: w41_bld_kitchen_dining
+index: 41
+family: bld_kitchen_dining
+seed: 1020553701
+duration: 120.0
+factors:
+  robot_mode: patrol
+  density: low
+  loc_error: none
+  map_change: none
+robot:
+  mode: patrol
+  speed: 0.262
+  pitch_bias_deg: 1.66
+  start:
+  - 0.85
+  - 6.35
+  - -1.2668
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.616
+  max_speed: 0.28
+- name: person_02
+  role: walker
+  group: -1
+  height: 1.791
+  max_speed: 1.44
+- name: person_03
+  role: crosser
+  group: -1
+  height: 1.698
+  max_speed: 1.17
+counts:
+  people: 3
+  roles:
+    stander: 1
+    walker: 1
+    crosser: 1
+  objects: 8
+  unmapped_objects: 8
+  person_like_distractors: 8
+  moved_furniture: 0
+  walkable_area_m2: 49.5
+map:
+  file: map.yaml
+  source: explored with the simulated LiDAR (build_map)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1020553702
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- 'Gazebo kitchen and dining room: CC0-1.0. Kitchen and Dining model, Open Robotics,
+  Gazebo Fuel (CC0)'
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 1
+  map_mode: lidar
+resource_paths:
+- buildings/kitchen_dining/models
+map_bounds:
+- -4.6
+- -8.4
+- 4.5
+- 8.1
+attrs:
+  seed_xy: (1.9, 4.9)

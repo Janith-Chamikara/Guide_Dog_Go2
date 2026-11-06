@@ -1,0 +1,49 @@
+world: h095_two_visitors
+kind: two_visitors
+expect: greet_first
+result: success
+summary: success, greeted visitor_01 after 10.79 s, 1 engagements (0 on nobody)
+station:
+- -7.462
+- 11.542
+- 1.309
+t_start: 3.0
+t_watch: 6.88
+greeting:
+  t: 70.96
+  text: Hello Guest0951! Please follow me, I will take you to the fridge. Stay close
+    behind me.
+  person: visitor_01
+  role: visitor
+  then:
+    distance_m: 1.45
+    speed: 0.03
+    moving: still
+engagements:
+- t: 54.66
+  track: 13
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - ORIENT
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: visitor_01
+  role: visitor
+reasons:
+- 'ALIGN: not centred after 10 s, going on.'
+detail:
+  visitor_arrived: 60.17
+  time_to_greet_s: 10.79
+  time_to_engage_s: -5.51
+  engage_rule: is coming towards me
+  name: right name
+robot:
+  walked_m: 0.75
+  nearest_person_m: 0.17
+  collisions: 0
+rtf: 0.619
+timing_ok: true

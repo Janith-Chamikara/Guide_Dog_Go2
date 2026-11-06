@@ -1,0 +1,12 @@
+world: w10_bld_rmf_airport_terminal
+world_dir: w10_bld_rmf_airport_terminal
+configs:
+- full
+- host_mode
+domain: 20
+ok: true
+tracker_builds:
+  host_mode: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install/guide_dog_tracking
+wall_time_s: 131.5
+rtf: 0.984
+clouds: 1200

@@ -1,0 +1,12 @@
+world: w10_bld_rmf_airport_terminal
+duration: 120.0
+sim_time_end: 120.0
+wall_time_s: 122.0
+rtf: 0.984
+clouds: 1200
+trackers:
+- trk_full
+- trk_host_mode
+track_messages:
+  trk_full: 1198
+  trk_host_mode: 1198

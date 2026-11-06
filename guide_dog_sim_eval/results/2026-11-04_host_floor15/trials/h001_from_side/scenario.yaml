@@ -1,0 +1,96 @@
+world: h001_from_side
+index: 1
+family: floor15
+kind: from_side
+expect: greet
+seed: 1476207288
+duration: 115.0
+t_go: 40.0
+station:
+- -2.462
+- -1.158
+- 2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -3.1906
+  - -1.6666
+  - -2.7516
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.574
+  stop:
+  - -2.033
+  - -3.2
+  stop_dist: 2.09
+  stop_bearing_deg: 116.9
+  t_arrive: 54.39
+  t_leave: 93.97
+  speed: 0.91
+  order: 1
+  enrolled: true
+  face_name: Guest0011
+person_like:
+- - -14.987
+  - -8.283
+- - -8.487
+  - 12.767
+- - 2.713
+  - -17.283
+- - -4.637
+  - -12.133
+- - -27.887
+  - 2.067
+- - -4.387
+  - 0.067
+- - -6.087
+  - 10.117
+- - -16.737
+  - 8.317
+- - -17.587
+  - 7.967
+- - -5.237
+  - -16.033
+- - -17.537
+  - -12.733
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 21
+  unmapped_objects: 19
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 10
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

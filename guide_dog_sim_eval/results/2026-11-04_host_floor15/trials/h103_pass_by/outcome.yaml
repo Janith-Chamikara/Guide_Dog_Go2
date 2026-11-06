@@ -1,0 +1,50 @@
+world: h103_pass_by
+kind: pass_by
+expect: none
+result: success
+summary: success, 3 engagements (0 on nobody)
+station:
+- -10.962
+- -8.358
+- -1.8326
+t_start: 2.5
+t_watch: 4.88
+greeting: null
+engagements:
+- t: 50.5
+  track: 9
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - RETURN
+  ended: ALIGN LOST
+  person: passer_03
+  role: passer
+- t: 64.18
+  track: 12
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - IDENTIFY
+  - RETURN
+  ended: IDENTIFY LOST
+  person: passer_02
+  role: passer
+- t: 80.36
+  track: 16
+  rule: is coming towards me
+  states:
+  - APPROACH
+  - RETURN
+  ended: APPROACH LOST
+  person: passer_02
+  role: passer
+reasons:
+- 'APPROACH: track 16 gone.'
+detail: {}
+robot:
+  walked_m: 1.25
+  nearest_person_m: 0.76
+  collisions: 0
+rtf: 0.652
+timing_ok: true

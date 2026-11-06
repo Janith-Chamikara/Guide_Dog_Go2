@@ -3,15 +3,15 @@
 // Every simulation step it sets the world pose of each named model to its
 // path's pose at the current simulation time, interpolated linearly between
 // path points (angles along the shortest turn). It moves the people and the
-// LiDAR rig of the evaluation worlds. Ground truth is then exactly the path
-// file, and nothing needs skeletal animation: animated actors next to a GPU
-// LiDAR hung headless rendering on an Intel/Mesa laptop.
+// LiDAR rig of the evaluation worlds and the people: Fuel standing models
+// (their Pose) and Fuel actors (their trajectory pose and animation time, see
+// moveActor). A path with neither a model nor an actor of its name is left
+// alone after kMaxLookups steps.
 //
-// Walking people get swinging legs: each walker is a body model plus two leg
-// models (a leg's origin is its hip, the leg hangs along -z). The legs follow
-// the body and swing about the hip with a gait phase that advances with the
-// distance walked, so a person who stops stands with straight legs. The LiDAR
-// on the Go2 sits ~0.42 m above the floor and sees mostly legs.
+// <walkers> (optional, no longer generated): people made of shapes, a body
+// model plus two leg models (a leg's origin is its hip, the leg hangs along
+// -z) that swing about the hip with a gait phase that advances with the
+// distance walked.
 //
 // SDF, inside <world>:
 //   <plugin filename="guide_dog_trajectory_mover"
@@ -19,6 +19,7 @@
 //     <paths>/abs/path/paths.csv</paths>
 //     <walkers>/abs/path/walkers.csv</walkers>   <!-- optional -->
 //     <pose_topic>/sim_eval/set_pose</pose_topic> <!-- optional -->
+//     <gait_speed>1.1</gait_speed>               <!-- optional, m/s -->
 //   </plugin>
 // Relative paths are relative to the world file's folder, so a folder of
 // generated worlds can be copied to another machine.
@@ -51,8 +52,10 @@
 #include <gz/msgs/pose.pb.h>
 #include <gz/msgs/Utility.hh>
 #include <gz/plugin/Register.hh>
+#include <gz/sim/Actor.hh>
 #include <gz/sim/Model.hh>
 #include <gz/sim/System.hh>
+#include <gz/sim/components/Actor.hh>
 #include <gz/sim/components/Model.hh>
 #include <gz/sim/components/Name.hh>
 #include <gz/sim/components/Pose.hh>
@@ -77,6 +80,10 @@ struct Path
   std::string name;
   std::vector<PathPoint> points;
   gz::sim::Entity entity = gz::sim::kNullEntity;
+  bool actor = false;  // an actor: trajectory pose and animation time, not the Pose
+  double anim_s = 0.0;  // its animation time
+  bool anim_started = false;
+  int lookups = 0;  // failed lookups (no model or actor of that name)
   std::size_t cursor = 0;  // segment of the last lookup
   gz::math::Pose3d pose;  // pose set this step
 };
@@ -135,6 +142,22 @@ gz::sim::Entity findModel(gz::sim::EntityComponentManager & ecm, const std::stri
   return ecm.EntityByComponents(gz::sim::components::Model(), gz::sim::components::Name(name));
 }
 
+gz::sim::Entity findActor(const gz::sim::EntityComponentManager & ecm, const std::string & name)
+{
+  gz::sim::Entity found = gz::sim::kNullEntity;
+  ecm.Each<gz::sim::components::Actor, gz::sim::components::Name>(
+    [&](const gz::sim::Entity & e, const gz::sim::components::Actor *,
+    const gz::sim::components::Name * n) -> bool
+    {
+      if (n->Data() == name) {
+        found = e;
+        return false;
+      }
+      return true;
+    });
+  return found;
+}
+
 // Top-level model: its Pose component is its world pose. Rendering and the
 // sensors read it later in the same step.
 void setPose(
@@ -167,6 +190,9 @@ public:
       return;
     }
     loadPaths(resolve(sdf, sdf->Get<std::string>("paths")));
+    if (sdf->HasElement("gait_speed")) {
+      gait_speed_ = std::max(0.1, sdf->Get<double>("gait_speed"));
+    }
     if (sdf->HasElement("walkers")) {
       loadWalkers(resolve(sdf, sdf->Get<std::string>("walkers")));
     }
@@ -186,13 +212,26 @@ public:
         continue;
       }
       if (path.entity == gz::sim::kNullEntity) {
+        if (path.lookups >= kMaxLookups) {
+          continue;
+        }
         path.entity = findModel(ecm, path.name);
         if (path.entity == gz::sim::kNullEntity) {
+          path.entity = findActor(ecm, path.name);
+          path.actor = path.entity != gz::sim::kNullEntity;
+        }
+        if (path.entity == gz::sim::kNullEntity) {
+          ++path.lookups;
           continue;
         }
       }
+      const gz::math::Pose3d previous = path.pose;
       path.pose = poseAt(path, t);
-      setPose(ecm, path.entity, path.pose);
+      if (path.actor) {
+        moveActor(path, previous, ecm);
+      } else {
+        setPose(ecm, path.entity, path.pose);
+      }
     }
     for (Walker & w : walkers_) {
       updateWalker(w, t, ecm);
@@ -292,6 +331,29 @@ private:
     gzmsg << "TrajectoryMover: " << walkers_.size() << " walkers from " << file << std::endl;
   }
 
+  // An actor (a Fuel person): its trajectory pose is the path's pose (x, y,
+  // yaw; its own <pose> holds the height offset), which overrides any SDF
+  // script, so Gazebo never interpolates script waypoints (with hundreds of
+  // them it stalled the render thread in ActorTrajectoryAt). The animation
+  // advances with the distance walked, gait_speed metres per animation
+  // second, so a person who stops stands still instead of walking in place.
+  void moveActor(Path & path, const gz::math::Pose3d & previous, gz::sim::EntityComponentManager & ecm)
+  {
+    gz::sim::Actor a(path.entity);
+    const gz::math::Pose3d & p = path.pose;
+    a.SetTrajectoryPose(ecm, gz::math::Pose3d(p.Pos().X(), p.Pos().Y(), 0.0, 0.0, 0.0, p.Rot().Yaw()));
+    if (path.anim_started) {
+      const double d = std::hypot(p.Pos().X() - previous.Pos().X(), p.Pos().Y() - previous.Pos().Y());
+      if (d < 1.0) {  // not a jump (a reset, or the first step)
+        path.anim_s += d / gait_speed_;
+      }
+    }
+    path.anim_started = true;
+    a.SetAnimationTime(
+      ecm, std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+        std::chrono::duration<double>(path.anim_s)));
+  }
+
   void updateWalker(Walker & w, double t, gz::sim::EntityComponentManager & ecm)
   {
     const Path & body = paths_[w.path];
@@ -378,6 +440,8 @@ private:
   }
 
   static constexpr double kSpeedTimeConstant = 0.3;  // s
+  static constexpr int kMaxLookups = 20;  // steps
+  double gait_speed_ = 1.1;  // m walked per second of walk animation
 
   std::vector<Path> paths_;
   std::vector<Walker> walkers_;

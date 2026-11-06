@@ -1,0 +1,111 @@
+world: h052_busy
+index: 52
+family: floor15
+kind: busy
+expect: greet
+seed: 1848821791
+duration: 116.62
+t_go: 40.0
+station:
+- -7.2759
+- 2.9321
+- 0.0
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.095
+  - 2.1321
+  - 2.232
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.702
+  stop:
+  - -5.731
+  - 3.858
+  stop_dist: 1.8
+  stop_bearing_deg: 30.9
+  t_arrive: 57.23
+  t_leave: 101.62
+  speed: 1.37
+  order: 1
+  enrolled: true
+  face_name: Guest0521
+- name: passer_01
+  role: passer
+  height: 1.773
+  closest: 3.13
+  t_start: 52.13
+  speed: 0.95
+- name: passer_02
+  role: passer
+  height: 1.656
+  closest: 1.86
+  t_start: 53.74
+  speed: 1.22
+- name: passer_03
+  role: passer
+  height: 1.605
+  closest: 1.25
+  t_start: 51.25
+  speed: 1.37
+- name: passer_04
+  role: passer
+  height: 1.564
+  closest: 1.04
+  t_start: 60.88
+  speed: 1.31
+person_like:
+- - -5.587
+  - 5.817
+- - -16.137
+  - 12.217
+- - -13.437
+  - 8.017
+- - -18.937
+  - 6.267
+- - -18.687
+  - -9.333
+- - -2.087
+  - 9.617
+counts:
+  people: 5
+  roles:
+    visitor: 1
+    passer: 4
+  objects: 15
+  unmapped_objects: 13
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 3
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,96 @@
+world: h027_standing
+index: 27
+family: floor15
+kind: standing
+expect: none
+seed: 607976126
+duration: 115.0
+t_go: 40.0
+station:
+- -10.962
+- -8.358
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -11.2789
+  - -7.0436
+  - 0.745
+people:
+- name: stander_01
+  role: stander
+  height: 1.64
+  spot:
+  - -13.026
+  - -11.302
+  dist: 3.6
+- name: background_01
+  role: background
+  height: 1.833
+  speed: 0.89
+- name: background_02
+  role: background
+  height: 1.783
+  speed: 1.04
+person_like:
+- - -0.387
+  - -8.133
+- - -6.737
+  - 16.317
+- - -8.587
+  - -11.533
+- - -2.337
+  - 7.517
+- - -7.487
+  - -15.383
+- - -17.887
+  - -9.183
+- - -21.987
+  - 7.567
+- - -7.787
+  - -17.133
+counts:
+  people: 3
+  roles:
+    stander: 1
+    background: 2
+  objects: 21
+  unmapped_objects: 19
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 12
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Fetches the third-party assets in config/assets.yaml at their pinned commits.
+
+  ros2 run guide_dog_sim_worlds fetch_world_assets                 # all of them
+  ros2 run guide_dog_sim_worlds fetch_world_assets aws-robomaker-bookstore-world
+  ros2 run guide_dog_sim_worlds fetch_world_assets --source NAME=/path/to/clone
+
+Each is cloned into <assets>/<name> (default assets folder ~/.cache/guide_dog_sim_worlds,
+or $GUIDE_DOG_SIM_WORLDS_ASSETS), only the paths in its `sparse` list if it has one, and
+checked out at its commit. Its `fixes` (text replacements, e.g. URIs gz-sim cannot
+resolve) are then applied. --source clones from another place (a local clone, say)
+instead of its url; the commit is still checked. <assets>/resource_paths lists the
+model folders of everything fetched, for the package's environment hook.
+"""
+
+import argparse
+import glob
+import os
+import subprocess
+import sys
+
+import yaml
+
+
+def assets_dir():
+    return os.path.expanduser(os.environ.get('GUIDE_DOG_SIM_WORLDS_ASSETS', '~/.cache/guide_dog_sim_worlds'))
+
+
+def catalogue():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'config', 'assets.yaml')
+    if not os.path.exists(path):
+        from ament_index_python.packages import get_package_share_directory
+        path = os.path.join(get_package_share_directory('guide_dog_sim_worlds'), 'config', 'assets.yaml')
+    with open(path) as f:
+        return yaml.safe_load(f)
+
+
+def git(*args, cwd=None):
+    return subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def fetch(name, e, root, source=None):
+    dest = os.path.join(root, name)
+    if not os.path.isdir(os.path.join(dest, '.git')):
+        src = source or e['url']
+        print(f'{name}: cloning {src} into {dest}', flush=True)
+        # a blob filter saves downloading history from a server; from a local clone it
+        # makes the checkout fetch each file separately (very slow)
+        remote = '://' in src or src.startswith('git@')
+        git('clone', '--quiet', '--no-checkout', *(['--filter=blob:none'] if remote else []), src, dest)
+    if e.get('sparse'):
+        git('sparse-checkout', 'set', '--no-cone', *e['sparse'], cwd=dest)
+    try:
+        git('checkout', '--quiet', '--force', e['commit'], cwd=dest)
+    except subprocess.CalledProcessError:
+        git('fetch', '--quiet', e['url'], e['commit'], cwd=dest)
+        git('checkout', '--quiet', '--force', e['commit'], cwd=dest)
+    head = git('rev-parse', 'HEAD', cwd=dest)
+    if head != e['commit']:
+        sys.exit(f'{name}: at {head}, expected {e["commit"]}')
+    changed = 0
+    for fix in e.get('fixes') or []:
+        for path in glob.glob(os.path.join(dest, fix['files'])):
+            with open(path) as f:
+                text = f.read()
+            if fix['find'] in text:
+                with open(path, 'w') as f:
+                    f.write(text.replace(fix['find'], fix['replace']))
+                changed += 1
+    for rel in e.get('resource_paths', []):
+        if not os.path.isdir(os.path.join(dest, rel)):
+            sys.exit(f'{name}: {rel} missing after checkout')
+    print(f'{name}: {dest} at {head[:7]} ({e["license"]})' + (f', fixes applied to {changed} files' if changed else ''))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('names', nargs='*', help='assets to fetch (default: all)')
+    ap.add_argument('--source', action='append', default=[], metavar='NAME=URL_OR_PATH')
+    a = ap.parse_args()
+    cat = catalogue()
+    sources = dict(s.split('=', 1) for s in a.source)
+    unknown = [n for n in a.names if n not in cat]
+    if unknown:
+        sys.exit(f'not in config/assets.yaml: {unknown} (known: {sorted(cat)})')
+    root = assets_dir()
+    os.makedirs(root, exist_ok=True)
+    for name in a.names or list(cat):
+        fetch(name, cat[name], root, sources.get(name))
+    # every fetched asset's model folders, for the environment hook
+    paths = [os.path.join(root, n, rel) for n, e in cat.items() for rel in e.get('resource_paths', [])
+             if os.path.isdir(os.path.join(root, n, rel))]
+    with open(os.path.join(root, 'resource_paths'), 'w') as f:
+        f.write('\n'.join(paths) + '\n')
+    print(f'{os.path.join(root, "resource_paths")}: {len(paths)} model folders '
+          '(open a new terminal or source install/setup.bash again)')
+
+
+if __name__ == '__main__':
+    main()

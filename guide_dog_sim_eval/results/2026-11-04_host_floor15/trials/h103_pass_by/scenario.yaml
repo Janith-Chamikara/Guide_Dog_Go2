@@ -1,0 +1,106 @@
+world: h103_pass_by
+index: 103
+family: floor15
+kind: pass_by
+expect: none
+seed: 227520315
+duration: 115.0
+t_go: 40.0
+station:
+- -10.962
+- -8.358
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -10.4868
+  - -9.6082
+  - 1.1967
+people:
+- name: passer_01
+  role: passer
+  height: 1.666
+  closest: 1.27
+  t_start: 42.37
+  speed: 0.91
+- name: passer_02
+  role: passer
+  height: 1.576
+  closest: 1.08
+  t_start: 54.57
+  speed: 1.03
+- name: passer_03
+  role: passer
+  height: 1.813
+  closest: 1.24
+  t_start: 44.04
+  speed: 1.12
+- name: passer_04
+  role: passer
+  height: 1.828
+  closest: 2.13
+  t_start: 54.96
+  speed: 1.04
+person_like:
+- - -8.637
+  - 3.617
+- - -6.937
+  - 4.067
+- - -25.787
+  - 1.467
+- - -2.437
+  - 15.667
+- - -3.587
+  - -0.333
+- - -10.137
+  - 8.167
+- - -10.737
+  - 12.617
+- - -2.287
+  - 6.017
+- - -27.987
+  - -3.333
+- - -4.387
+  - 8.617
+- - -5.937
+  - -17.233
+counts:
+  people: 4
+  roles:
+    passer: 4
+  objects: 17
+  unmapped_objects: 15
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"FIRST 2015 trash can" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 5
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

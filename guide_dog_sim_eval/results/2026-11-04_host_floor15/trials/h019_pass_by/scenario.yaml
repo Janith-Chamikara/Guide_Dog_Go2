@@ -1,0 +1,114 @@
+world: h019_pass_by
+index: 19
+family: floor15
+kind: pass_by
+expect: none
+seed: 1845126956
+duration: 115.0
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.2934
+  - 12.464
+  - 1.8157
+people:
+- name: passer_01
+  role: passer
+  height: 1.726
+  closest: 3.61
+  t_start: 49.11
+  speed: 0.98
+- name: passer_02
+  role: passer
+  height: 1.595
+  closest: 2.53
+  t_start: 41.81
+  speed: 1.16
+- name: passer_03
+  role: passer
+  height: 1.686
+  closest: 3.65
+  t_start: 48.01
+  speed: 1.33
+- name: passer_04
+  role: passer
+  height: 1.802
+  closest: 2.55
+  t_start: 58.84
+  speed: 1.45
+- name: background_01
+  role: background
+  height: 1.694
+  speed: 1.0
+person_like:
+- - -2.637
+  - 15.817
+- - -5.737
+  - 14.617
+- - -8.487
+  - -3.433
+- - -5.437
+  - -1.583
+- - -33.287
+  - 0.367
+- - -7.687
+  - 15.267
+- - -9.387
+  - -11.583
+- - -10.287
+  - 4.517
+- - -6.987
+  - -9.083
+- - -6.787
+  - -3.133
+- - -6.537
+  - -13.533
+- - -21.887
+  - 7.117
+counts:
+  people: 5
+  roles:
+    passer: 4
+    background: 1
+  objects: 23
+  unmapped_objects: 21
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 10
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,84 @@
+world: w52_retail
+index: 52
+family: retail
+seed: 1361962421
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: low
+  loc_error: medium
+  map_change: many
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 1.88
+  start:
+  - 6.15
+  - 16.25
+  - -1.7764
+people:
+- name: person_01
+  role: group
+  group: 1
+  height: 1.675
+  max_speed: 0.93
+- name: person_02
+  role: group
+  group: 1
+  height: 1.809
+  max_speed: 11.0
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.814
+  max_speed: 0.93
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.676
+  max_speed: 1.35
+counts:
+  people: 4
+  roles:
+    group: 2
+    walker: 2
+  objects: 22
+  unmapped_objects: 6
+  person_like_distractors: 5
+  moved_furniture: 1
+  walkable_area_m2: 220.6
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 49 viewpoints)
+localization_error:
+  std_xy: 0.15
+  std_yaw_deg: 2.5
+  time_constant_s: 8.0
+  seed: 1361962422
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"PhonesDisplay" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 4
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 19.738228973815254
+- 17.89093857580782
+attrs: {}

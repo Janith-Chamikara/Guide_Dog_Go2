@@ -1,0 +1,104 @@
+world: h042_walk_up
+index: 42
+family: floor15
+kind: walk_up
+expect: greet
+seed: 1947827248
+duration: 115.0
+t_go: 40.0
+station:
+- -7.362
+- 7.142
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.9014
+  - 6.0696
+  - 2.7677
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.604
+  stop:
+  - -9.203
+  - 5.947
+  stop_dist: 2.2
+  stop_bearing_deg: 33.0
+  t_arrive: 52.48
+  t_leave: 90.36
+  speed: 1.26
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.515
+  speed: 1.35
+- name: background_02
+  role: background
+  height: 1.769
+  speed: 1.0
+person_like:
+- - -6.087
+  - 3.867
+- - -7.237
+  - -11.233
+- - -5.337
+  - -2.283
+- - -3.587
+  - -0.533
+- - -33.687
+  - 0.567
+- - -8.237
+  - -10.433
+- - -5.137
+  - 1.917
+- - -10.237
+  - 4.317
+- - -16.737
+  - 7.367
+counts:
+  people: 3
+  roles:
+    visitor: 1
+    background: 2
+  objects: 16
+  unmapped_objects: 14
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

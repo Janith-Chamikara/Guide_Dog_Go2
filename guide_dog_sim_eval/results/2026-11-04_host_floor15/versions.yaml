@@ -1,0 +1,25 @@
+name: Host mission on floor_15 (closed loop)
+exported: 2026-11-04 02:01
+host:
+  package: guide_dog_host
+  commit: 670295e
+  nav2_params: config/host_nav2.yaml
+tracker:
+  package: guide_dog_tracking
+  commit: 670295e
+sim_eval_commit: f870424 + uncommitted changes
+regenerate_trials: ros2 run guide_dog_sim_eval gen_host_trials --out TRIALS --count
+  105 --seed 2029 --fuel
+software:
+  ros_distro: jazzy
+  gz_sim: Gazebo Sim, version 8.15.0
+  rmw: rmw_fastrtps_cpp (default)
+machine:
+  cpu: Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz
+  gpu: Intel Corporation CometLake-U GT2 [UHD Graphics] (rev 02)
+  os: Ubuntu 24.04.5 LTS
+trials: 105
+extra:
+  deadband_0.45: 7
+not_included: recorded CSVs (robot, tracks, detections, events), logs, world files;
+  previews of successes

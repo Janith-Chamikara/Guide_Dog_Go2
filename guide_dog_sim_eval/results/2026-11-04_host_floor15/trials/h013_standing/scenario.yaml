@@ -1,0 +1,90 @@
+world: h013_standing
+index: 13
+family: floor15
+kind: standing
+expect: none
+seed: 143213887
+duration: 115.0
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.6733
+  - 11.9765
+  - -2.7291
+people:
+- name: stander_01
+  role: stander
+  height: 1.809
+  spot:
+  - -8.02
+  - 14.776
+  dist: 3.28
+person_like:
+- - -18.287
+  - 11.517
+- - -11.137
+  - -11.683
+- - -9.087
+  - -10.383
+- - -17.937
+  - 5.717
+- - -5.637
+  - -2.533
+- - -6.687
+  - 2.217
+- - -27.787
+  - 4.667
+- - -26.187
+  - 1.567
+- - -29.387
+  - 3.517
+- - -15.487
+  - 7.667
+- - -14.737
+  - -10.633
+- - -23.437
+  - 6.717
+counts:
+  people: 1
+  roles:
+    stander: 1
+  objects: 19
+  unmapped_objects: 17
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"FIRST 2015 trash can" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 4
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

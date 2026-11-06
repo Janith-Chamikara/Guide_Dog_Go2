@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Copy the small, pushable part of a host mission trial set into the repository.
+
+  ros2 run guide_dog_sim_eval export_host_results --results ~/sim_eval/host_results \\
+      --trials ~/sim_eval/host_trials --dest src/guide_dog_sim_eval/results/2026-11-04_host_floor15 \\
+      --host-commit 670295e --tracker-commit 670295e [--extra deadband_0.45=~/sim_eval/host_results_deadband]
+
+Copies the summary (host_report's tables), each trial's outcome.yaml /
+run.yaml / status.yaml and scenario.yaml, the preview.png of each trial that
+was not a success, the trials' index.yaml and stations.yaml, and each --extra
+set's summary and outcomes; writes versions.yaml (host mission and tracker
+commits, software, machine, how to regenerate). Leaves out the recorded CSVs
+(robot, tracks, detections, events), the logs and the world files
+(regenerated from the seed with gen_host_trials).
+"""
+
+import argparse
+import glob
+import os
+import platform
+import shutil
+import subprocess
+import time
+
+import yaml
+
+
+def _cmd(args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        return ''
+
+
+def _home(p):
+    home = os.path.expanduser('~')
+    return '~' + p[len(home):] if isinstance(p, str) and p.startswith(home + os.sep) else p
+
+
+def _copy_trials(results, trials, dest, previews=True):
+    n = 0
+    for st_path in sorted(glob.glob(os.path.join(results, 'h*', 'status.yaml'))):
+        src = os.path.dirname(st_path)
+        name = os.path.basename(src)
+        out = os.path.join(dest, name)
+        os.makedirs(out, exist_ok=True)
+        for f in ('outcome.yaml', 'run.yaml'):
+            if os.path.exists(os.path.join(src, f)):
+                shutil.copy2(os.path.join(src, f), out)
+        with open(st_path) as fi:
+            status = yaml.safe_load(fi) or {}
+        if status.get('trial_dir'):  # absolute paths on the machine that ran it
+            status['trial_dir'] = os.path.basename(os.path.normpath(status['trial_dir']))
+        for k in ('host_build', 'tracker_build'):
+            status[k] = _home(status.get(k))
+        with open(os.path.join(out, 'status.yaml'), 'w') as fo:
+            yaml.safe_dump(status, fo, sort_keys=False)
+        if trials:
+            shutil.copy2(os.path.join(trials, name, 'scenario.yaml'), out)
+            outcome = {}
+            if os.path.exists(os.path.join(src, 'outcome.yaml')):
+                with open(os.path.join(src, 'outcome.yaml')) as fi:
+                    outcome = yaml.safe_load(fi) or {}
+            if previews and outcome.get('result') != 'success' and \
+                    os.path.exists(os.path.join(trials, name, 'preview.png')):
+                shutil.copy2(os.path.join(trials, name, 'preview.png'), out)
+        n += 1
+    return n
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--results', required=True)
+    ap.add_argument('--trials', required=True)
+    ap.add_argument('--dest', required=True)
+    ap.add_argument('--host-commit', required=True, help='guide_dog_host commit the trials ran')
+    ap.add_argument('--tracker-commit', required=True, help='guide_dog_tracking commit the trials ran')
+    ap.add_argument('--name', default='Host mission on floor_15 (closed loop)')
+    ap.add_argument('--extra', action='append', default=[],
+                    help='LABEL=RESULTS: another run of some of the same trials (e.g. a sensitivity run)')
+    a = ap.parse_args()
+    results, trials = (os.path.abspath(os.path.expanduser(p)) for p in (a.results, a.trials))
+    dest = os.path.abspath(a.dest)
+    os.makedirs(dest, exist_ok=True)
+
+    shutil.copytree(os.path.join(results, '_summary'), os.path.join(dest, 'summary'), dirs_exist_ok=True)
+    n = _copy_trials(results, trials, os.path.join(dest, 'trials'))
+    for f in ('index.yaml', 'stations.yaml'):
+        if os.path.exists(os.path.join(trials, f)):
+            shutil.copy2(os.path.join(trials, f), os.path.join(dest, 'trials'))
+    extra = {}
+    for e in a.extra:
+        label, path = e.split('=', 1)
+        path = os.path.abspath(os.path.expanduser(path))
+        shutil.copytree(os.path.join(path, '_summary'), os.path.join(dest, label, 'summary'), dirs_exist_ok=True)
+        extra[label] = _copy_trials(path, None, os.path.join(dest, label))
+    with open(os.path.join(trials, 'index.yaml')) as f:
+        index = yaml.safe_load(f) or {}
+
+    sim_eval = None
+    for where in (os.path.dirname(os.path.realpath(__file__)), dest):
+        top = _cmd(['git', '-C', where, 'rev-parse', '--show-toplevel'])
+        if not top:
+            continue
+        pkg = os.path.join(top, 'guide_dog_sim_eval')
+        pkg = pkg if os.path.isdir(pkg) else top
+        head = _cmd(['git', '-C', pkg, 'rev-parse', '--short', 'HEAD'])
+        dirty = _cmd(['git', '-C', pkg, 'status', '--porcelain', '--', '.'])
+        sim_eval = f'{head} + uncommitted changes' if head and dirty else (head or None)
+        break
+    gz = _cmd(['gz', 'sim', '--version'])
+    versions = dict(
+        name=a.name, exported=time.strftime('%Y-%m-%d %H:%M'),
+        host=dict(package='guide_dog_host', commit=a.host_commit, nav2_params='config/host_nav2.yaml'),
+        tracker=dict(package='guide_dog_tracking', commit=a.tracker_commit),
+        sim_eval_commit=sim_eval,
+        regenerate_trials=(f'ros2 run guide_dog_sim_eval gen_host_trials --out TRIALS --count {index.get("count", "?")} '
+                           f'--seed {index.get("seed", "?")}' + (' --fuel' if index.get('fuel') else '')),
+        software=dict(ros_distro=os.environ.get('ROS_DISTRO'), gz_sim=gz.splitlines()[0] if gz else None,
+                      rmw=os.environ.get('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp (default)')),
+        machine=dict(cpu=_cmd(['sh', '-c', "lscpu | sed -n 's/^Model name: *//p'"]) or platform.processor(),
+                     gpu=_cmd(['sh', '-c', "lspci | grep -iE 'vga|3d' | cut -d: -f3"]) or None,
+                     os=_cmd(['sh', '-c', '. /etc/os-release && echo $PRETTY_NAME'])),
+        trials=n, **(dict(extra=extra) if extra else {}),
+        not_included='recorded CSVs (robot, tracks, detections, events), logs, world files; previews of successes',
+    )
+    with open(os.path.join(dest, 'versions.yaml'), 'w') as f:
+        yaml.safe_dump(versions, f, sort_keys=False)
+    size = _cmd(['du', '-sh', '--apparent-size', dest]).split('\t')[0]
+    print(f'Exported {n} trials to {dest} ({size})')
+
+
+if __name__ == '__main__':
+    main()

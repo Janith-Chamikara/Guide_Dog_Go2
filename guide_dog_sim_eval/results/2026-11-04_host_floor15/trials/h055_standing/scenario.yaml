@@ -1,0 +1,80 @@
+world: h055_standing
+index: 55
+family: floor15
+kind: standing
+expect: none
+seed: 55250516
+duration: 115.0
+t_go: 40.0
+station:
+- -4.062
+- 13.742
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -5.0757
+  - 13.6349
+  - -0.0939
+people:
+- name: stander_01
+  role: stander
+  height: 1.601
+  spot:
+  - -7.04
+  - 14.852
+  dist: 3.18
+- name: background_01
+  role: background
+  height: 1.623
+  speed: 0.86
+person_like:
+- - -6.187
+  - 13.567
+- - -5.987
+  - 7.817
+- - -29.637
+  - 5.517
+- - -15.437
+  - 5.817
+counts:
+  people: 2
+  roles:
+    stander: 1
+    background: 1
+  objects: 12
+  unmapped_objects: 10
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 6
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

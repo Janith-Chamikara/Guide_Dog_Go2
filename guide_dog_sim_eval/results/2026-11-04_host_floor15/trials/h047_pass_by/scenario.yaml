@@ -1,0 +1,102 @@
+world: h047_pass_by
+index: 47
+family: floor15
+kind: pass_by
+expect: none
+seed: 543863159
+duration: 115.0
+t_go: 40.0
+station:
+- -2.462
+- -1.158
+- 2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -1.2654
+  - -2.0474
+  - 1.9917
+people:
+- name: passer_01
+  role: passer
+  height: 1.628
+  closest: 2.26
+  t_start: 46.57
+  speed: 1.44
+- name: passer_02
+  role: passer
+  height: 1.688
+  closest: 2.88
+  t_start: 65.2
+  speed: 1.17
+- name: passer_03
+  role: passer
+  height: 1.592
+  closest: 2.65
+  t_start: 60.26
+  speed: 1.02
+person_like:
+- - -5.137
+  - 4.567
+- - 0.113
+  - 2.517
+- - -19.287
+  - 6.567
+- - -6.237
+  - -16.233
+- - -5.537
+  - -13.233
+- - -24.887
+  - 4.767
+- - -12.087
+  - -12.233
+- - -13.787
+  - 4.217
+- - -9.387
+  - 7.517
+- - -0.187
+  - -16.833
+- - -9.537
+  - -16.133
+- - -25.637
+  - 2.667
+- - -14.187
+  - 5.817
+counts:
+  people: 3
+  roles:
+    passer: 3
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 6
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

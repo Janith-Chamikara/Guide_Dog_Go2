@@ -1,0 +1,45 @@
+world: h068_pass_by
+kind: pass_by
+expect: none
+result: false_greet
+summary: false_greet, greeted passer_01 after ? s, 1 engagements (0 on nobody)
+station:
+- -6.262
+- -2.458
+- 1.5708
+t_start: 2.5
+t_watch: 5.4
+greeting:
+  t: 96.18
+  text: Hello! Please follow me, I will take you to the fridge. Stay close behind
+    me.
+  person: passer_01
+  role: passer
+  then:
+    distance_m: 10.78
+    speed: 0.98
+    moving: away
+engagements:
+- t: 80.5
+  track: 93
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - IDENTIFY
+  - ORIENT
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: passer_01
+  role: passer
+reasons: []
+detail:
+  name: no name, not enrolled
+robot:
+  walked_m: 0.91
+  nearest_person_m: 0.04
+  collisions: 0
+rtf: 0.635
+timing_ok: true

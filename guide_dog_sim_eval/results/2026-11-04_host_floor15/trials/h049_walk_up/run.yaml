@@ -1,0 +1,44 @@
+world: h049_walk_up
+sim_time: 61.8
+wall_time_s: 92.7
+rtf: 0.666
+started: true
+tracks_msgs: 614
+detections: 45
+collisions: 0
+robot_model:
+  dead_time: 0.2
+  v_max: 0.5
+  vy_max: 0.15
+  w_max: 1.0
+  v_up: 0.6
+  v_down: 1.0
+  w_up: 0.6
+  w_down: 2.0
+  w_min_spot: 0.0
+  cmd_timeout: 0.5
+  radius: 0.25
+  dt: 0.02
+  imu_yaw_noise_deg: 0.2
+camera:
+  rate_hz: 6.0
+  latency_s: 0.25
+  half_fov_deg: 35.0
+  camera_x: 0.3
+  min_range: 0.4
+  max_range: 8.0
+  p_detect_near: 0.97
+  p_detect_far: 0.5
+  near_range: 4.0
+  person_threshold: 0.5
+  face_min_range: 0.8
+  face_max_range: 3.2
+  face_max_angle_deg: 60.0
+  p_face: 0.9
+  p_recognize: 0.85
+  p_wrong_name: 0.005
+  max_candidates: 2
+  hold_sec: 2.0
+  false_person_rate: 0.02
+  false_person_range: 5.0
+  person_width: 0.45

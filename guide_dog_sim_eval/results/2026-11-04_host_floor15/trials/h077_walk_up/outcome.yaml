@@ -1,0 +1,44 @@
+world: h077_walk_up
+kind: walk_up
+expect: greet
+result: wrong_person
+summary: wrong_person, greeted background_01 after -24.89 s, 1 engagements (0 on nobody)
+station:
+- -2.462
+- -1.158
+- 2.8798
+t_start: 4.5
+t_watch: 8.2
+greeting:
+  t: 30.96
+  text: Hello! Please follow me, I will take you to the fridge. Stay close behind
+    me.
+  person: background_01
+  role: background
+  then:
+    distance_m: 7.76
+    speed: 0.82
+    moving: away
+engagements:
+- t: 15.3
+  track: 9
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - IDENTIFY
+  - GREET
+  - GUIDE
+  ended: null
+  person: background_01
+  role: background
+reasons: []
+detail:
+  visitor_arrived: 55.85
+  time_to_greet_s: -24.89
+  name: no name, not enrolled
+robot:
+  walked_m: 1.83
+  nearest_person_m: 0.18
+  collisions: 0
+rtf: 0.677
+timing_ok: true

@@ -1,0 +1,115 @@
+world: h102_two_visitors
+index: 102
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 955939373
+duration: 133.93
+t_go: 40.0
+station:
+- -10.462
+- -13.858
+- 1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -9.5957
+  - -14.8207
+  - -0.1804
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.761
+  stop:
+  - -11.911
+  - -12.493
+  stop_dist: 1.99
+  stop_bearing_deg: 31.7
+  t_arrive: 53.46
+  t_leave: 97.22
+  speed: 1.28
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: visitor_02
+  role: visitor
+  height: 1.732
+  stop:
+  - -9.35
+  - -11.247
+  stop_dist: 2.84
+  stop_bearing_deg: -38.1
+  t_arrive: 67.66
+  t_leave: 118.93
+  speed: 0.94
+  order: 2
+  enrolled: false
+  face_name: ''
+person_like:
+- - -23.337
+  - 7.017
+- - -1.587
+  - 3.217
+- - -10.087
+  - 12.367
+- - -3.837
+  - 14.367
+- - -13.387
+  - -11.833
+- - -5.987
+  - 13.817
+- - -13.387
+  - 8.017
+- - -3.787
+  - 9.717
+- - -4.737
+  - -11.833
+- - -15.937
+  - 10.517
+- - -9.537
+  - -15.783
+- - -3.687
+  - 0.317
+- - -5.187
+  - -10.983
+counts:
+  people: 2
+  roles:
+    visitor: 2
+  objects: 20
+  unmapped_objects: 18
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlack" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 9
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

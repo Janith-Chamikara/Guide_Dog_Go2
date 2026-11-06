@@ -1,0 +1,73 @@
+world: h069_standing
+index: 69
+family: floor15
+kind: standing
+expect: none
+seed: 1681853415
+duration: 115.0
+t_go: 40.0
+station:
+- -7.162
+- 16.442
+- -1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.9716
+  - 16.3258
+  - -0.2366
+people:
+- name: stander_01
+  role: stander
+  height: 1.732
+  spot:
+  - -6.031
+  - 15.158
+  dist: 1.71
+person_like:
+- - -4.037
+  - -15.233
+- - -15.837
+  - -8.183
+- - -3.537
+  - -16.233
+- - -11.537
+  - 8.217
+counts:
+  people: 1
+  roles:
+    stander: 1
+  objects: 12
+  unmapped_objects: 10
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+style:
+  fuel_models: 3
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

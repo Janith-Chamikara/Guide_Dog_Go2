@@ -1,0 +1,89 @@
+world: w62_lab
+index: 62
+family: lab
+seed: 1691463730
+duration: 120.0
+factors:
+  robot_mode: guide
+  density: medium
+  loc_error: none
+  map_change: some
+robot:
+  mode: guide
+  speed: 0.284
+  pitch_bias_deg: 3.31
+  start:
+  - 7.05
+  - 8.45
+  - 0.5943
+people:
+- name: person_01
+  role: stander
+  group: -1
+  height: 1.721
+  max_speed: 0.31
+- name: person_02
+  role: follower
+  group: -1
+  height: 1.652
+  max_speed: 0.28
+- name: person_03
+  role: walker
+  group: -1
+  height: 1.705
+  max_speed: 1.38
+- name: person_04
+  role: walker
+  group: -1
+  height: 1.62
+  max_speed: 1.15
+- name: person_05
+  role: crosser
+  group: -1
+  height: 1.707
+  max_speed: 1.19
+counts:
+  people: 5
+  roles:
+    stander: 1
+    follower: 1
+    walker: 2
+    crosser: 1
+  objects: 24
+  unmapped_objects: 9
+  person_like_distractors: 0
+  moved_furniture: 0
+  walkable_area_m2: 120.2
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 30 viewpoints)
+localization_error:
+  std_xy: 0.0
+  std_yaw_deg: 0.0
+  time_constant_s: 8.0
+  seed: 1691463731
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTable" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 1
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 15.186488001782193
+- 13.432304163311823
+attrs: {}

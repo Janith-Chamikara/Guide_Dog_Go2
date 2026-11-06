@@ -1,0 +1,12 @@
+# Built from house.sdf by build_world_map (2026-11-05): simulated LiDAR, 51 viewpoints,
+# points 0.15-1.5 m above the floor
+image: house.pgm
+mode: trinary
+resolution: 0.05
+origin:
+- -3.6
+- -4.7
+- 0.0
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

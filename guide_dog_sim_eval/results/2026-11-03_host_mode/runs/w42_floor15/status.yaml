@@ -1,0 +1,12 @@
+world: w42_floor15
+world_dir: w42_floor15
+configs:
+- full
+- host_mode
+domain: 20
+ok: true
+tracker_builds:
+  host_mode: ~/guide-dog-go2_ws/sim_eval/trackers/host_mode_670295e/install/guide_dog_tracking
+wall_time_s: 180.7
+rtf: 0.703
+clouds: 1199

@@ -1,0 +1,80 @@
+world: h049_walk_up
+index: 49
+family: floor15
+kind: walk_up
+expect: greet
+seed: 451319789
+duration: 115.0
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.4382
+  - 12.1221
+  - -1.8252
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.761
+  stop:
+  - -7.616
+  - 13.579
+  stop_dist: 2.04
+  stop_bearing_deg: 19.3
+  t_arrive: 49.92
+  t_leave: 92.44
+  speed: 1.19
+  order: 1
+  enrolled: false
+  face_name: ''
+person_like:
+- - -23.937
+  - 7.217
+- - -5.337
+  - 2.467
+- - -17.137
+  - 11.317
+counts:
+  people: 1
+  roles:
+    visitor: 1
+  objects: 12
+  unmapped_objects: 10
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"ScrubsTrolley" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SurgicalTrolley" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 6
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

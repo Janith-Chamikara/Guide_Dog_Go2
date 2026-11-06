@@ -1,0 +1,95 @@
+world: h034_standing
+index: 34
+family: floor15
+kind: standing
+expect: none
+seed: 726935244
+duration: 115.0
+t_go: 40.0
+station:
+- -7.2759
+- 2.9321
+- 0.0
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -6.0209
+  - 2.3153
+  - 0.1808
+people:
+- name: stander_01
+  role: stander
+  height: 1.739
+  spot:
+  - -6.142
+  - 0.713
+  dist: 2.49
+- name: stander_02
+  role: stander
+  height: 1.645
+  spot:
+  - -6.877
+  - 1.03
+person_like:
+- - -10.737
+  - 14.667
+- - -6.087
+  - 14.467
+- - -9.587
+  - 2.117
+- - -5.987
+  - -16.033
+- - -12.887
+  - -11.883
+- - -26.087
+  - -2.083
+- - -10.087
+  - -14.883
+- - -14.887
+  - 7.967
+- - -4.287
+  - -9.583
+- - -12.987
+  - -6.583
+- - -15.687
+  - 12.317
+counts:
+  people: 2
+  roles:
+    stander: 2
+  objects: 18
+  unmapped_objects: 16
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 4
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

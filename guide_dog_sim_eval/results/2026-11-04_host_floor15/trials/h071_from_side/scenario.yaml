@@ -1,0 +1,95 @@
+world: h071_from_side
+index: 71
+family: floor15
+kind: from_side
+expect: greet
+seed: 1735677284
+duration: 117.23
+t_go: 40.0
+station:
+- -2.462
+- -1.158
+- 2.8798
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -3.7242
+  - -0.975
+  - -0.0922
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.843
+  stop:
+  - -0.579
+  - -2.009
+  stop_dist: 2.07
+  stop_bearing_deg: 170.7
+  t_arrive: 51.63
+  t_leave: 102.23
+  speed: 1.19
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.664
+  speed: 1.16
+person_like:
+- - -5.387
+  - 9.767
+- - -10.187
+  - -10.733
+- - -26.237
+  - -2.283
+- - -29.187
+  - 4.767
+- - -6.287
+  - 2.717
+- - -26.187
+  - 0.467
+- - -3.387
+  - 0.117
+- - -10.037
+  - -6.383
+- - -29.137
+  - 1.667
+counts:
+  people: 2
+  roles:
+    visitor: 1
+    background: 1
+  objects: 15
+  unmapped_objects: 13
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 3
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

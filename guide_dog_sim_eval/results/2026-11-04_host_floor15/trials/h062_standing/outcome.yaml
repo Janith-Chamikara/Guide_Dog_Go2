@@ -1,0 +1,46 @@
+world: h062_standing
+kind: standing
+expect: none
+result: success
+summary: success, 2 engagements (0 on nobody)
+station:
+- -6.262
+- -2.458
+- 1.5708
+t_start: 3.0
+t_watch: 5.2
+greeting: null
+engagements:
+- t: 12.24
+  track: 11
+  rule: is coming towards me
+  states:
+  - ALIGN
+  - ORIENT
+  - APPROACH
+  - RETURN
+  ended: APPROACH LEFT
+  person: background_01
+  role: background
+- t: 86.58
+  track: 142
+  rule: is coming towards me
+  states:
+  - APPROACH
+  - ALIGN
+  - IDENTIFY
+  - ORIENT
+  - APPROACH
+  - RETURN
+  ended: APPROACH LEFT
+  person: background_01
+  role: background
+reasons:
+- 'APPROACH: track 11 is walking away, not following.'
+detail: {}
+robot:
+  walked_m: 4.89
+  nearest_person_m: 0.21
+  collisions: 0
+rtf: 0.663
+timing_ok: true

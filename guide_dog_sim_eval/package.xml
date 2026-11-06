@@ -19,6 +19,8 @@
   <depend>gz_plugin_vendor</depend>
 
   <exec_depend>rclpy</exec_depend>
+  <exec_depend>unitree_go2_description</exec_depend>
+  <exec_depend>xacro</exec_depend>
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>builtin_interfaces</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>

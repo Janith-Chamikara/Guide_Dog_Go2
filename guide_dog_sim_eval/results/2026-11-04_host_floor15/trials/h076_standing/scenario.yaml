@@ -1,0 +1,89 @@
+world: h076_standing
+index: 76
+family: floor15
+kind: standing
+expect: none
+seed: 947479375
+duration: 115.0
+t_go: 40.0
+station:
+- -7.362
+- 7.142
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -7.7696
+  - 6.2564
+  - -2.2921
+people:
+- name: stander_01
+  role: stander
+  height: 1.758
+  spot:
+  - -9.159
+  - 5.658
+  dist: 2.33
+person_like:
+- - -24.387
+  - 6.767
+- - -26.787
+  - -3.183
+- - -6.337
+  - 14.717
+- - -3.587
+  - -10.283
+- - -6.487
+  - 9.617
+- - -9.087
+  - 15.017
+- - -10.537
+  - 13.467
+- - -28.037
+  - 1.367
+- - -9.737
+  - -17.283
+- - -11.837
+  - -10.733
+- - -12.937
+  - 7.117
+counts:
+  people: 1
+  roles:
+    stander: 1
+  objects: 19
+  unmapped_objects: 17
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Pallet_Jack" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 7
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

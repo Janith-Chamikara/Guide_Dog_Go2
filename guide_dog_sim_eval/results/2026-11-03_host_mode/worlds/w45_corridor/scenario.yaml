@@ -1,0 +1,109 @@
+world: w45_corridor
+index: 45
+family: corridor
+seed: 204525560
+duration: 120.0
+factors:
+  robot_mode: rotate
+  density: low
+  loc_error: low
+  map_change: none
+robot:
+  mode: rotate
+  speed: 0.0
+  pitch_bias_deg: 0.78
+  start:
+  - 24.95
+  - 13.05
+  - -2.638
+people:
+- name: person_01
+  role: seated
+  group: -1
+  height: 1.882
+  max_speed: 0.0
+- name: person_02
+  role: seated
+  group: -1
+  height: 1.656
+  max_speed: 0.0
+- name: person_03
+  role: crosser
+  group: -1
+  height: 1.754
+  max_speed: 1.06
+- name: person_04
+  role: stop_go
+  group: -1
+  height: 1.684
+  max_speed: 1.38
+- name: person_05
+  role: walker
+  group: -1
+  height: 1.704
+  max_speed: 1.54
+- name: person_06
+  role: stop_go
+  group: -1
+  height: 1.595
+  max_speed: 1.44
+counts:
+  people: 6
+  roles:
+    seated: 2
+    crosser: 1
+    stop_go: 2
+    walker: 1
+  objects: 62
+  unmapped_objects: 17
+  person_like_distractors: 7
+  moved_furniture: 0
+  walkable_area_m2: 306.0
+map:
+  file: map.yaml
+  source: built with the simulated LiDAR (build_map, 68 viewpoints)
+localization_error:
+  std_xy: 0.05
+  std_yaw_deg: 1.0
+  time_constant_s: 8.0
+  seed: 204525561
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"Bookshelf" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"HeadphonesRack1" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Picking_Shelves" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SmallCubicle" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Sofa" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"SquareShelf" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Table" by Nate Koenig (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"WoodenChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Cafe table" by Nate Koenig (Gazebo Fuel, spotlightss), CC0 1.0'
+style:
+  fuel_models: 23
+  map_mode: lidar
+resource_paths: []
+map_bounds:
+- -1.0
+- -1.0
+- 32.019611292394494
+- 15.740550270689198
+attrs:
+  corridor_y: (6.236923378481685, 8.503626892207514)

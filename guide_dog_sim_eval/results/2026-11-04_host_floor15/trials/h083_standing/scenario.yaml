@@ -1,0 +1,98 @@
+world: h083_standing
+index: 83
+family: floor15
+kind: standing
+expect: none
+seed: 1888092744
+duration: 115.0
+t_go: 40.0
+station:
+- -7.462
+- 11.542
+- 1.309
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -6.8466
+  - 12.8368
+  - 0.5186
+people:
+- name: stander_01
+  role: stander
+  height: 1.66
+  spot:
+  - -8.615
+  - 14.173
+  dist: 2.87
+person_like:
+- - -2.187
+  - 7.567
+- - -7.187
+  - 14.517
+- - -27.637
+  - 5.317
+- - -25.237
+  - 4.817
+- - 0.263
+  - -5.833
+- - -27.287
+  - 3.967
+- - -5.487
+  - -2.933
+- - -12.737
+  - 15.717
+- - -19.637
+  - 5.217
+- - -14.787
+  - 7.267
+- - -4.937
+  - 3.067
+- - -27.987
+  - -1.333
+- - -3.537
+  - 1.367
+counts:
+  people: 1
+  roles:
+    stander: 1
+  objects: 24
+  unmapped_objects: 22
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"DeskChair" by Cole Biesemeyer, Louise Poubel (Gazebo Fuel, OpenRobotics), CC BY
+  4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 12
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,99 @@
+world: h096_pass_by
+index: 96
+family: floor15
+kind: pass_by
+expect: none
+seed: 1548131095
+duration: 115.0
+t_go: 40.0
+station:
+- -10.462
+- -13.858
+- 1.8326
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -10.6244
+  - -14.633
+  - -0.4632
+people:
+- name: passer_01
+  role: passer
+  height: 1.675
+  closest: 2.81
+  t_start: 74.56
+  speed: 1.25
+- name: passer_02
+  role: passer
+  height: 1.711
+  closest: 2.68
+  t_start: 66.41
+  speed: 1.48
+person_like:
+- - -27.887
+  - 2.667
+- - -14.337
+  - 3.917
+- - -8.187
+  - 6.267
+- - -6.437
+  - 7.317
+- - -11.237
+  - 15.617
+- - -3.687
+  - -10.483
+- - -7.137
+  - 1.567
+- - -18.037
+  - -11.833
+- - -7.237
+  - 16.667
+- - -9.337
+  - 8.167
+- - 0.063
+  - -0.833
+- - -10.187
+  - 9.517
+counts:
+  people: 2
+  roles:
+    passer: 2
+  objects: 19
+  unmapped_objects: 17
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"OfficeChairBlue" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 8
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

@@ -1,0 +1,118 @@
+world: h088_two_visitors
+index: 88
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 963286279
+duration: 135.32
+t_go: 40.0
+station:
+- -7.362
+- 7.142
+- 3.1416
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -8.5608
+  - 6.731
+  - 0.0529
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.872
+  stop:
+  - -8.993
+  - 7.016
+  stop_dist: 1.64
+  stop_bearing_deg: 4.4
+  t_arrive: 49.97
+  t_leave: 92.82
+  speed: 1.38
+  order: 1
+  enrolled: true
+  face_name: Guest0881
+- name: visitor_02
+  role: visitor
+  height: 1.65
+  stop:
+  - -10.688
+  - 5.244
+  stop_dist: 3.83
+  stop_bearing_deg: 29.7
+  t_arrive: 59.58
+  t_leave: 120.32
+  speed: 1.05
+  order: 2
+  enrolled: false
+  face_name: ''
+person_like:
+- - -4.087
+  - 9.917
+- - -4.687
+  - -10.433
+- - -26.887
+  - -1.733
+- - -2.287
+  - -11.383
+- - -14.637
+  - -11.483
+- - -6.787
+  - -15.633
+- - -28.087
+  - -2.233
+- - -11.037
+  - 8.667
+- - -2.787
+  - 10.717
+- - -18.337
+  - -12.083
+- - -18.037
+  - -13.283
+- - -12.137
+  - 7.017
+- - -11.487
+  - 5.917
+- - -3.037
+  - -0.983
+counts:
+  people: 2
+  roles:
+    visitor: 2
+  objects: 23
+  unmapped_objects: 21
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BPCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Office Chair" by Cole Biesemeyer and zhixson (Gazebo Fuel, OpenRobotics), CC BY
+  4.0; original geometry by zhixson (https://sketchfab.com/3d-models/red-pleather-rolling-office-chair-d36c84dc98284e93b6719cc67ea01514),
+  CC BY 4.0'
+- '"TrolleyBox1" by Roselle (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"foldable_chair" by Rumman Waqar (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 6
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942

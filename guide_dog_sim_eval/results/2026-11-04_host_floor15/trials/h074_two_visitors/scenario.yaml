@@ -1,0 +1,120 @@
+world: h074_two_visitors
+index: 74
+family: floor15
+kind: two_visitors
+expect: greet_first
+seed: 213340057
+duration: 135.17000000000002
+t_go: 40.0
+station:
+- -6.262
+- -2.458
+- 1.5708
+destination:
+- -11.7447
+- 4.3028
+- 0.0
+robot:
+  mode: driven
+  start:
+  - -6.1163
+  - -3.4713
+  - -2.9169
+people:
+- name: visitor_01
+  role: visitor
+  height: 1.714
+  stop:
+  - -6.688
+  - -1.037
+  stop_dist: 1.48
+  stop_bearing_deg: 16.7
+  t_arrive: 53.89
+  t_leave: 92.7
+  speed: 1.3
+  order: 1
+  enrolled: false
+  face_name: ''
+- name: visitor_02
+  role: visitor
+  height: 1.735
+  stop:
+  - -4.624
+  - 0.288
+  stop_dist: 3.2
+  stop_bearing_deg: -30.8
+  t_arrive: 67.66
+  t_leave: 120.17
+  speed: 1.12
+  order: 2
+  enrolled: false
+  face_name: ''
+- name: background_01
+  role: background
+  height: 1.731
+  speed: 1.16
+person_like:
+- - -0.687
+  - -8.533
+- - -12.287
+  - 15.017
+- - -0.687
+  - 8.217
+- - -0.987
+  - -2.583
+- - -11.537
+  - 7.567
+- - -5.087
+  - -16.033
+- - -11.687
+  - -7.783
+- - -7.737
+  - -12.783
+- - -28.587
+  - 0.367
+- - -9.237
+  - -10.383
+- - -10.737
+  - -13.033
+counts:
+  people: 3
+  roles:
+    visitor: 2
+    background: 1
+  objects: 22
+  unmapped_objects: 20
+map:
+  file: map.yaml
+  source: floor_15.yaml
+lidar:
+  model: Hesai XT16-like gpu_lidar
+  samples: 1800
+  rings: 16
+  vertical_fov_deg: 30.0
+  rate_hz: 10.0
+  noise_std_m: 0.02
+  frame: hesai_lidar
+  base_to_lidar:
+  - 0.2
+  - 0.0
+  - 0.12
+  base_height: 0.3
+licenses:
+- '"BedsideTableCart" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC0 1.0'
+- '"Chair" by Cole Biesemeyer (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"Dining Chair" by Cole Biesemeyer and L_Krajewski (Gazebo Fuel, OpenRobotics),
+  CC BY 4.0; original geometry by L_Krajewski (https://sketchfab.com/3d-models/acorn-low-poly-armchair-078c4e8f591d4b8c95214bd282fd279a),
+  CC BY 4.0'
+- '"InstrumentCart1" by OpenRobotics (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"LitterBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"MopCart1" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"TrashBin" by Roselle Carmen (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+- '"VisitorChair" by Wan Yi Seow (Gazebo Fuel, OpenRobotics), CC BY 4.0'
+style:
+  fuel_models: 11
+resource_paths: []
+map_bounds:
+- -48.812000000000005
+- -34.508
+- 20.087999999999994
+- 25.942
