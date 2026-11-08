@@ -15,8 +15,9 @@
   <exec_depend>launch_ros</exec_depend>
   <!-- fetch_world_assets -->
   <exec_depend>git</exec_depend>
-  <!-- build_world_map only -->
-  <exec_depend>guide_dog_sim_eval</exec_depend>
+  <!-- build_world_map only (a tool for making maps) also needs guide_dog_sim_eval built in the
+       workspace. It is not declared: guide_dog_sim_eval depends on guide_dog_tracking, which depends
+       on guide_dog_bringup, which uses these worlds (a dependency loop). -->
   <exec_depend>python3-pil</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
 

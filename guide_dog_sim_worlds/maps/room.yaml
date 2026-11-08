@@ -1,3 +1,4 @@
+# The 20 x 20 m arena of worlds/room.world (the image arena_map.pgm is shared by both room worlds)
 image: arena_map.pgm
 mode: trinary
 resolution: 0.050

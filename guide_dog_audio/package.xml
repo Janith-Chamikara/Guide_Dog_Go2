@@ -3,12 +3,15 @@
 <package format="3">
   <name>guide_dog_audio</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>tts_node: /speak and /announce spoken with Google TTS (gTTS) on this computer's speakers</description>
   <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
   <depend>guide_dog_interfaces</depend>
+  <depend>std_msgs</depend>
+  <!-- gTTS goes in the workspace venv (see the README); playback uses pw-play
+       (PipeWire, part of Ubuntu 24.04) -->
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

@@ -12,6 +12,7 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>unitree_go2_slam</exec_depend>
+  <exec_depend>guide_dog_sim_worlds</exec_depend>
   <exec_depend>guide_dog_perception</exec_depend>
   <exec_depend>guide_dog_audio</exec_depend>
   <exec_depend>guide_dog_mission</exec_depend>

@@ -1,12 +1,13 @@
 # Built from hospital.sdf by build_world_map (2026-11-04): simulated LiDAR, 97 viewpoints,
 # points 0.15-1.5 m above the floor
+# Moved with its building: the old point (-2.7, 2.9) is the origin, turned 0 deg (tools/move_map.py)
 image: hospital.pgm
 mode: trinary
 resolution: 0.05
 origin:
-- -39.2
-- -13.3
+- -36.5
+- -16.2
 - 0.0
 negate: 0
 occupied_thresh: 0.65
-free_thresh: 0.25
+free_thresh: 0.196

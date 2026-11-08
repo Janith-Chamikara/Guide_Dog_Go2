@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""mission_report: writes <eval_dir>/report/ from the evaluated runs: runs.csv (every run's
+metrics), summary.md (per world: runs arrived, outcomes and medians), paths.png (the robot's
+paths in each world, coloured by FSM state) and phase_times.png (median time in each state).
+
+  ros2 run guide_dog_mission_eval mission_report <eval_dir> [--config mission.yaml] [--reevaluate]
+
+--reevaluate recomputes every run's metrics and figures first (after changing the metrics).
+"""
+import argparse
+import glob
+import os
+
+from guide_dog_mission_eval.config import load_config
+from guide_dog_mission_eval.evaluate import evaluate_run, report
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('eval_dir')
+    ap.add_argument('--config')
+    ap.add_argument('--reevaluate', action='store_true')
+    a = ap.parse_args()
+    cfg = load_config(a.config)
+    if a.reevaluate:
+        for d in sorted(glob.glob(os.path.join(a.eval_dir, '*', 'run_*'))):
+            if os.path.exists(os.path.join(d, 'meta.yaml')):
+                evaluate_run(d, cfg)
+    print('report:', report(a.eval_dir, cfg))
+
+
+if __name__ == '__main__':
+    main()

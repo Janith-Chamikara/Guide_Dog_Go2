@@ -1,0 +1,11 @@
+world: hospital
+run: 3
+world_file: /home/janithc/guide-dog-go2_ws/install/guide_dog_sim_worlds/share/guide_dog_sim_worlds/worlds/hospital.sdf
+map: /home/janithc/guide-dog-go2_ws/install/guide_dog_sim_worlds/share/guide_dog_sim_worlds/maps/hospital.yaml
+partition: mission_hospital_3_227003
+ros_domain_id: 75
+started: '2026-11-08 10:12:00'
+stop_wall: 1794113086.208
+end_reason: arrived
+wall_s: 177.1
+killed_at_end: 3

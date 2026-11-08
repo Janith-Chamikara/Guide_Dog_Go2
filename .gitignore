@@ -1,1 +1,3 @@
 /guide_dog_perception/venv
+__pycache__/
+*.pyc

@@ -1,10 +1,12 @@
 """Worlds made from a third-party building world (AWS RoboMaker style): its model
-includes, placed by a parent pose, with every collision merged into one link, Fuel
-people walking, and the robot spawning at the origin facing +x (slam.launch.py)."""
+includes, placed by a parent pose, with every collision merged into one link, and the
+robot spawning at the origin facing +x (slam.launch.py). Also the mission's person
+(Sophie) and the check that guide_dog_mission's hardcoded points fit a world."""
 import math
 import os
 import re
 import subprocess
+import sys
 
 from worldgen import (_pose_matrix, _pose_text, actor_legs_sdf, check_path, clearance, load_map,
                       merged_collisions, model_collisions, path_points, remove_params)
@@ -117,13 +119,14 @@ def world_head(header):
 '''
 
 
-def building_world(header, label, source, parent, incs, walkers, model_sdf_of, extra='',
-                   ground_z=-0.1, floor_models=()):
+def building_world(header, label, source, parent, incs, model_sdf_of, extra='',
+                   ground_z=-0.1, floor_models=(), walkers=()):
     """The world SDF. parent: (x, y, yaw) of the building; label names its two models
     (<label> and <label>_collision); source names the world it comes from. The ground
     plane is at ground_z. floor_models: includes (by name) whose collisions are removed
     but not merged, for floors whose collision is a flat sheet the ground plane replaces
-    (on a sheet without thickness the Go2's feet went through it as it stood up)."""
+    (on a sheet without thickness the Go2's feet went through it as it stood up).
+    walkers: actors walking scripted legs (worldgen.actor_legs_sdf), none by default."""
     bx, by, byaw = parent
     floors = [i for i in incs if i[0] in floor_models]
     cols, removes = merged_collisions([i for i in incs if i[0] not in floor_models],
@@ -161,3 +164,39 @@ def building_world(header, label, source, parent, incs, walkers, model_sdf_of, e
 
 def deg(rad):
     return f'{math.degrees(rad):g}'
+
+
+# guide_dog_mission's hardcoded points, in the world frame: the spawn point (slam.launch.py),
+# Sophie standing 3.5 m ahead of the robot (as in room_human_aligned.world) and the GUIDE
+# destination (guide_state.cpp). The test worlds' buildings are placed so that these fit. The
+# patrol waypoints (patrol_state.cpp) fit only some worlds; the robot sees Sophie as the
+# patrol starts, which cancels the patrol goal.
+MISSION_POINTS = {'spawn': (0.0, 0.0), 'Sophie': (3.5, 0.0), 'GUIDE destination': (8.5, -3.2)}
+SOPHIE = '../actors/Sophie_red_charcoal/drinking_from_mug_with_right_hand-815/actor.dae'
+
+
+def sophie_sdf():
+    """Sophie (a HUMOTO actor in this package's actors/ folder, referred to relative to the
+    world file) at the mission's person point, facing the robot (-x); her actor frame faces -y."""
+    x, y = MISSION_POINTS['Sophie']
+    return f'''
+    <!-- Sophie (a HUMOTO motion on a Mixamo character), drinking from a mug in a loop, facing
+         the robot (-x). The actor is in this package's actors/ folder (see the README), referred
+         to relative to this file. Her actor frame faces -y. -->
+    <actor name="human_standing">
+      <pose>{x:g} {y:g} 0 0 0 -1.5708</pose>
+      <skin><filename>{SOPHIE}</filename><scale>1.0</scale></skin>
+      <animation name="motion"><filename>{SOPHIE}</filename><scale>1.0</scale><interpolate_x>false</interpolate_x></animation>
+      <script><loop>true</loop><delay_start>0</delay_start><auto_start>true</auto_start></script>
+    </actor>
+'''
+
+
+def check_mission_points(map_yaml, min_clear=0.5):
+    """Exits unless each of the mission's points is at least min_clear from the map's obstacles."""
+    occ, _, origin, res = load_map(map_yaml)
+    for name, (x, y) in MISSION_POINTS.items():
+        c = clearance(occ, origin, res, x, y)
+        print(f'{name} ({x:g}, {y:g}): {c:.2f} m from the nearest obstacle')
+        if c < min_clear:
+            sys.exit(f'{name} is too close to an obstacle')

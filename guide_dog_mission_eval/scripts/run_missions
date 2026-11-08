@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""run_missions: runs the guide dog mission (guide_dog_bringup, headless, auto start) in each
+world, several times, recording and evaluating every run.
+
+  ros2 run guide_dog_mission_eval run_missions --out <eval_dir> [--worlds house depot ...]
+                                               [--runs 3] [--config mission.yaml] [--note TEXT]
+
+Runs go round the worlds (run 1 in every world, then run 2, ...), each into
+<eval_dir>/<world>/run_<k>/. A run folder that already has metrics.yaml is skipped, so an
+interrupted evaluation continues where it stopped. At the end the report is written
+(<eval_dir>/report/, as mission_report does). Keep <eval_dir> outside the repo: each run's
+recordings are a few MB.
+
+Every run starts the whole stack (Gazebo, CHAMP, Nav2, YOLO perception, gTTS voice and the FSM)
+in its own Gazebo partition and ROS domain, and every process of the run is killed afterwards.
+The voice plays on this computer's speakers, and perception_node's OpenCV window opens on the
+desktop (it needs a display: the venv's OpenCV has only Qt's xcb platform plugin, so
+QT_QPA_PLATFORM=offscreen crashes it).
+"""
+import argparse
+import os
+import subprocess
+import time
+
+import yaml
+from ament_index_python.packages import get_package_prefix
+
+from guide_dog_mission_eval.config import load_config, world_files
+from guide_dog_mission_eval.evaluate import evaluate_run, report
+from guide_dog_mission_eval.procs import run_mission
+
+
+def git_version():
+    """The source repo's commit: <workspace>/src, the workspace being the parent of install/."""
+    src = os.path.join(os.path.dirname(os.path.dirname(get_package_prefix('guide_dog_mission_eval'))), 'src')
+    try:
+        def git(*args):
+            return subprocess.check_output(['git', '-C', src, *args], text=True).strip()
+        return {'commit': git('rev-parse', 'HEAD'), 'branch': git('rev-parse', '--abbrev-ref', 'HEAD'),
+                'uncommitted_changes': bool(git('status', '--porcelain'))}
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return {}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--worlds', nargs='*')
+    ap.add_argument('--runs', type=int, default=3)
+    ap.add_argument('--config')
+    ap.add_argument('--note', help='what is special about this evaluation (kept in evaluation.yaml)')
+    a = ap.parse_args()
+    cfg = load_config(a.config)
+    worlds = a.worlds or cfg['worlds']
+    out = os.path.abspath(os.path.expanduser(a.out))
+    os.makedirs(out, exist_ok=True)
+    info = {'created': time.strftime('%Y-%m-%d %H:%M:%S'), 'worlds': worlds, 'runs': a.runs, 'note': a.note,
+            'config': cfg, 'source': git_version()}
+    if not os.path.exists(os.path.join(out, 'evaluation.yaml')):
+        with open(os.path.join(out, 'evaluation.yaml'), 'w') as f:
+            yaml.safe_dump(info, f, sort_keys=False)
+    todo = [(k, w) for k in range(1, a.runs + 1) for w in worlds]
+    for n, (k, w) in enumerate(todo):
+        run_dir = os.path.join(out, w, f'run_{k}')
+        if os.path.exists(os.path.join(run_dir, 'metrics.yaml')):
+            continue
+        world_file, map_file = world_files(w)
+        print(f'[{n + 1}/{len(todo)}] {w} run {k}', flush=True)
+        run_mission(run_dir, w, world_file, map_file, k, 70 + n % 20, cfg, log=lambda s: print(s, flush=True))
+        m = evaluate_run(run_dir, cfg)
+        print(f"  -> {m['outcome']}" + (f", {m['total_s']:.0f} s" if m.get('total_s') else ''), flush=True)
+    print('report:', report(out, cfg), flush=True)
+
+
+if __name__ == '__main__':
+    main()

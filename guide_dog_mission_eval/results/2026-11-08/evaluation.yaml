@@ -1,0 +1,45 @@
+created: '2026-11-08 09:42:09'
+worlds:
+- room_human_aligned
+- depot
+- hospital
+runs: 3
+note: perception_node limited to 2 YOLO CPU threads (threads:=2); everything else
+  as in the 2026-11-07 all-worlds evaluation. room_human_aligned ran first (2026-11-08
+  morning), depot and hospital after.
+config:
+  worlds:
+  - room_human_aligned
+  - room
+  - depot
+  - hospital
+  - bookstore
+  - house
+  - office
+  mission:
+    destination:
+    - 8.5
+    - -3.2
+    arrive_radius_m: 1.0
+    patrol:
+    - - -8.0
+      - -5.0
+    - - 5.0
+      - 2.0
+    - - -2.0
+      - 4.0
+  person:
+    default:
+    - 3.5
+    - 0.0
+    room: null
+  limits:
+    mission_sim_s: 300
+    wall_s: 1200
+    fall_deg: 60
+    fall_hold_s: 2.0
+    after_arrive_s: 12
+source:
+  commit: 3524fbcf5394ed481c09dc9d99438868ed67220d
+  branch: test/sim/lidar-tracker
+  uncommitted_changes: true

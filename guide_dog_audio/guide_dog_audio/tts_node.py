@@ -1,50 +1,62 @@
+"""
+Speaks text on this computer's speakers with Google TTS (gTTS).
+
+  /speak     guide_dog_interfaces/srv/Speak  returns once the phrase has played
+  /announce  std_msgs/String  status lines from host mode
+
+gTTS needs internet and sends the text to Google. The parameter play:=false
+makes it silent (headless runs).
+"""
+
+import os
+import subprocess
+import tempfile
+
+from gtts import gTTS
+from guide_dog_interfaces.srv import Speak
 import rclpy
 from rclpy.node import Node
-from guide_dog_interfaces.srv import Speak
-import pyttsx3
+from std_msgs.msg import String
 
 
 class TTSNode(Node):
+
     def __init__(self):
         super().__init__('tts_node')
+        self.play = self.declare_parameter('play', True).value
+        self.create_service(Speak, '/speak', self.speak_callback)
+        self.create_subscription(String, '/announce', lambda msg: self.say(msg.data), 1)
+        self.get_logger().info("TTS ready on '/speak' and '/announce'")
 
-        self.engine = pyttsx3.init()
-
-        self.engine.setProperty('rate', 200)
-
-        self.srv = self.create_service(
-            Speak,
-            '/speak',
-            self.speak_callback
-        )
-        self.get_logger().info("Audio package online. TTS Service ready on '/speak'")
+    def say(self, text):
+        self.get_logger().info(f"Speaking: '{text}'")
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                mp3 = os.path.join(tmp, 'speech.mp3')
+                gTTS(text=text, lang='en', timeout=10).save(mp3)
+                if self.play:
+                    subprocess.run(['pw-play', mp3], check=True)
+            return True
+        except Exception as e:
+            self.get_logger().error(f'TTS failed: {e}')
+            return False
 
     def speak_callback(self, request, response):
-        self.get_logger().info(f"Received request to speak: '{request.text}'")
-
-        try:
-            self.engine.say(request.text)
-            self.engine.runAndWait()
-
-            response.success = True
-        except Exception as e:
-            self.get_logger().error(f"TTS Engine failed: {e}")
-            response.success = False
-
+        response.success = self.say(request.text)
         return response
 
 
 def main(args=None):
     rclpy.init(args=args)
-    tts_node = TTSNode()
-
+    node = TTSNode()
     try:
-        rclpy.spin(tts_node)
+        rclpy.spin(node)
     except KeyboardInterrupt:
         pass
     finally:
-        tts_node.destroy_node()
-        rclpy.shutdown()
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':

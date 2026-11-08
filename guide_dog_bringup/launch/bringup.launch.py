@@ -23,7 +23,7 @@ def launch_app_nodes(context):
     venv = LaunchConfiguration("venv").perform(context)
     mission_delay = float(LaunchConfiguration("mission_delay").perform(context))
 
-    # Make ultralytics and pyttsx3 from the venv importable, as in README step 5.
+    # Make ultralytics and gTTS from the venv importable, as in README step 5.
     env = {}
     site_packages = glob.glob(os.path.join(venv, "lib", "python3*", "site-packages"))
     if site_packages:
@@ -73,6 +73,7 @@ def generate_launch_description():
     slam_launch = os.path.join(
         get_package_share_directory("unitree_go2_slam"), "launch", "slam.launch.py")
     slam_pkg = get_package_share_directory("unitree_go2_slam")
+    worlds_pkg = get_package_share_directory("guide_dog_sim_worlds")
 
     slam = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(slam_launch),
@@ -87,9 +88,9 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             "world",
-            default_value=os.path.join(slam_pkg, "worlds", "room_human_aligned.world")),
+            default_value=os.path.join(worlds_pkg, "worlds", "room_human_aligned.world")),
         DeclareLaunchArgument(
-            "map", default_value=os.path.join(slam_pkg, "maps", "arena_map.yaml")),
+            "map", default_value=os.path.join(worlds_pkg, "maps", "room_human_aligned.yaml")),
         DeclareLaunchArgument(
             "params_file",
             default_value=os.path.join(slam_pkg, "config", "nav2", "nav2_params.yaml")),
@@ -99,7 +100,7 @@ def generate_launch_description():
             description="Working directory for perception_node (holds yolov8n.pt)"),
         DeclareLaunchArgument(
             "venv", default_value=os.path.join(ws_root, "venv"),
-            description="Python venv with ultralytics and pyttsx3"),
+            description="Python venv with ultralytics and gTTS"),
         DeclareLaunchArgument("viewer", default_value="true",
                               description="Start yasmin_viewer on http://localhost:5000"),
         DeclareLaunchArgument("mission_delay", default_value="35.0",

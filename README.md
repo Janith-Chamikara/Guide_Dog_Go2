@@ -66,17 +66,19 @@ rosdep install --from-paths src --ignore-src -r -y
 
 ## 3. Python dependencies (perception and audio)
 
-`guide_dog_perception` needs `ultralytics` (YOLOv8), and `guide_dog_audio` needs `pyttsx3`. Install them in one venv at the workspace root (outside the repo). First install `python3.12-venv`, which Ubuntu leaves out. Use `--system-site-packages` so the venv can still see `rclpy` and `cv_bridge`:
+`guide_dog_perception` needs `ultralytics` (YOLOv8), and `guide_dog_audio` needs `gTTS` (Google TTS, the voice the robot uses on `feat/host_mode`). Install them in one venv at the workspace root (outside the repo). First install `python3.12-venv`, which Ubuntu leaves out. Use `--system-site-packages` so the venv can still see `rclpy` and `cv_bridge`:
 
 ```bash
 sudo apt install -y python3.12-venv
 cd ~/guide-dog-go2_ws
 python3 -m venv --system-site-packages venv
 touch venv/COLCON_IGNORE      # stop colcon from scanning the venv
-venv/bin/pip install ultralytics pyttsx3 "numpy<2"
+venv/bin/pip install ultralytics "gTTS==2.5.4" "numpy<2"
 ```
 
 `numpy<2` keeps the venv compatible with the system `cv_bridge`, which is built against NumPy 1.x.
+
+`tts_node` plays speech through this computer's speakers with `pw-play` (PipeWire, part of Ubuntu 24.04). gTTS needs internet and sends each phrase to Google (Google Translate's speech endpoint, not an official API), names included. Parameter `play:=false` makes it silent (headless runs).
 
 ## 4. Build
 
@@ -184,7 +186,7 @@ CHAMP caps speed at 0.3 m/s forward, 0.25 m/s sideways and 0.5 rad/s.
 Drive around with teleop while `slam.launch.py` runs, then:
 
 ```bash
-ros2 run nav2_map_server map_saver_cli -f src/unitree_go2_slam/maps/arena_map \
+ros2 run nav2_map_server map_saver_cli -f src/guide_dog_sim_worlds/maps/<world> \
   --ros-args -p use_sim_time:=true
 ```
 
@@ -210,7 +212,8 @@ colcon test-result --verbose
 | --- | --- |
 | `Could not find ... "yasmin"` | Install YASMIN (step 2). |
 | colcon tries to build files inside `venv/` | Add `venv/COLCON_IGNORE` at the workspace root. |
-| `ModuleNotFoundError: ultralytics` or `pyttsx3` | Export the venv `PYTHONPATH` (step 5) in that terminal. |
+| `ModuleNotFoundError: ultralytics` or `gtts` | Install them in the venv (step 3) and export the venv `PYTHONPATH` (step 5) in that terminal. |
+| `tts_node`: `TTS failed ...` | gTTS needs internet. |
 | `numpy` / `cv_bridge` import errors | Reinstall with `pip install "numpy<2"` in the venv. |
 | Robot jumps or drifts in RViz | Make sure no nodes from `unitree_go2_sim` are still running. |
 | Nav2 goals rejected right after launch | Wait about 30 s for Nav2 to come up. |

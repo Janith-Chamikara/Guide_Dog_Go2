@@ -16,14 +16,12 @@ setup(
         # Install the launch file
         (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
 
-        # Install the custom world
-        (os.path.join('share', package_name, 'worlds'), glob('worlds/*.world')),
 
         # Install Rviz configs
         (os.path.join('share', package_name, 'rviz'), glob('rviz/*.rviz')),
 
-        # Install the arena map, the Nav2 parameters and the behavior tree they point to
-        (os.path.join('share', package_name, 'maps'), glob('maps/*')),
+        # Install the Nav2 parameters and the behavior tree they point to (worlds and maps are in
+        # guide_dog_sim_worlds)
         (os.path.join('share', package_name, 'config', 'nav2'),
          glob('config/nav2/*.yaml') + glob('config/nav2/*.xml')),
 

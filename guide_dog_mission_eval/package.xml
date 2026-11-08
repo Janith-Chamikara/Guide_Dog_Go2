@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>guide_dog_mission_eval</name>
+  <version>0.1.0</version>
+  <description>
+    Evaluation of the guide dog mission (guide_dog_mission's FSM with the YOLO perception,
+    the TTS voice and Nav2) in the simulated worlds of guide_dog_sim_worlds: runs the whole
+    mission in each world, records the robot's ground-truth path, the FSM's states and the
+    mission's events, and reports success, timings, path and localization metrics with plots
+    of the robot's path.
+  </description>
+  <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <exec_depend>yasmin_msgs</exec_depend>
+  <exec_depend>guide_dog_interfaces</exec_depend>
+  <!-- the runs: the mission's bringup in the worlds -->
+  <exec_depend>guide_dog_bringup</exec_depend>
+  <exec_depend>guide_dog_sim_worlds</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-psutil</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

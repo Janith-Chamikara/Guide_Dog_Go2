@@ -162,36 +162,15 @@
       </link>
     </model>
 
-    <!-- Standing Person at (3.5, 0, 0) facing -X directly toward Go2 -->
-    <include>
-      <name>human_standing</name>
+    <!-- Standing person at (3.5, 0, 0) facing -X towards the Go2: Sophie (a HUMOTO motion on a Mixamo
+         character), drinking from a mug in a loop. The actor is in this package's actors/ folder (see the
+         README), referred to relative to this file. Her actor frame faces -y. -->
+    <actor name="human_standing">
       <pose>3.5 0 0 0 0 -1.5708</pose>
-      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
-    </include>
-
-    <!-- Face Image Mask attached to the front of the face facing Go2 -->
-    <model name='face_board'>
-      <static>true</static>
-      <pose>3.38 0 1.75 0 0 1.5708</pose>
-      <link name='link'>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>0.20 0.002 0.24</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>1 1 1 1</ambient>
-            <diffuse>1 1 1 1</diffuse>
-            <pbr>
-              <metal>
-                <albedo_map>/home/janith/Downloads/face.jpeg</albedo_map>
-              </metal>
-            </pbr>
-          </material>
-        </visual>
-      </link>
-    </model>
+      <skin><filename>../actors/Sophie_red_charcoal/drinking_from_mug_with_right_hand-815/actor.dae</filename><scale>1.0</scale></skin>
+      <animation name="motion"><filename>../actors/Sophie_red_charcoal/drinking_from_mug_with_right_hand-815/actor.dae</filename><scale>1.0</scale><interpolate_x>false</interpolate_x></animation>
+      <script><loop>true</loop><delay_start>0</delay_start><auto_start>true</auto_start></script>
+    </actor>
 
     <gui fullscreen='0'>
       <camera name='user_camera'>

@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""export_mission_results: copies an evaluation's small files into this package's
+results/<name>/ (for git): the report, evaluation.yaml, and each run's metrics.yaml,
+states.csv, path.png and timeline.png. The recordings (odom, AMCL, logs) stay in <eval_dir>.
+
+  ros2 run guide_dog_mission_eval export_mission_results <eval_dir> <name> [--results-dir DIR]
+
+The results folder defaults to <workspace>/src/guide_dog_mission_eval/results.
+"""
+import argparse
+import glob
+import os
+import shutil
+
+from ament_index_python.packages import get_package_prefix
+
+RUN_FILES = ['metrics.yaml', 'meta.yaml', 'states.csv', 'path.png', 'timeline.png']
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('eval_dir')
+    ap.add_argument('name')
+    ap.add_argument('--results-dir')
+    a = ap.parse_args()
+    ws = os.path.dirname(os.path.dirname(get_package_prefix('guide_dog_mission_eval')))
+    dest = os.path.join(a.results_dir or os.path.join(ws, 'src', 'guide_dog_mission_eval', 'results'), a.name)
+    os.makedirs(dest, exist_ok=True)
+    n = 0
+    for f in glob.glob(os.path.join(a.eval_dir, 'report', '*')) + [os.path.join(a.eval_dir, 'evaluation.yaml')]:
+        if os.path.isfile(f):
+            shutil.copy2(f, dest)
+            n += 1
+    for run_dir in sorted(glob.glob(os.path.join(a.eval_dir, '*', 'run_*'))):
+        rel = os.path.relpath(run_dir, a.eval_dir)
+        os.makedirs(os.path.join(dest, rel), exist_ok=True)
+        for name in RUN_FILES:
+            src = os.path.join(run_dir, name)
+            if os.path.exists(src):
+                shutil.copy2(src, os.path.join(dest, rel, name))
+                n += 1
+    print(f'{n} files into {dest}')
+
+
+if __name__ == '__main__':
+    main()

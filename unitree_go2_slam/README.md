@@ -72,10 +72,10 @@ _Drive the robot until the perimeter and obstacles are clearly outlined in RViz.
 
 ### 3. Save the Map
 
-Once the map is complete, save it to the package's `maps` directory. **Crucial:** You must use the `use_sim_time` flag to sync the map saver with Gazebo.
+Once the map is complete, save it to `guide_dog_sim_worlds/maps/`, where every world's map lives, named after its world. **Crucial:** You must use the `use_sim_time` flag to sync the map saver with Gazebo.
 
 ```bash
-ros2 run nav2_map_server map_saver_cli -f src/unitree_go2_slam/maps/arena_map --ros-args -p use_sim_time:=true
+ros2 run nav2_map_server map_saver_cli -f src/guide_dog_sim_worlds/maps/<world> --ros-args -p use_sim_time:=true
 
 ```
 
@@ -83,7 +83,7 @@ ros2 run nav2_map_server map_saver_cli -f src/unitree_go2_slam/maps/arena_map --
 
 ## 🤖 Phase 2: Autonomous Navigation (Nav2)
 
-Once you have an `arena_map.yaml` and `arena_map.pgm` saved, you can hand control over to the Navigation 2 stack.
+Once the map is saved, you can hand control over to the Navigation 2 stack. By default `slam.launch.py` uses the mission's world, `guide_dog_sim_worlds/worlds/room_human_aligned.world`, and its map, `guide_dog_sim_worlds/maps/room_human_aligned.yaml` (the arena).
 
 ### 1. Launch the Navigation Stack
 
@@ -120,12 +120,9 @@ unitree_go2_slam/
 ├── launch/
     ├── slam.launch.py     # Mapping and hardware bringup
 bringup
-├── maps/
-│   ├── arena_map.pgm      # 2D Occupancy grid image
-│   └── arena_map.yaml     # Map metadata and scale
-├── worlds/
-│   └── room.world         # 20x20m Static obstacle testing arena
 ├── package.xml
 └── setup.py
 
 ```
+
+The worlds and their maps (the 20 x 20 m arena among them) are in `guide_dog_sim_worlds`.

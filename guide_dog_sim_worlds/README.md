@@ -1,14 +1,20 @@
 # guide_dog_sim_worlds
 
-Test worlds for the Go2 simulation. Each world is a ready-made Gazebo environment with people walking in it, and comes with its own Nav2 map. `world.launch.py` starts the whole robot stack (`unitree_go2_slam`'s `slam.launch.py`: Gazebo, CHAMP, EKF, Nav2, RViz) in one of them.
+All the Gazebo worlds of the Go2 simulation, each with its own Nav2 map, and the people (actors) in them:
+- the mission's world, the 20 x 20 m arena, and a variant of it;
+- five test worlds, each a ready-made environment with Sophie standing in it, placed so that the mission runs in all of them.
+
+`world.launch.py` starts the whole robot stack (`unitree_go2_slam`'s `slam.launch.py`: Gazebo, CHAMP, EKF, Nav2, RViz) in one of them. `slam.launch.py` and `guide_dog_bringup`'s `bringup.launch.py` use `room_human_aligned` by default.
 
 | World | Environment | People |
 |---|---|---|
-| `depot` (default) | Gazebo Fuel Depot warehouse | 4 walking, 1 standing |
-| `hospital` | AWS RoboMaker hospital, floor 1 | 6 walking, 20 sitting or standing |
-| `bookstore` | AWS RoboMaker bookstore | 5 walking, 2 standing |
-| `house` | AWS RoboMaker small house | 4 walking, 1 standing |
-| `office` | Clearpath Robotics' office | 4 walking, 2 standing |
+| `room_human_aligned` (default; the mission's world) | 20 x 20 m arena with a few obstacles | Sophie (HUMOTO) standing 3.5 m in front of the robot |
+| `room` | The same arena | 1 Fuel actor |
+| `depot` | Gazebo Fuel Depot warehouse | Sophie, 3.5 m in front of the robot |
+| `hospital` | AWS RoboMaker hospital, floor 1 | Sophie, 3.5 m in front of the robot (patients lying in beds are part of the beds) |
+| `bookstore` | AWS RoboMaker bookstore | Sophie, 3.5 m in front of the robot |
+| `house` | AWS RoboMaker small house | Sophie, 3.5 m in front of the robot |
+| `office` | Clearpath Robotics' office | Sophie, 3.5 m in front of the robot |
 
 ## Run
 
@@ -18,25 +24,46 @@ From the workspace root:
 colcon build --packages-select guide_dog_sim_worlds
 source install/setup.bash
 ros2 run guide_dog_sim_worlds fetch_world_assets                           # once: hospital, bookstore, house, office
-ros2 launch guide_dog_sim_worlds world.launch.py                           # world:=depot
-ros2 launch guide_dog_sim_worlds world.launch.py world:=hospital           # or bookstore, house, office
+ros2 launch guide_dog_sim_worlds world.launch.py                           # world:=room_human_aligned
+ros2 launch guide_dog_sim_worlds world.launch.py world:=hospital           # or room, depot, bookstore, house, office
 ros2 launch guide_dog_sim_worlds world.launch.py world:=office headless:=true   # no GUI, no RViz
 ```
 
-- **First launch:** the Fuel models (the Depot is about 82 MB; the people and the hospital's furniture are small) download from Gazebo Fuel, so the first launch needs internet. Later launches use the cache in `~/.gz/fuel`.
+- **First launch:** the Fuel models (the Depot is about 82 MB; the hospital's furniture is small) download from Gazebo Fuel, so the first launch needs internet. Later launches use the cache in `~/.gz/fuel`.
 - **Other assets:** the hospital, bookstore, house and office need models that are not on Fuel. `fetch_world_assets` clones their repos at pinned commits into `~/.cache/guide_dog_sim_worlds`, or into `$GUIDE_DOG_SIM_WORLDS_ASSETS` if that is set. It takes about 600 MB; of the larger repos, only the folders used are checked out. It also applies small fixes to the bookstore's model files, so they work in gz-sim 8. The pinned sources and fixes are in `config/assets.yaml`.
-- **Opening a world without the robot:** `gz sim src/guide_dog_sim_worlds/worlds/<world>.sdf` works after `source install/setup.bash`, which adds the fetched assets to `GZ_SIM_RESOURCE_PATH`. Open a new terminal after fetching. Opening the world this way does not run the robot.
+- **Opening a world without the robot:** `gz sim src/guide_dog_sim_worlds/worlds/<world>.sdf` (`.world` for the arena worlds) works after `source install/setup.bash`, which adds the fetched assets to `GZ_SIM_RESOURCE_PATH`. Open a new terminal after fetching. Opening the world this way does not run the robot.
 - **Ready time:** as with `slam.launch.py`, Nav2 is ready about 30 s after the start.
 - **Start pose:** the robot spawns at the map origin facing +x, where AMCL starts, so no initial pose is needed. Each building is moved, and turned if needed, so the origin is a good starting spot.
 - **After editing a world:** the worlds and maps are installed as copies, so rebuild the package.
 
 ## Worlds
 
+### room_human_aligned (the mission's world)
+
+The 20 x 20 m arena: four walls, a red box, a yellow box, a green wall and blue and purple cylinders. Sophie, a HUMOTO person (see [Actors](#actors)), stands at (3.5, 0) facing the robot and drinks from a mug in a loop. It's the world the mission (`guide_dog_mission`) is built for: the robot sees her at once, turns to her, greets her and guides her.
+- **Map:** `maps/room_human_aligned.yaml`, the arena map (image `arena_map.pgm`, made with `map_saver_cli` while driving the robot).
+- **Mission test, 2026-11-07:** with the YOLO perception and the gTTS voice, the robot detected her, aligned, greeted her, guided past her and arrived (`guide_dog_bringup`).
+
+### room
+
+The same arena with the Fuel Mingfei actor at (5, 5), which plays the script that comes with its model. Map `maps/room.yaml` (the same image).
+
+### The five test worlds
+
 Common to all five:
 - **GUI view:** roofs and ceilings are removed so the GUI can look in from above.
-- **Walking people:** they are actors with scripted loops.
-- **Walk-up visitor:** in every world except the depot, a visitor walks up, stops 2.4 m in front of the robot facing it for 6 s, then leaves. Host mode counts a visitor as "walked up and stopped" only within 2.5 m (`stop_range`). In the robot description the D455 sits level about 0.30 m above the floor, so it shows a 1.75 m person's whole head only from about 2.1 m. At 1.5–2.1 m, its image ended at the visitor's shoulders.
-- **People in the map:** standing and sitting people are named `person_*`, so the map leaves them out.
+- **People:** only Sophie, standing 3.5 m ahead of the robot and facing it, as in `room_human_aligned`. The Fuel people the worlds had (actors walking scripted loops, and standing or sitting models) were removed on 2026-11-07. The hospital's patients lying in beds stay, because each is one model with its bed.
+- **Placement for the mission:** `guide_dog_mission`'s points are hardcoded for the arena. So each building is turned by a multiple of 90° and moved until they fit:
+  - Sophie stands on open floor 3.5 m ahead of the robot, with a clear line of sight.
+  - The GUIDE destination (8.5, -3.2) is on open floor, reachable round her (an 11.7–11.8 m walk in every world).
+  - Of the three patrol waypoints, the depot and hospital have all three on open floor, the office two, the bookstore and house one. The robot sees Sophie as the patrol starts, which cancels it.
+  - Each generator checks the points against the map (`building.check_mission_points`).
+- **Running the mission in one:**
+  ```bash
+  share=$(ros2 pkg prefix guide_dog_sim_worlds)/share/guide_dog_sim_worlds
+  ros2 launch guide_dog_bringup bringup.launch.py world:=$share/worlds/hospital.sdf map:=$share/maps/hospital.yaml
+  ```
+  `guide_dog_mission_eval` runs it in every world and reports the results.
 
 ### depot
 
@@ -44,37 +71,18 @@ Common to all five:
 
 The Gazebo Fuel **Depot**: a 30 × 15 m brick warehouse with pallet racks, shelving, crates and mezzanine stairs.
 
-- **Frame:** the Depot is placed at x = +8 m, the frame of `nav2_bringup`'s depot map.
-- **Spawn point:** the robot starts in the open west half of the hall. The nearest obstacle is 3.3 m away.
+- **Spawn point:** the Depot is turned 180° and placed at (-3.3, 0.1). The robot starts in the open west half of the hall, facing west. The nearest obstacle is 3.3 m away, and Sophie and the destination are about 3 m from any obstacle.
 - **Collisions:** the Depot's only collision is its floor plane. The world adds 41 invisible boxes fitted to the map: the four walls plus one box per pillar, rack, shelf and crate stack.
-
-| Person | Fuel model | What they do |
-|---|---|---|
-| `person_standing` | Standing person | Stands 5.1 m ahead of the spawn point, facing it |
-| `walker_crossing` | FemaleVisitorWalk | Walks back and forth 3 m in front of the robot, between it and the standing person (1.0 m/s) |
-| `walker_loop` | Mingfei actor (walk) | Loops the open hall, passing 1.5 m behind the spawn point (1.0 m/s) |
-| `walker_aisle` | Male visitor | Walks the aisle between the pallet racks and the shelving (1.1 m/s) |
-| `walker_cane` | PatientWalkingCane | Walks slowly with a cane along the south wall (0.6 m/s) |
 
 ### hospital
 
 ![The hospital lobby from the robot's camera](images/hospital_d455.jpg)
 
-Floor 1 of the **AWS RoboMaker hospital**: a lobby with a nurses' station, waiting chairs and lifts, then corridors past wards and treatment rooms. All 180 models are kept as AWS placed them, including the 20 people they added: nurses, visitors at the desk and in the waiting chairs, a patient in a wheelchair, and patients in the wards.
+Floor 1 of the **AWS RoboMaker hospital**: a lobby with a nurses' station, waiting chairs and lifts, then corridors past wards and treatment rooms. AWS's models are kept as they placed them (160), except the 20 people they added: nurses, visitors at the desk and in the waiting chairs, and a patient in a wheelchair. Patients lying in beds stay, because each is one model with its bed.
 
-- **Spawn point:** the robot starts in the lobby, 3.5 m in front of the nurses' station, facing the lifts. The nearest obstacle is 3.6 m away.
-- **People in the map:** patients lying in beds are part of their bed models, so they stay in the map as furniture.
-- **Raised lift landing:** the floor in front of the lifts is raised 0.175 m. The LiDAR's 0.15 m floor cut sees its edge as an obstacle, as it would see a step, so it is in the map and people walk below it.
+- **Spawn point:** the robot starts in the lobby, facing the lifts. The nearest obstacle is 1.7 m away. The destination is in front of the raised lift landing, not on it.
+- **Raised lift landing:** the floor in front of the lifts is raised 0.175 m. The LiDAR's 0.15 m floor cut sees its edge as an obstacle, as it would see a step, so it is in the map.
 - **Collisions:** every model's own collision shapes are moved into one link of one static model. As 180 separate static models, gz-sim tested them against each other every step, which gave a real-time factor of 0.08 even without the robot.
-
-| Person | Fuel model | What they do |
-|---|---|---|
-| `visitor_walk_up` | Mingfei actor (walk, stand) | Comes from the foot of the lift landing, stops 2.4 m in front of the robot, then leaves (1.0 m/s) |
-| `doctor_crossing` | DoctorFemaleWalk | Crosses the lobby 3 m in front of the robot (1.0 m/s) |
-| `nurse_corridor` | NurseFemaleWalk | Walks the south corridor past the wards (1.0 m/s) |
-| `visitor_corridor` | Male visitor | Walks the north corridor (1.1 m/s) |
-| `patient_cane` | PatientWalkingCane | Walks slowly with a cane in the corridor north of the lifts (0.6 m/s) |
-| `child` | VisitorKidWalk | Walks between the lobby and the end of the north waiting chairs (0.9 m/s) |
 
 ### bookstore
 
@@ -82,19 +90,11 @@ Floor 1 of the **AWS RoboMaker hospital**: a lobby with a nurses' station, waiti
 
 The **AWS RoboMaker bookstore**: a shop with bookshelves, rows of tables with tablets and stools, a curved info desk and a large shop window. All 139 models are kept as AWS placed them.
 
-- **Spawn point:** the robot starts just inside the entrance, facing the info desk. The nearest obstacle is 1.4 m away.
-- **Narrow aisles:** stools stand at the table ends, so the walking paths keep only 0.45 m from mapped obstacles.
+- **Spawn point:** the bookstore is turned 90°. The robot starts in an aisle between bookshelves, with Sophie at its end. It's the tightest of the worlds: the nearest obstacle is 0.76 m from the spawn point and 0.63 m from the destination.
 - **Collisions:** merged into one link, as in the hospital.
-
-| Person | Fuel model | What they do |
-|---|---|---|
-| `visitor_walk_up` | Mingfei actor (walk, stand) | Comes in at the door, stops 2.4 m in front of the robot, then leaves (1.0 m/s) |
-| `shopper_tables` | FemaleVisitorWalk | Walks the aisle between the rows of tables (1.0 m/s) |
-| `shopper_shelves` | Male visitor | Walks past the shelves in the middle of the shop (1.1 m/s) |
-| `child` | VisitorKidWalk | Walks an aisle between the shelves to the back of the shop (0.9 m/s) |
-| `patient_cane` | PatientWalkingCane | Walks slowly with a cane down the aisle by the long table (0.6 m/s) |
-| `person_cashier` | Standing person | Stands behind the info desk, facing the shop |
-| `person_browsing` | FemaleVisitor | Stands at the bookshelves on the east wall, facing them |
+- **Mission:** in the evaluation of 2026-11-07, 2 of 3 runs arrived.
+  - In the third, Sophie at the end of the aisle blocked the guide path, and Nav2 aborted the goal.
+  - No placement of the bookstore gives her more open floor within the mission's fixed points (searched with Nav2's clearances).
 
 ### house
 
@@ -102,16 +102,12 @@ The **AWS RoboMaker bookstore**: a shop with bookshelves, rows of tables with ta
 
 The **AWS RoboMaker small house**, as ported to gz-sim by EasyNavigation: a kitchen and dining area, a living room with an L-shaped sofa and TV, a bedroom and a small gym. All 86 models are kept as placed.
 
-- **Spawn point:** the robot starts on the open floor by the front door, facing the kitchen. The nearest obstacle is 1.1 m away.
+- **Spawn point:** the house is turned 180°. The robot starts by the front door, facing the living room, where Sophie stands. The nearest obstacle is 1.1 m away. The destination is in the living room.
 - **Floor:** the house's floor collision is a flat sheet with no thickness. On it, the Go2 tipped over as it stood up. A ground plane at the floor's height replaces it; the other collisions are merged into one link.
-
-| Person | Fuel model | What they do |
-|---|---|---|
-| `resident_walk_up` | Mingfei actor (walk, stand) | Comes from the gym side, stops 2.4 m in front of the robot, then leaves (1.0 m/s) |
-| `family_crossing` | FemaleVisitorWalk | Walks between the living room and the kitchen, 1.4 m in front of the robot (1.0 m/s) |
-| `child` | VisitorKidWalk | Walks round the sofa (0.9 m/s) |
-| `elder_cane` | PatientWalkingCane | Walks slowly with a cane between the bedroom side and the living room (0.5 m/s) |
-| `person_cooking` | FemaleVisitor | Stands at the cooking bench, facing it |
+- **First mission test, 2026-11-07** (`auto_start:=true`, headless):
+  - The robot saw Sophie 0.4 s after the start, aligned, greeted her, guided her round to the destination (stopping 0.3 m from it) and announced the arrival.
+  - It stayed level throughout (roll and pitch within 9°).
+  - Nav2 finished starting 3.6 s after the mission started (the house loads more slowly than the arena). Until then it rejected the patrol goals, and the FSM retried them in a loop.
 
 ### office
 
@@ -119,24 +115,18 @@ The **AWS RoboMaker small house**, as ported to gz-sim by EasyNavigation: a kitc
 
 **Clearpath Robotics' office**: one textured mesh with a reception lobby, a kitchen island with stools, glass-walled meeting rooms, desks and diagonal walls.
 
-- **Spawn point:** the robot starts in the lobby facing the kitchen island; the office is turned 180°. The nearest obstacle is 1.0 m away.
-- **Collisions:** Clearpath's own world uses the mesh itself as the collision, floor included. On it the Go2 stood but could not walk: Nav2 reported "failed to make progress", and its recovery spin timed out. Here the mesh is visual only. The collisions are a ground plane at the floor's height plus 295 boxes fitted to the map: one per straight wall (found with a Hough transform, diagonal walls too) and one per piece of furniture. Breaking the map into row-by-row strips instead gave 892 boxes and a real-time factor of 0.27.
-
-| Person | Fuel model | What they do |
-|---|---|---|
-| `visitor_walk_up` | Mingfei actor (walk, stand) | Comes across the lobby, stops 2.4 m in front of the robot, then leaves (1.0 m/s) |
-| `coworker_crossing` | FemaleVisitorWalk | Crosses the lobby 1.5 m in front of the robot (1.0 m/s) |
-| `coworker_corridor` | Male visitor | Walks the corridor between the meeting rooms, 6–12 m behind the robot (1.1 m/s) |
-| `visitor_cane` | PatientWalkingCane | Walks slowly with a cane in the north of the lobby (0.6 m/s) |
-| `person_kitchen_1`, `person_kitchen_2` | Standing person, FemaleVisitor | Stand by the kitchen island, talking |
+- **Spawn point:** the office is turned -90° and moved. The robot starts on open floor; the nearest obstacle is 1.2 m away.
+- **Collisions:** Clearpath's own world uses the mesh itself as the collision, floor included. On it the Go2 stood but could not walk: Nav2 reported "failed to make progress", and its recovery spin timed out. Here the mesh is visual only. The collisions are a ground plane at the floor's height plus 310 boxes fitted to the map (295 before the office was turned: the fit depends on the map's orientation): one per straight wall (found with a Hough transform, diagonal walls too) and one per piece of furniture. Breaking the map into row-by-row strips instead gave 892 boxes and a real-time factor of 0.27.
 
 ### Maps
 
-`maps/<world>.yaml` was made from each world, without the people, by `build_world_map` (simulated LiDAR, see below).
+`maps/<world>.yaml` was made from each world by `build_world_map` (simulated LiDAR, see below), which leaves people out. When the buildings were moved on 2026-11-07, the house map was rebuilt. The other four maps were moved with their buildings by `tools/move_map.py`: a turn by a multiple of 90° and a shift move every cell exactly.
+
+Unknown cells are stored as 205, and `free_thresh` is 0.196, as in the arena map. The first maps had 0.25, so `map_server` loaded unknown cells as free: all the unmapped space round each building was free space to Nav2.
 
 ### Tested
 
-On 2026-11-04 and 05, on a laptop with Intel UHD 620 graphics, headless. The hospital and bookstore ran before their walk-up visitor's stop moved from 2.2 m to 2.4 m.
+On 2026-11-04 and 05, on a laptop with Intel UHD 620 graphics, headless. These tests ran with the people the worlds had then, and before the buildings were moved for the mission. For the mission in each world, see `guide_dog_mission_eval`.
 
 | Check | depot | hospital | bookstore | house | office |
 |---|---|---|---|---|---|
@@ -144,13 +134,32 @@ On 2026-11-04 and 05, on a laptop with Intel UHD 620 graphics, headless. The hos
 | Nav2 goal | 5 m away: reached | 13 m, round the nurses' station into a corridor: reached, 0.50 m off | Round the info desk to the tables: reached, 0.33 m off | 11 m, into the bedroom: reached, 0.32 m off | 9 m behind, into the meeting-room corridor: reached, 0.34 m off |
 | AMCL position vs ground truth | Within 5 cm | Within 1 cm | Within 6 cm | Within 6 cm | Within 8 cm |
 | `/scan` points within 0.10 m of the map, at the goal | 96 % | 98 % | 95 % | 84 % (a walker in the room) | 91 % |
-| People in the D455 images | All visible | All visible | All visible | All visible | All visible |
 
 ### Limits
 
-- **People and the robot:** walking people have no collisions and do not avoid the robot; they walk through it. Nav2 still sees them, because the LiDAR does. The standing and sitting people do have collisions.
-- **Repetition:** the walks are fixed loops, so the same people repeat the same paths.
+- **Actors and the robot:** actors such as Sophie have no collisions, so the robot could walk through them. Nav2 still avoids them, because the LiDAR sees them.
 - **Camera range:** the D455 in the robot description clips at 10 m (`realsense_d455.xacro`), so its images show nothing beyond that.
+
+## Actors
+
+People made for these worlds, in `actors/<outfit>/<HUMOTO clip>/`. Each has `actor.dae` (the skinned character, the animation and the objects it holds), its base color textures, and `actor.json` (source file and timing). The Fuel actor in `room.world` is loaded from Gazebo Fuel instead.
+
+| Actor (`actors/...`) | Character and outfit | Motion | Used in |
+|---|---|---|---|
+| `Sophie_red_charcoal/drinking_from_mug_with_right_hand-815` | Sophie, red sweater, charcoal shorts | HUMOTO `drinking_from_mug_with_right_hand-815` (7.7 s loop, standing, mug) | `room_human_aligned` and the five test worlds |
+
+**Making one.** HUMOTO motions on the Mixamo characters Sophie and Remy, exported with the CVPR project's `~/Documents/cvpr_submission/tools/export_actor.py` (Blender 4.0: `~/miniconda3/envs/humoto/bin/python`) into an `<outfit>/<clip>/` folder. The exporter prefixes texture names with the parent folder's name, and Gazebo caches textures by file name, so two outfits sharing texture names would show the same clothes.
+
+**Using one in a world.** Refer to it relative to the world file. An actor faces -y in its own frame, so to face a direction θ, give it yaw θ + 90°. Set interpolate_x to false (the motion is in place). In the robot description the D455 sits level about 0.30 m above the floor, so it shows a 1.75 m person's whole head only from about 2.1 m:
+
+```xml
+<actor name="person">
+  <pose>3.5 0 0 0 0 -1.5708</pose>
+  <skin><filename>../actors/Sophie_red_charcoal/drinking_from_mug_with_right_hand-815/actor.dae</filename></skin>
+  <animation name="motion"><filename>../actors/Sophie_red_charcoal/drinking_from_mug_with_right_hand-815/actor.dae</filename><interpolate_x>false</interpolate_x></animation>
+  <script><loop>true</loop><auto_start>true</auto_start></script>
+</actor>
+```
 
 ## Adding a world
 
@@ -170,8 +179,9 @@ On 2026-11-04 and 05, on a laptop with Intel UHD 620 graphics, headless. The hos
 
 **Generators.** `tools/make_<world>_world.py` writes each world, using shared helpers in `tools/worldgen.py` and `tools/building.py`:
 - **Collisions:** they write the merged collisions or the fitted boxes.
-- **People:** they write the people's scripts, and check each walking path against the map.
-- **Order:** the generators need a map of the world, so build it first and then regenerate.
+- **People:** they add Sophie (`building.sophie_sdf`) and check the mission's points against the map (`building.check_mission_points`). `building_world` still takes walkers (`worldgen.actor_legs_sdf`), and `check_walkers` checks walking paths against a map, for adding people again.
+- **Order:** the depot and office generators fit their collision boxes to the map, so build the map first and then regenerate. The others only check the mission's points against it.
+- **Moving a building:** change its placement in the generator, move the map the same way with `tools/move_map.py` (or rebuild it), then regenerate.
 
 **Lessons from these worlds:**
 - **Speed: check the real-time factor first, without the robot.** If whole-building meshes collide, or many static models do, the simulation crawls:
@@ -187,7 +197,7 @@ On 2026-11-04 and 05, on a laptop with Intel UHD 620 graphics, headless. The hos
 
 ## Licences
 
-The worlds load the Fuel models at run time, and `fetch_world_assets` fetches the other repos; none of these are copied into this package. The maps and the collision boxes are derived from these models. CC BY 4.0 requires attribution wherever the worlds, maps or renders of them are published.
+The worlds load the Fuel models at run time, and `fetch_world_assets` fetches the other repos; none of these are copied into this package. The HUMOTO actors in `actors/` are copied here: Sophie is an Adobe Mixamo character and the motion comes from the HUMOTO dataset, so check both licences before sharing them outside the team. The maps and the collision boxes are derived from these models. CC BY 4.0 requires attribution wherever the worlds, maps or renders of them are published.
 
 | Model | Author | Licence |
 |---|---|---|
@@ -195,8 +205,5 @@ The worlds load the Fuel models at run time, and `fetch_world_assets` fetches th
 | aws-robomaker-hospital-world and aws-robomaker-bookstore-world (buildings and `aws_robomaker_*` models) | Amazon.com, Inc. | MIT-0 |
 | AWS RoboMaker small house models, in easynav_playgrounds | Amazon.com, Inc.; port by Intelligent Robotics Lab (EasyNavigation) | MIT-0 (models), Apache-2.0 (package) |
 | Office mesh, in clearpath_simulator | Clearpath Robotics | BSD-3-Clause |
-| The hospital's 43 OpenRobotics models (furniture, equipment and the people AWS placed; listed with versions in `tools/make_hospital_world.py`), and FemaleVisitor | OpenRobotics | CC BY 4.0 |
-| actor (walk, stand) | Mingfei | CC BY 4.0 |
-| FemaleVisitorWalk, DoctorFemaleWalk, NurseFemaleWalk, PatientWalkingCane, VisitorKidWalk | Luca | CC BY 4.0 |
-| Male visitor | OpenRobotics (Wan Yi Seow) | CC0 1.0 |
-| Standing person | OpenRobotics (made with MakeHuman) | CC0 1.0 |
+| The hospital's 33 OpenRobotics models (furniture and equipment; listed with versions in `tools/make_hospital_world.py`) | OpenRobotics | CC BY 4.0 |
+| actor (in `room.world`) | Mingfei | CC BY 4.0 |

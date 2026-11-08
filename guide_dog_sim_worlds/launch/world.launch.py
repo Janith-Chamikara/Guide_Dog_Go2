@@ -1,11 +1,11 @@
 """The Go2 simulation (unitree_go2_slam slam.launch.py) in one of this package's worlds.
 
-  ros2 launch guide_dog_sim_worlds world.launch.py                 # world:=depot
+  ros2 launch guide_dog_sim_worlds world.launch.py                 # world:=room_human_aligned
   ros2 launch guide_dog_sim_worlds world.launch.py world:=hospital
   ros2 launch guide_dog_sim_worlds world.launch.py headless:=true  # no Gazebo GUI, no RViz
 
-Each world is worlds/<world>.sdf with its Nav2 map maps/<world>.yaml (same
-frame). The robot spawns at the origin facing +x, where AMCL starts. Worlds
+Each world is worlds/<world>.sdf (or .world) with its Nav2 map maps/<world>.yaml
+(same frame). The robot spawns at the origin facing +x, where AMCL starts. Worlds
 that need third-party assets (config/assets.yaml) get them from the assets
 folder (fetch_world_assets puts them there).
 """
@@ -24,12 +24,13 @@ import yaml
 def _include_sim(context):
     share = get_package_share_directory('guide_dog_sim_worlds')
     name = LaunchConfiguration('world').perform(context)
-    world = os.path.join(share, 'worlds', name + '.sdf')
+    worlds = os.path.join(share, 'worlds')
+    world = next((os.path.join(worlds, name + ext) for ext in ('.sdf', '.world')
+                  if os.path.exists(os.path.join(worlds, name + ext))), None)
     world_map = os.path.join(share, 'maps', name + '.yaml')
-    for f in (world, world_map):
-        if not os.path.exists(f):
-            raise RuntimeError(f'{f} not found (worlds: '
-                               f'{sorted(w[:-4] for w in os.listdir(os.path.join(share, "worlds")))})')
+    if world is None or not os.path.exists(world_map):
+        raise RuntimeError(f'world {name!r}: worlds/{name}.sdf (or .world) and maps/{name}.yaml needed '
+                           f'(worlds: {sorted(os.path.splitext(w)[0] for w in os.listdir(worlds))})')
     actions = []
     assets = os.path.expanduser(LaunchConfiguration('assets').perform(context))
     with open(os.path.join(share, 'config', 'assets.yaml')) as f:
@@ -57,7 +58,8 @@ def _include_sim(context):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='depot', description='world name (worlds/<world>.sdf)'),
+        DeclareLaunchArgument('world', default_value='room_human_aligned',
+                              description='world name (worlds/<world>.sdf or .world)'),
         DeclareLaunchArgument('headless', default_value='false',
                               description='Gazebo server only (sensors still render) and no RViz'),
         DeclareLaunchArgument(

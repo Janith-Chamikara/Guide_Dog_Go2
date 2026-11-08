@@ -1,0 +1,11 @@
+world: depot
+run: 1
+world_file: /home/janithc/guide-dog-go2_ws/install/guide_dog_sim_worlds/share/guide_dog_sim_worlds/worlds/depot.sdf
+map: /home/janithc/guide-dog-go2_ws/install/guide_dog_sim_worlds/share/guide_dog_sim_worlds/maps/depot.yaml
+partition: mission_depot_1_227003
+ros_domain_id: 70
+started: '2026-11-08 09:58:02'
+stop_wall: 1794112220.217
+end_reason: arrived
+wall_s: 154.6
+killed_at_end: 3

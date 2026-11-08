@@ -97,7 +97,10 @@ def main():
                 f'simulated LiDAR, {len(vps)} viewpoints,\n# points {BAND[0]}-{BAND[1]} m above the floor\n')
         yaml.safe_dump(dict(image=os.path.basename(out) + '.pgm', mode='trinary', resolution=float(a.res),
                             origin=[round(float(acc.grid.x0), 3), round(float(acc.grid.y0), 3), 0.0], negate=0,
-                            occupied_thresh=0.65, free_thresh=0.25), f, sort_keys=False)
+                            # 0.196, not 0.25: unknown cells are 205 (occupancy 0.196...), which
+                            # map_server loads as free below 0.25 (all the unmapped space around the
+                            # building was free to Nav2), as unknown at 0.196 (as in maps/room*.yaml)
+                            occupied_thresh=0.65, free_thresh=0.196), f, sort_keys=False)
     if not a.keep:
         shutil.rmtree(work, ignore_errors=True)
     occ, free = int(acc.occupied().sum()), int(acc.free().sum())

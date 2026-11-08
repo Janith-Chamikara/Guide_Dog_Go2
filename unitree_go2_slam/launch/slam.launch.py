@@ -15,6 +15,7 @@ def generate_launch_description():
     # --- PACKAGE PATHS ---
     go2_slam_pkg = get_package_share_directory("unitree_go2_slam")
     go2_desc_pkg = get_package_share_directory("unitree_go2_description")
+    sim_worlds_pkg = get_package_share_directory("guide_dog_sim_worlds")
 
     # --- CONFIG PATHS ---
     joints_config = os.path.join(go2_slam_pkg, "config/joints/joints.yaml")
@@ -152,11 +153,14 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+        # The worlds and their maps are in guide_dog_sim_worlds (not declared in package.xml: that
+        # package's world.launch.py includes this file)
         DeclareLaunchArgument(
-            "world", default_value=os.path.join(go2_slam_pkg, "worlds/room_human_aligned.world"),
-            description="Gazebo world; worlds/room.world has a walking person instead"),
+            "world", default_value=os.path.join(sim_worlds_pkg, "worlds", "room_human_aligned.world"),
+            description="Gazebo world (default: a HUMOTO person standing ahead of the robot); "
+                        "guide_dog_sim_worlds has the others"),
         DeclareLaunchArgument(
-            "map", default_value=os.path.join(go2_slam_pkg, "maps/arena_map.yaml"),
+            "map", default_value=os.path.join(sim_worlds_pkg, "maps", "room_human_aligned.yaml"),
             description="Map for AMCL and the global costmap"),
         DeclareLaunchArgument(
             "params_file",

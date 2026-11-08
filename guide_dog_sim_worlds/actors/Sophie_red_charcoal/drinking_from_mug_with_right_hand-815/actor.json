@@ -1,0 +1,10 @@
+{
+    "source_fbx": "/home/janithc/Documents/cvpr_submission/humato_public_sophie_red_charcoal/drinking_from_mug_with_right_hand-815/drinking_from_mug_with_right_hand-815.fbx",
+    "sequence": "drinking_from_mug_with_right_hand-815",
+    "frames": 230,
+    "fps": 30,
+    "duration_sec": 7.666666666666667,
+    "props": [
+        "mug"
+    ]
+}

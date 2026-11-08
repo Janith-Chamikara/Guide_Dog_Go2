@@ -1,0 +1,28 @@
+# The worlds the mission is evaluated in (guide_dog_sim_worlds: worlds/<name>.sdf or .world,
+# maps/<name>.yaml), and guide_dog_mission's hardcoded points. These are copies: if the
+# mission's code changes, update them here.
+worlds: [room_human_aligned, room, depot, hospital, bookstore, house, office]
+
+mission:
+  # guide_state.cpp: the GUIDE goal (yaw 0)
+  destination: [8.5, -3.2]
+  # an ARRIVE counts only within this distance of the destination (ground truth): Nav2 judges
+  # the goal reached by where AMCL places the robot, so a wrong estimate can make it stop far away
+  arrive_radius_m: 1.0
+  # patrol_state.cpp
+  patrol: [[-8.0, -5.0], [5.0, 2.0], [-2.0, 4.0]]
+
+# Where the person stands (Sophie, guide_dog_sim_worlds' building.MISSION_POINTS). room.world's
+# Fuel actor walks its own script instead, so it has no fixed person point (null).
+person:
+  default: [3.5, 0.0]
+  room: null
+
+# A run ends when the FSM reaches ARRIVE (after the arrival speech), when the robot has
+# fallen over, or at these limits.
+limits:
+  mission_sim_s: 300        # sim seconds from the mission's start (PATROL)
+  wall_s: 1200              # wall seconds from the launch
+  fall_deg: 60              # |roll| or |pitch| above this for fall_hold_s means it fell
+  fall_hold_s: 2.0
+  after_arrive_s: 12        # wall seconds to let the arrival speech finish
