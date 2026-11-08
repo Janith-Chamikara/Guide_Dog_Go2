@@ -92,6 +92,29 @@ ros2 launch unitree_go2_slam slam.launch.py
 
 ```
 
+#### Running with another world
+
+The worlds and their maps are in `guide_dog_sim_worlds`:
+- the arena, as `room_human_aligned` (the default) and `room`;
+- five test worlds: `depot`, `hospital`, `bookstore`, `house` and `office`.
+
+The short way picks the world's map for you:
+
+```bash
+ros2 launch guide_dog_sim_worlds world.launch.py world:=hospital   # add headless:=true for no Gazebo GUI or RViz
+```
+
+Or give `slam.launch.py` the world and its map yourself, always as a pair from the same world:
+
+```bash
+share=$(ros2 pkg prefix guide_dog_sim_worlds)/share/guide_dog_sim_worlds
+ros2 launch unitree_go2_slam slam.launch.py world:=$share/worlds/hospital.sdf map:=$share/maps/hospital.yaml
+```
+
+- **Third-party models:** the hospital, bookstore, house and office need models that aren't on Gazebo Fuel. Run `ros2 run guide_dog_sim_worlds fetch_world_assets` once, then `source install/setup.bash` again, so that Gazebo finds them.
+- **File names:** the arena worlds are `.world` files and the test worlds are `.sdf` files.
+- **More:** see `guide_dog_sim_worlds/README.md`.
+
 ### 2. Set Initial Pose (AMCL Localization)
 
 Nav2 boots up blind. You must tell AMCL where the robot is on the map:
