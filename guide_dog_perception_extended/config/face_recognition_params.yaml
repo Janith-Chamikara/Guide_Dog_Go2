@@ -1,0 +1,48 @@
+# face_recognition_node parameters (the defaults in the node). Used by both
+# this package's face_recognition.launch.py and guide_dog_bringup's
+# guide_dog.launch.py perception:=face.
+/**:
+  ros__parameters:
+    camera_topic: "/camera/camera/color/image_raw"
+    # Built by enroll_faces. Holds face embeddings (biometric data): it stays
+    # out of the repo, readable by its owner only.
+    face_db_path: "~/.ros/guide_dog_face_db.npz"
+    # InsightFace buffalo_l pack: det_10g.onnx (SCRFD) and w600k_r50.onnx (ArcFace)
+    face_model_dir: "~/.insightface/models/buffalo_l"
+    # ONNX Runtime threads per model on the CPU (2 leaves the other cores to Nav2)
+    num_threads: 2
+    # Run the three models on the GPU with TensorRT (GPU.md). Needs the engines
+    # from `ros2 run guide_dog_perception_extended build_trt_engines.sh`
+    # (once per Jetson and TensorRT version, ~40 min). Without them, or if they
+    # do not load, each model falls back to the CPU and the node says so.
+    use_gpu: true
+    trt_engine_dir: "~/.cache/guide_dog_trt"
+    # Frames processed per second at most (0: every frame). On the GPU the node
+    # could take all 30 camera frames, but each still costs CPU (conversion,
+    # resizing, sorting boxes); 10 is ~3x the 3.7 per second on the CPU
+    max_rate: 10.0
+    # YOLOv8n person score to look for a face in the box (lower than
+    # perception_node's 0.80: only a recognized face makes a target)
+    person_threshold: 0.5
+    # SCRFD face score
+    face_threshold: 0.5
+    # Cosine similarity to an enrolled person's mean embedding. Starting
+    # value from dev-randil, not tuned on this robot yet: see the frame log.
+    similarity_threshold: 0.45
+    # Faces narrower than this are not identified
+    min_face_px: 32
+    # Person boxes searched for a face per frame while no one is recognized
+    max_candidates: 2
+    # Seconds between face checks of a recognized person
+    reverify_sec: 2.0
+    # Seconds a recognized person may be out of the person detector's view
+    # before the name is dropped
+    hold_sec: 2.0
+    # Also publish a person whose face was not found, as "Person". Off for
+    # main_fsm (it would stop for anyone); guide_dog_host turns it on to
+    # confirm LiDAR candidates, also people facing away.
+    publish_people: false
+    # Per-frame CSV in ~/.ros/log/face_recognition_* (names with times)
+    frame_log: true
+    # Annotated 640 px frames on /face_recognition/debug_image
+    debug_image: false

@@ -1,0 +1,201 @@
+# lidar_tracker (guide_dog_tracking). Steps follow src/plan.new.md, section 3.
+lidar_tracker:
+  ros__parameters:
+    cloud_topic: /lidar_points
+    map_topic: /map
+    odom_frame: odom
+    base_frame: base_link
+    # How long to wait for odom -> base_link at the cloud's last point (s).
+    # The cloud arrives ~0.11 s after its stamp (its first point).
+    tf_timeout: 0.1
+
+    # ---- Step 1: preprocessing ----
+    # Horizontal distance from the sensor (m). 0.4 as in the scan slices.
+    # LV-DOT crops at 10 m; a person there gets ~65 points (plan, section 4).
+    min_range: 0.4
+    max_range: 10.0
+    # Height band in odom z (m, floor at ~0). odom_to_tf passes the Go2's
+    # roll/pitch, so 1 deg of error lifts the floor by 0.17 m at 10 m.
+    min_height: 0.2
+    max_height: 2.1
+    # Robot body in base_link (m): points inside are self-hits (legs, head).
+    # base_link is ~0.3 m above the floor; the Hesai is at x +0.2, z +0.12.
+    body_box_min: [-0.45, -0.25, -0.40]
+    body_box_max: [0.45, 0.25, 0.35]
+    # Voxel grid in odom (m), each voxel averaged; 0 keeps every point.
+    # Also merges the XT16's dual returns.
+    voxel_size: 0.1
+    # Deskewing: each point is moved with the robot pose at its own time
+    # (per-point "timestamp", Jetson clock), odom -> base_link looked up every
+    # deskew_step (s) over the scan. The stamp is the first point's time and
+    # the last comes 0.1 s later: at 0.9 rad/s the robot has turned 5.2 deg
+    # (0.45 m at 5 m). Synthetic turn at 0.9 rad/s (2026-10-20, one person):
+    # 1.0 candidate per scan with deskew, 3.6 without (smeared walls).
+    deskew: true
+    deskew_step: 0.01
+
+    # ---- Step 2: map match and map foreground ----
+    # AMCL's pose is corrected for each scan by matching the scan to the map,
+    # and foreground is on only while that match is good. AMCL's covariance
+    # is not used: 2026-10-20 its spread grew to 0.20 m / 6.2 deg while the
+    # robot walked and turned and stayed there once it stopped (AMCL updates
+    # only on motion), which turned foreground off, while the scan fit the
+    # map best 0.11 m / 1.2 deg from AMCL's pose. false: AMCL's pose as is,
+    # foreground always on.
+    map_match: true
+    # Points used for the match (odom z, m), around the slice the map was
+    # built from (/scan_loc, 0.1-0.5 m above the LiDAR): ~700 voxels per scan
+    match_min_height: 0.5
+    match_max_height: 1.0
+    # A point on a wall scores 1, falling to 0 at this distance (m). Within
+    # half of it, the point is a hit.
+    match_distance: 0.2
+    # Search window around AMCL's pose (m, and deg about the robot). A best
+    # pose on its edge turns foreground off: AMCL may be further off (the map
+    # moved 1.0 m was refused).
+    match_window_xy: 0.4
+    match_window_yaw_deg: 5.0
+    # Needed for foreground: points in the match, and the fraction of them
+    # that are hits. 2026-10-20, standing: 63-64 % at the corrected pose
+    # (59 % at AMCL's); with the map 1 m off, 43 % at the window's edge.
+    match_min_points: 50
+    match_min_hit_fraction: 0.3
+    # Each match starts from the last good one while it is at most
+    # match_hold_time (s) old and within match_max_from_amcl (m, deg) of
+    # AMCL's pose; otherwise from AMCL's pose. Odom is continuous, so the
+    # last match is still right to a few cm. Walking at ~0.6 m/s
+    # (2026-10-20), AMCL lagged 0.3-0.4 m, and starting from it put the best
+    # pose on the window's edge in 26-44 % of the scans.
+    match_hold_time: 2.0
+    match_max_from_amcl: 1.0
+    match_max_from_amcl_deg: 10.0
+    # Points within this distance of an occupied map cell are background (m):
+    # covers what the match leaves and walls hit above or below the map's
+    # slice
+    inflation_radius: 0.2
+    # Cells >= this are occupied (map_server trinary: 100, 0, -1 unknown)
+    occupied_threshold: 65
+    # AMCL's pose, for its covariance in the status line only
+    pose_topic: /amcl_pose
+
+    # ---- Step 3: clusters ----
+    # Foreground points closer than this in x-y join a cluster (m), z ignored
+    cluster_tolerance: 0.25
+    # Smaller groups are noise (points after the voxel grid; a person at
+    # 10 m gives ~65 raw points, ~15-20 voxels)
+    cluster_min_points: 4
+
+    # ---- Step 3b: cut clusters that tracks overlap ----
+    # Clustering joins anything closer than cluster_tolerance, so two people
+    # side by side, or a person against furniture, become one cluster. A
+    # confirmed or coasting track claims a cluster when split_claim_points of
+    # its points lie within the track's reach (half its average length +
+    # split_margin + its position uncertainty). A cluster claimed by tracks
+    # at least split_min_separation apart (closer: two tracks on one object)
+    # and longer than each by split_extra_length, with a candidate track, a
+    # moving track, or a track labelled candidate in most detections so far
+    # (a new one) among them, is cut: each point to the nearest claiming
+    # track.
+    # Synthetic scene "together" (two people 0.05 m apart for ~1.3 s per
+    # pass, 2026-10-22): without it, 11-13 IDs per person in 40 s. Without
+    # the candidate-or-moving condition, long furniture with several tracks
+    # along it was cut up to 4 times per scan in the bags, and the pieces
+    # became more false candidate tracks.
+    split_merged: true
+    split_claim_points: 3
+    split_margin: 0.15
+    split_min_separation: 0.3
+    split_extra_length: 0.15
+    # Only within this range of the LiDAR (m): the range the mission acts on;
+    # further out the XT16's rings are over 0.2 m apart, too few points to
+    # cut reliably, and far furniture passes as a candidate there (bag empty:
+    # without this limit, still up to ~2 cuts per scan with nobody around)
+    split_max_range: 6.0
+
+    # ---- Step 4: candidates, by a person's shape (geometry only) ----
+    # A candidate is not a person yet: the camera has to confirm it.
+    # Footprint along the main axis and across it (m), measured between voxel
+    # centres (up to a voxel smaller than the object). The minimum drops thin
+    # slivers at the edges of pillars and walls (3-8 cm on 2026-10-20); a
+    # person seen side-on is ~0.25 m deep.
+    shape_max_length: 1.0
+    shape_max_width: 0.8
+    shape_min_length: 0.15
+    # A person stands on the floor: lowest point at most this high (m).
+    # Drops things on top of mapped furniture and door frames (2026-10-20:
+    # clusters from 1.2 m and 1.9 m up). Desks are ~0.75 m.
+    shape_max_bottom_height: 0.8
+    # Top must reach this (m above the floor), or near the robot the top of
+    # what the LiDAR sees there: the ring at upper - margin (sensor frame),
+    # tilted by the robot's pitch and roll from TF, at the cluster's range.
+    # 1.2 m keeps chairs and low tables out (2026-10-20 their tops were
+    # 0.46-0.74 m) and seated people in.
+    shape_min_top_height: 1.2
+    lidar_upper_fov_deg: 15.0
+    lidar_fov_margin_deg: 3.0
+
+    # ---- Step 5: tracking (src/plan.tracking.md) ----
+    # Every cluster is followed over scans in odom with a constant-velocity
+    # Kalman filter. A track and a cluster can pair when their squared
+    # position distance, in units of the track's uncertainty, is at most
+    # track_gate (9.21: 99 % of real matches in 2D) and they are at most
+    # track_max_distance apart (m). Among those, the pairs with the lowest
+    # total score are picked one-to-one; size and top-height differences add
+    # to the score, divided by what counts as normal for them.
+    track_gate: 9.21
+    track_max_distance: 1.5
+    # Noise of a cluster's centre (m), how quickly people change velocity
+    # (m/s^2), velocity uncertainty of a new track (m/s). First guesses.
+    track_position_noise: 0.12
+    track_accel_noise: 1.5
+    track_initial_speed_std: 1.0
+    # Velocity fades towards zero with this time constant (s), so a track
+    # that is not seen slows down instead of running off; speed limit (m/s).
+    # Bag walk_around (2026-10-21): the walker's coasting track ran off at
+    # 2.1 m/s (twice walking speed) and lost them.
+    track_velocity_decay_time: 1.5
+    track_max_speed: 2.0
+    # Still mode, only for tracks that are not candidates: slower than
+    # track_still_speed (m/s) for track_still_time (s). The filter then
+    # allows track_still_accel_noise (m/s^2) and track_still_position_noise
+    # (m: static objects' tracks jittered 0.03-0.07 m in walk_around, people
+    # 0.12), so its search area shrinks to ~0.2 m and a person walking close
+    # past cannot drag it off; it coasts up to track_still_coast_time (s),
+    # e.g. while a passer-by hides it. In walk_around, chairs' tracks took the
+    # walker's detections twice in 60 s.
+    track_still_speed: 0.2
+    track_still_time: 2.0
+    track_still_accel_noise: 0.05
+    track_still_position_noise: 0.06
+    track_still_coast_time: 3.0
+    # A walking person's footprint varied a lot (2026-10-20: median 0.63 x
+    # 0.39 m, 90 % up to 0.75 x 0.58 m), so size is only a weak cue. The top
+    # only counts when the LiDAR saw above it.
+    track_length_scale: 0.20
+    track_width_scale: 0.15
+    track_height_scale: 0.25
+    # How much one detection moves a track's average size and top (0-1)
+    track_size_smoothing: 0.2
+    # Tentative -> confirmed (published) after track_confirm_hits detections
+    # in the last track_confirm_window scans; a tentative track goes after
+    # track_tentative_misses scans in a row without one; a confirmed track
+    # coasts on prediction for up to track_coast_time (s): behind a pillar,
+    # merged with furniture, foreground off for a moment
+    track_confirm_hits: 3
+    track_confirm_window: 5
+    track_tentative_misses: 3
+    track_coast_time: 1.0
+    # A track is a candidate track when it was a candidate in at least
+    # track_candidate_fraction of its last track_candidate_window detections,
+    # once it has track_candidate_min_votes (a person labelled "too low" in
+    # 4 % of scans on 2026-10-20 stays a candidate track). Still only
+    # person-shaped: the camera confirms whether it is a person.
+    track_candidate_window: 20
+    track_candidate_fraction: 0.6
+    track_candidate_min_votes: 5
+    # Moving: faster than track_moving_speed (m/s) for track_moving_speed_time
+    # (s), or moved track_moving_distance (m) within track_moving_window (s)
+    track_moving_speed: 0.3
+    track_moving_speed_time: 1.0
+    track_moving_distance: 0.5
+    track_moving_window: 2.0

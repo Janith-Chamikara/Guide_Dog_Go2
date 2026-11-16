@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>guide_dog_host</name>
+  <version>0.0.0</version>
+  <description>Host mode mission: wait at a station, find people with the LiDAR, confirm them with the camera, recognise them, guide them (src/plan.host_mode.md)</description>
+  <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>yasmin</depend>
+  <depend>yasmin_ros</depend>
+  <depend>yasmin_viewer</depend>
+  <depend>nav2_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>guide_dog_interfaces</depend>
+  <depend>unitree_api</depend>
+  <depend>unitree_go</depend>
+
+  <!-- Started by the launch files; the RealSense driver is not listed so that
+       a build does not pull it in (it is slow to build on the Jetson) -->
+  <exec_depend>guide_dog_bringup</exec_depend>
+  <exec_depend>guide_dog_navigation</exec_depend>
+  <exec_depend>guide_dog_tracking</exec_depend>
+  <exec_depend>guide_dog_audio</exec_depend>
+  <exec_depend>guide_dog_perception</exec_depend>
+  <exec_depend>guide_dog_perception_extended</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

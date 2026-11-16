@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>guide_dog_perception_extended</name>
+  <version>0.1.0</version>
+  <description>
+    Face recognition for the guide dog: YOLOv8n person detection plus
+    InsightFace (SCRFD + ArcFace) on each person's head region. Publishes the
+    recognized person on /detected_face, in place of guide_dog_perception's
+    anonymous "Person". Includes enroll_faces to build the face database from
+    photos or from the robot's camera.
+  </description>
+  <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>guide_dog_interfaces</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <!-- The YOLOv8n person model is the one installed by guide_dog_perception -->
+  <exec_depend>guide_dog_perception</exec_depend>
+  <!-- face_recognition.launch.py can start the camera itself -->
+  <exec_depend>realsense2_camera</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- insightface and onnxruntime are pip packages: see requirements.txt -->
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
