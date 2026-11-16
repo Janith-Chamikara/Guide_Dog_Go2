@@ -62,7 +62,7 @@ There are two missions. Only one runs at a time (both offer `/start_mission` and
 | Mission | Package | What the robot does |
 |---|---|---|
 | **Host mode** (default) | `guide_dog_host` (`host_fsm`) | Waits at its station and watches all around with the LiDAR. Engages people who walk up and stop, walk towards it, or stop a few metres away. Turns to them, confirms with the camera, recognises enrolled faces, greets and guides them, checks that they follow, returns. Declines people it does not know |
-| **Patrol** | `guide_dog_mission` (`main_fsm`) | Walks three waypoints, spins 360° at each one looking for a person with the camera, turns to them, greets and guides them to a fixed destination |
+| **Patrol** | `guide_dog_patrol` (`main_fsm`) | Walks three waypoints, spins 360° at each one looking for a person with the camera, turns to them, greets and guides them to a fixed destination |
 
 Why two: the camera only sees ±35°, so with the camera alone the robot has to walk and spin to find anyone (patrol). With the LiDAR tracker it can stand still and see who comes from any direction (host mode).
 
@@ -94,9 +94,9 @@ The live state is at `http://<jetson-ip>:8000`.
 |---|---|---|---|---|
 | `guide_dog_host` | C++ | `host_fsm`: the host mission (13 states, YASMIN) | Host mode | [README](guide_dog_host/README.md), [OVERVIEW](guide_dog_host/OVERVIEW.md), [STATION](guide_dog_host/STATION.md), [ALGORITHMS](guide_dog_host/ALGORITHMS.md), [NAV2_GOALS](guide_dog_host/NAV2_GOALS.md) |
 | `guide_dog_tracking` | C++ | `lidar_tracker`: 360° person-shaped candidates and tracks from the Hesai LiDAR, by geometry and the known map; no machine learning, 6-7 ms per scan | Host mode | [README](guide_dog_tracking/README.md), [OVERVIEW](guide_dog_tracking/OVERVIEW.md), [ALGORITHMS](guide_dog_tracking/ALGORITHMS.md) |
-| `guide_dog_perception_extended` | Python | `face_recognition_node` (YOLOv8n person boxes, InsightFace faces; TensorRT on the Jetson's GPU by default) and `enroll_faces` | Host mode (default); patrol optional | [README](guide_dog_perception_extended/README.md), [GPU](guide_dog_perception_extended/GPU.md) |
-| `guide_dog_perception` | Python | `perception_node`: YOLOv8n person detector on ONNX Runtime, CPU (model `yolov8n_384x640.onnx`), no names | Patrol; host mode with `perception:=person` | |
-| `guide_dog_mission` | C++ | `main_fsm`: the patrol mission (YASMIN) | Patrol | |
+| `guide_dog_face_recognition` | Python | `face_recognition_node` (YOLOv8n person boxes, InsightFace faces; TensorRT on the Jetson's GPU by default) and `enroll_faces` | Host mode (default); patrol optional | [README](guide_dog_face_recognition/README.md), [GPU](guide_dog_face_recognition/GPU.md) |
+| `guide_dog_person_detector` | Python | `perception_node`: YOLOv8n person detector on ONNX Runtime, CPU (model `yolov8n_384x640.onnx`), no names | Patrol; host mode with `perception:=person` | |
+| `guide_dog_patrol` | C++ | `main_fsm`: the patrol mission (YASMIN) | Patrol | |
 | `guide_dog_audio` | C++ / Python | `tts_node` (speech on the Go2's speaker), `go2_rtc_keepalive`, venv setup script | Both | |
 | `guide_dog_interfaces` | msg / srv | `DetectedFace.msg`, `Speak.srv` | Both | |
 | `guide_dog_base` | C++ | `cmd_vel_bridge`: `/cmd_vel` → Go2 sport API Move, with acceleration smoothing | Both | |
@@ -133,7 +133,7 @@ Models and data outside the repo:
 | What | Where | Note |
 |---|---|---|
 | InsightFace `buffalo_l` (`det_10g.onnx`, `w600k_r50.onnx`) | `~/.insightface/models/buffalo_l/` | Downloaded on first use. **Non-commercial research licence** |
-| TensorRT engines for the face node | built once per Jetson | `ros2 run guide_dog_perception_extended build_trt_engines.sh` |
+| TensorRT engines for the face node | built once per Jetson | `ros2 run guide_dog_face_recognition build_trt_engines.sh` |
 | Enrolled faces | `~/.ros/guide_dog_face_db.npz` | Biometric data: never in this repository |
 
 ## How it works
@@ -203,7 +203,7 @@ Four rules shape the graph: every visit ends back at the station; losing the cam
 
 ### Patrol mission state machine
 
-`guide_dog_mission`, the camera-only mission:
+`guide_dog_patrol`, the camera-only mission:
 
 ```mermaid
 stateDiagram-v2
@@ -298,8 +298,8 @@ Two nodes publish `DetectedFace` (`center_offset_x` in [-1, 1], positive means r
 
 | Node | Package | What | Speed |
 |---|---|---|---|
-| `face_recognition_node` | `guide_dog_perception_extended` | Person boxes (YOLOv8n) and faces (InsightFace SCRFD + ArcFace). `name` is an enrolled name, `"Unknown"` (a face nobody enrolled) or `"Person"` (a body, no face) | TensorRT on the GPU by default, 9-35x faster than on the CPU; falls back to the CPU without the engines. `max_rate` 10 frames/s |
-| `perception_node` | `guide_dog_perception` | The most confident COCO "person" (confidence > 0.5), as `name="Person"` | ONNX Runtime on the CPU, about 3.7 detections/s |
+| `face_recognition_node` | `guide_dog_face_recognition` | Person boxes (YOLOv8n) and faces (InsightFace SCRFD + ArcFace). `name` is an enrolled name, `"Unknown"` (a face nobody enrolled) or `"Person"` (a body, no face) | TensorRT on the GPU by default, 9-35x faster than on the CPU; falls back to the CPU without the engines. `max_rate` 10 frames/s |
+| `perception_node` | `guide_dog_person_detector` | The most confident COCO "person" (confidence > 0.5), as `name="Person"` | ONNX Runtime on the CPU, about 3.7 detections/s |
 
 Host mode uses the face node (`perception:=face`, the default); the patrol mission uses `perception_node` (it treats any name other than `"Unknown"` as a target).
 
@@ -348,9 +348,9 @@ Sensors: Hesai XT16 LiDAR on the back and Intel RealSense camera in front, both 
 - Person detection (`perception_node`): ONNX Runtime for the system Python 3.8 (`/usr/bin/python3 -m pip install --user onnxruntime==1.19.2`, the version on the robot). PyTorch and `ultralytics` are not needed.
 - Face recognition (`face_recognition_node`, host mode):
   ```bash
-  PYENV_VERSION=system /usr/bin/python3 -m pip install --user -r src/guide_dog_perception_extended/requirements.txt
+  PYENV_VERSION=system /usr/bin/python3 -m pip install --user -r src/guide_dog_face_recognition/requirements.txt
   ```
-  The InsightFace models download on first use; details in [its README](guide_dog_perception_extended/README.md#setup-once).
+  The InsightFace models download on first use; details in [its README](guide_dog_face_recognition/README.md#setup-once).
 - Audio helpers: a Python 3.10 or newer (the setup script defaults to pyenv's 3.11.9)
 
 ### Workspace
@@ -383,18 +383,18 @@ cd ~/unitree_ros_ws
 colcon build --packages-up-to guide_dog_host       # host mode and everything it needs (includes the patrol mission's packages)
 src/guide_dog_audio/scripts/setup_venv.sh          # once: creates venv/ (needs internet)
 source install/setup.bash
-ros2 run guide_dog_perception_extended build_trt_engines.sh   # once per Jetson: the face node's GPU engines
+ros2 run guide_dog_face_recognition build_trt_engines.sh   # once per Jetson: the face node's GPU engines
 ```
 
 Notes:
 
-- `guide_dog_host` depends on `guide_dog_bringup`, `guide_dog_tracking` and `guide_dog_perception_extended`, so `--packages-up-to guide_dog_host` builds the whole robot stack. For the patrol mission alone, `--packages-up-to guide_dog_bringup` is enough.
+- `guide_dog_host` depends on `guide_dog_bringup`, `guide_dog_tracking` and `guide_dog_face_recognition`, so `--packages-up-to guide_dog_host` builds the whole robot stack. For the patrol mission alone, `--packages-up-to guide_dog_bringup` is enough.
 - Rebuild `guide_dog_interfaces` first after changing `.msg` or `.srv` files, and `unitree_msgs` before anything that uses `unitree_go` or `unitree_api`.
 - The build also builds the patched `nav2_behavior_tree`. Add `--cmake-args -DBUILD_TESTING=OFF` to skip its tests.
 - Launch files, parameter files and maps are installed copies. Rebuild the package after editing them (`guide_dog_host` for `host_mission.yaml`, `guide_dog_navigation` for Nav2 params and maps).
 - The Jetson is slow. Avoid rebuilding `realsense-ros` and `yasmin` unless you changed them, for example:
   ```bash
-  colcon build --packages-select guide_dog_interfaces guide_dog_tracking guide_dog_host guide_dog_perception_extended
+  colcon build --packages-select guide_dog_interfaces guide_dog_tracking guide_dog_host guide_dog_face_recognition
   ```
 - On the robot, `python3` is pyenv's 3.11, which has no `rclpy`. If `ros2` CLI tools fail, set `PYENV_VERSION=system`.
 
@@ -468,10 +468,10 @@ Open http://192.168.123.18:8000 from the laptop. The viewer must bind to an addr
 |---|---|
 | Patrol app layer, base and Nav2 already running | `ros2 launch guide_dog_bringup guide_dog.launch.py viewer_host:=0.0.0.0 viewer_port:=8000` |
 | LiDAR tracker, base and Nav2 already running (`start_robot.sh app:=false`) | `ros2 launch guide_dog_tracking lidar_tracker.launch.py`; RViz config: `laptop/rviz/lidar_tracker.rviz` |
-| Face recognition with the camera | `ros2 launch guide_dog_perception_extended face_recognition.launch.py` (add `camera:=false debug_image:=true` next to a running camera) |
-| Person detection only | `ros2 launch realsense2_camera rs_launch.py initial_reset:=true`, then `ros2 run guide_dog_perception perception_node` |
+| Face recognition with the camera | `ros2 launch guide_dog_face_recognition face_recognition.launch.py` (add `camera:=false debug_image:=true` next to a running camera) |
+| Person detection only | `ros2 launch realsense2_camera rs_launch.py initial_reset:=true`, then `ros2 run guide_dog_person_detector perception_node` |
 
-`perception_node` loads the ONNX model installed with `guide_dog_perception` (`share/guide_dog_perception/models/yolov8n_384x640.onnx`; override with `model_path`) and exits if the file is missing or not an `.onnx` file. It takes about 140 ms per frame on the CPU with `num_threads` 2 (the default, which leaves the other cores to Nav2). PyTorch was dropped because on the Jetson's CPU it took 0.7 to 1.4 s per frame. <details>
+`perception_node` loads the ONNX model installed with `guide_dog_person_detector` (`share/guide_dog_person_detector/models/yolov8n_384x640.onnx`; override with `model_path`) and exits if the file is missing or not an `.onnx` file. It takes about 140 ms per frame on the CPU with `num_threads` 2 (the default, which leaves the other cores to Nav2). PyTorch was dropped because on the Jetson's CPU it took 0.7 to 1.4 s per frame. <details>
 <summary>How the <code>.onnx</code> model was exported</summary>
 
 The `.onnx` file was exported with ultralytics 8.3.168:
@@ -512,7 +512,7 @@ The console also gets one status line a minute. The thresholds, `period_sec` and
 
 ## Enrolling a person
 
-The robot recognises people by face only after they are enrolled. Host mode guides only enrolled people, and greets them by name; everyone else hears "Hmm, I am not looking for you". Full details, options and warnings: [`guide_dog_perception_extended/README.md`](guide_dog_perception_extended/README.md).
+The robot recognises people by face only after they are enrolled. Host mode guides only enrolled people, and greets them by name; everyone else hears "Hmm, I am not looking for you". Full details, options and warnings: [`guide_dog_face_recognition/README.md`](guide_dog_face_recognition/README.md).
 
 > [!IMPORTANT]
 > **Ask first.** A face embedding is biometric data. Enrol only people who agreed, and tell them that it is stored on the robot (`~/.ros/guide_dog_face_db.npz`, never in this repository), that the robot says their name out loud, and that with the default voice (Google TTS) the greeting with their name is sent to Google the first time it is said.
@@ -523,7 +523,7 @@ The robot recognises people by face only after they are enrolled. Host mode guid
    ```
 2. Enrol, with the name the robot should say:
    ```bash
-   ros2 run guide_dog_perception_extended enroll_faces camera "Alex"
+   ros2 run guide_dog_face_recognition enroll_faces camera "Alex"
    ```
    The person stands alone in front of the robot, 1.5-4 m away, looking at the camera and turning their head a little; the tool takes 10 samples and saves them. From photos instead: `enroll_faces photos <dir>` with one folder per person (`<dir>/Alex/*.jpg`).
 3. For host mode, store their greeting on the robot for offline use: with the robot launch stopped and internet available, run `tools/host/cache_phrases.sh` from the workspace root.
@@ -531,8 +531,8 @@ The robot recognises people by face only after they are enrolled. Host mode guid
 A running `face_recognition_node` picks up the change within 2 s. To see who is enrolled, or to remove someone who no longer uses the robot or withdraws their agreement:
 
 ```bash
-ros2 run guide_dog_perception_extended enroll_faces list
-ros2 run guide_dog_perception_extended enroll_faces remove "Alex"
+ros2 run guide_dog_face_recognition enroll_faces list
+ros2 run guide_dog_face_recognition enroll_faces remove "Alex"
 ```
 
 > [!NOTE]
@@ -551,7 +551,7 @@ cd ~/unitree_ros_ws/src/guide_dog_navigation/maps
 ros2 run guide_dog_navigation save_map <name>
 ```
 
-Rebuild `guide_dog_navigation` to install the new map, or pass `map:=<path to yaml>` to the launch. Then update the points that are in map coordinates: the station and destination in `guide_dog_host/config/host_mission.yaml`, and the patrol waypoints and guide destination of `guide_dog_mission` (see [Configuration](#configuration)). The LiDAR tracker uses the same map, so a map that matches the floor well also matters for it.
+Rebuild `guide_dog_navigation` to install the new map, or pass `map:=<path to yaml>` to the launch. Then update the points that are in map coordinates: the station and destination in `guide_dog_host/config/host_mission.yaml`, and the patrol waypoints and guide destination of `guide_dog_patrol` (see [Configuration](#configuration)). The LiDAR tracker uses the same map, so a map that matches the floor well also matters for it.
 
 ## Configuration
 
@@ -561,11 +561,11 @@ Rebuild `guide_dog_navigation` to install the new map, or pass `map:=<path to ya
 | What the robot says in host mode | `guide_dog_host/include/guide_dog_host/quotes.hpp` |
 | LiDAR tracker parameters | `guide_dog_tracking/config/lidar_tracker.yaml` |
 | Face recognition (thresholds, GPU, rate) | `face_recognition_node` parameters (`similarity_threshold`, `use_gpu`, `max_rate`); see its README |
-| Patrol waypoints | `guide_dog_mission/src/states/patrol_state.cpp` (`map` frame, `floor_15` coordinates) |
-| Patrol guide destination | `guide_dog_mission/src/states/guide_state.cpp` |
+| Patrol waypoints | `guide_dog_patrol/src/states/patrol_state.cpp` (`map` frame, `floor_15` coordinates) |
+| Patrol guide destination | `guide_dog_patrol/src/states/guide_state.cpp` |
 | Nav2 parameters | `guide_dog_navigation/config/nav2_params_dwb.yaml`, `nav2_params_rpp.yaml`. Keep them in sync outside `controller_server.FollowPath` and the local inflation layer |
-| Patrol person-detection debounce | `min_detections_`, `max_detection_gap_sec_` in `guide_dog_mission/include/guide_dog_mission/states/patrol_state.hpp` |
-| Patrol ALIGN controller (gain, yaw rate range, tolerances, settle time, timeouts, camera field of view) | `guide_dog_mission/include/guide_dog_mission/states/align_state.hpp` |
+| Patrol person-detection debounce | `min_detections_`, `max_detection_gap_sec_` in `guide_dog_patrol/include/guide_dog_patrol/states/patrol_state.hpp` |
+| Patrol ALIGN controller (gain, yaw rate range, tolerances, settle time, timeouts, camera field of view) | `guide_dog_patrol/include/guide_dog_patrol/states/align_state.hpp` |
 | YOLO model and CPU threads (`perception_node`) | parameters `model_path` (must be an `.onnx` file), `num_threads` (default 2) |
 | Velocity limits and smoothing | `cmd_vel_bridge` parameters (`max_vx`, `max_vy`, `max_wz`, `accel_*`, `decel_*`, `smooth`) in `guide_dog_base/src/cmd_vel_bridge.cpp` |
 | Speech engine and voice | `tts_node` parameters (`engine`, `gtts_lang`, `voice`, `rate_wpm`, `rtc_wait_sec`) |
@@ -591,8 +591,8 @@ To add a state: a header in `include/<package>/states/`, a source in `src/states
 | Nav2 aborts with "transform too old" | DDS multicast lag on `eth0`. Use the shipped `cyclonedds_eth.xml`, which limits multicast to discovery (`AllowMulticast=spdp`) |
 | `ros2` CLI errors about `rclpy` | pyenv's Python is active. Set `PYENV_VERSION=system` |
 | Nav2 reports a goal reached immediately, or the robot keeps driving while the FSM is IDLE | The patched `nav2_behavior_tree` is not loaded. Build it and source `~/unitree_ros_ws/install/setup.bash` before starting Nav2 (the start scripts do) |
-| `perception_node` exits at startup | The model file is missing or is not an `.onnx` file. Rebuild `guide_dog_perception` or check `model_path` |
-| Face recognition is slow | The TensorRT engines are missing, so it runs on the CPU. Build them: `ros2 run guide_dog_perception_extended build_trt_engines.sh` |
+| `perception_node` exits at startup | The model file is missing or is not an `.onnx` file. Rebuild `guide_dog_person_detector` or check `model_path` |
+| Face recognition is slow | The TensorRT engines are missing, so it runs on the CPU. Build them: `ros2 run guide_dog_face_recognition build_trt_engines.sh` |
 
 ## Known limitations
 
@@ -603,11 +603,11 @@ To add a state: a header in `include/<package>/states/`, a source in `src/states
   - Groups are served one person at a time; APPROACH walks at Nav2's speed; one station only.
 - **Tracker**: the "moving" flag is unreliable while the robot itself moves (WATCH does not use it). Far static objects can become candidate tracks; WATCH's "walked 1 m" rule keeps them from being engaged.
 - **Patrol mission**: waypoints and the guide destination are hardcoded for `floor_15`, without yaw. With `perception_node` there is no face recognition: any detected person is a target. The Go2 did not turn at commanded yaw rates up to about 0.3 rad/s, so patrol ALIGN (minimum 0.15 rad/s) can stop a few degrees off and alternate with SCAN; host mode solved this with pulses.
-- **Tests**: there are no functional tests. The Python packages only have the standard ament lint tests. `colcon test` for `guide_dog_perception` crashes before running (the setuptools in `~/.local` ships a typeguard pytest plugin that the system pytest rejects), so run the linters directly:
+- **Tests**: there are no functional tests. The Python packages only have the standard ament lint tests. `colcon test` for `guide_dog_person_detector` crashes before running (the setuptools in `~/.local` ships a typeguard pytest plugin that the system pytest rejects), so run the linters directly:
   ```bash
-  ament_flake8 src/guide_dog_perception && ament_pep257 src/guide_dog_perception
+  ament_flake8 src/guide_dog_person_detector && ament_pep257 src/guide_dog_person_detector
   ```
-- **Licences**: most packages do not declare a license yet (`TODO` in `package.xml`). `guide_dog_navigation` is MIT and `guide_dog_perception_extended` Apache-2.0. The third-party packages keep their own licenses; the InsightFace models are non-commercial.
+- **Licences**: most packages do not declare a license yet (`TODO` in `package.xml`). `guide_dog_navigation` is MIT and `guide_dog_face_recognition` Apache-2.0. The third-party packages keep their own licenses; the InsightFace models are non-commercial.
 
 ## Documentation
 
@@ -619,7 +619,7 @@ To add a state: a header in `include/<package>/states/`, a source in `src/states
 | [guide_dog_host/ALGORITHMS.md](guide_dog_host/ALGORITHMS.md) | The host maths: track geometry, miss distance, camera-LiDAR matching, turning, APPROACH |
 | [guide_dog_host/NAV2_GOALS.md](guide_dog_host/NAV2_GOALS.md) | Why APPROACH and GUIDE run their own Nav2 goal loop |
 | [guide_dog_tracking/README.md](guide_dog_tracking/README.md), [OVERVIEW.md](guide_dog_tracking/OVERVIEW.md), [ALGORITHMS.md](guide_dog_tracking/ALGORITHMS.md) | The LiDAR tracker: pipeline and parameters with measurements, the plain-language story, the maths |
-| [guide_dog_perception_extended/README.md](guide_dog_perception_extended/README.md), [GPU.md](guide_dog_perception_extended/GPU.md) | Face recognition, enrolling, the GPU engines |
+| [guide_dog_face_recognition/README.md](guide_dog_face_recognition/README.md), [GPU.md](guide_dog_face_recognition/GPU.md) | Face recognition, enrolling, the GPU engines |
 | [laptop/README.md](laptop/README.md) | The operator laptop's setup |
 
 ## Acknowledgements

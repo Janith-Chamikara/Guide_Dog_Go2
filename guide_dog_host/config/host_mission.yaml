@@ -9,7 +9,7 @@
     station_x: -7.2758965492248535
     station_y: 2.932074785232544
     station_yaw_deg: 0.0
-    # The destination (the goal) people are guided to: guide_dog_mission's
+    # The destination (the goal) people are guided to: guide_dog_patrol's
     # GUIDE goal, and the name the robot says for it ("I will take you to
     # the lab", "We have arrived at the lab"). The name follows "to" / "at".
     destination_x: -11.744701385498047

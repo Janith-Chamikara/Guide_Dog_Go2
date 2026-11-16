@@ -27,7 +27,7 @@ Example, with the follow check on a second thread:
 
 | Option | How the follow check would work | Verdict |
 |---|---|---|
-| **A.** `ActionState` + cancel from a callback (how `guide_dog_mission`'s PATROL stops for a person) | A callback on another thread watches the person and calls `cancel_state()` | The race above |
+| **A.** `ActionState` + cancel from a callback (how `guide_dog_patrol`'s PATROL stops for a person) | A callback on another thread watches the person and calls `cancel_state()` | The race above |
 | **B.** `ActionState` + its feedback handler | Check the person each time Nav2 reports progress, cancel from there | Same cancel, same race |
 | **C.** yasmin `Concurrence` (states in parallel: walk + watch) | The "watch" state ends when the person falls behind | Our yasmin waits for **every** state to finish (`concurrence.cpp` joins all threads), so "watch" must still cancel "walk" itself: same race, plus two threads |
 | **D.** Patch yasmin's `ActionState` | Clear `goal_handle` in the result callback, catch `UnknownGoalHandleError` in `cancel_state()` | Would make A and B safe, but changes vendored code that every Nav2 state uses; needs its own tests, like the `nav2_behavior_tree` patch |
@@ -63,4 +63,4 @@ This is not a new pattern. APPROACH has worked this way since 2026-11-03, becaus
 
 ## Found on the way: patrol mode has this race
 
-`guide_dog_mission`'s PATROL stops for a person exactly like option A: `PatrolState::face_callback` calls `cancel_state()` with no `try`/`catch` (`src/guide_dog_mission/src/states/patrol_state.cpp`). If the camera confirms a person at the moment the robot reaches a waypoint, `main_fsm` could stop the same way. Not seen on the robot so far; not fixed (2026-11-12).
+`guide_dog_patrol`'s PATROL stops for a person exactly like option A: `PatrolState::face_callback` calls `cancel_state()` with no `try`/`catch` (`src/guide_dog_patrol/src/states/patrol_state.cpp`). If the camera confirms a person at the moment the robot reaches a waypoint, `main_fsm` could stop the same way. Not seen on the robot so far; not fixed (2026-11-12).

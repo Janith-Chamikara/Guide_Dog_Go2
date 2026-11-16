@@ -2,7 +2,7 @@
 
 New here? [OVERVIEW.md](OVERVIEW.md) explains the approach and what was found and changed, in plain words; [ALGORITHMS.md](ALGORITHMS.md) gives the maths and algorithms of each step, built and planned.
 
-Finds people all around the Go2 with the Hesai XT16 LiDAR, using geometry only (no learned model). The LiDAR only proposes **candidates** in 360°: clusters and tracks that are person-shaped (footprint and height). It never calls anything a person; the camera (`guide_dog_perception`) is what confirms that a candidate is a person (state ORIENT, planned).
+Finds people all around the Go2 with the Hesai XT16 LiDAR, using geometry only (no learned model). The LiDAR only proposes **candidates** in 360°: clusters and tracks that are person-shaped (footprint and height). It never calls anything a person; the camera (`guide_dog_person_detector`) is what confirms that a candidate is a person (state ORIENT, planned).
 
 Status: steps 1-5 of the plan in [`plan.new.md`](../plan.new.md) (section 3) are implemented in one node, `lidar_tracker`; step 5, tracking, follows [`plan.tracking.md`](../plan.tracking.md) and is tested on synthetic scenes only so far. The outputs are debug topics for RViz; nothing in the mission uses them yet.
 

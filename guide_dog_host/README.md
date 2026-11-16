@@ -4,7 +4,7 @@ The robot waits at a **station**, finds people with the **LiDAR**, lets the **ca
 
 How the code works, state by state, with the key code: [OVERVIEW.md](OVERVIEW.md). How the robot behaves at the station, and what it did in the first runs on the robot: [STATION.md](STATION.md). The maths (track geometry, the miss distance, camera-LiDAR matching, turning, the APPROACH goal): [ALGORITHMS.md](ALGORITHMS.md). Why APPROACH and GUIDE run their own Nav2 loop instead of yasmin's `ActionState`: [NAV2_GOALS.md](NAV2_GOALS.md).
 
-It has the same structure as `guide_dog_mission`: one `yasmin` state machine, one shared node, one header and one source per state, spoken lines through `/announce` and `/speak`. It runs **instead of** `guide_dog_mission` (both offer `/start_mission`), never next to it.
+It has the same structure as `guide_dog_patrol`: one `yasmin` state machine, one shared node, one header and one source per state, spoken lines through `/announce` and `/speak`. It runs **instead of** `guide_dog_patrol` (both offer `/start_mission`), never next to it.
 
 ## Running
 
@@ -32,7 +32,7 @@ ros2 service call /start_mission std_srvs/srv/Trigger
 | `host_params_file` | `config/host_mission.yaml` | `host_fsm`'s parameters. Not called `params_file`: Nav2's `navigation.launch.py` sets that one, launch arguments are global on Foxy, and on 2026-11-03 `host_fsm` got the Nav2 yaml, ran on its defaults and sent GO_HOME to (0, 0). It now logs an error at start when the station and destination are both (0, 0) |
 | `controller`, `map`, `viewer_host`, `viewer_port`, `app_delay` | as in `robot.launch.py` | |
 
-Parameters: [`config/host_mission.yaml`](config/host_mission.yaml). **The station is a placeholder** (patrol waypoint 1) until it is chosen (plan decision 1). The destination (the goal) is `guide_dog_mission`'s, with the name the robot says for it: `destination_name` ("the lab"; it follows "to" and "at").
+Parameters: [`config/host_mission.yaml`](config/host_mission.yaml). **The station is a placeholder** (patrol waypoint 1) until it is chosen (plan decision 1). The destination (the goal) is `guide_dog_patrol`'s, with the name the robot says for it: `destination_name` ("the lab"; it follows "to" and "at").
 
 ## The states
 
@@ -49,7 +49,7 @@ IDLE → GO_HOME → WATCH → ORIENT → (APPROACH) → ALIGN → IDENTIFY → 
 | WATCH | Picks someone from the LiDAR tracks: a candidate within 6 m that walked at least 1 m and (1) walked up and stopped within 2.5 m, (2) is heading for the robot within 4 m, or (3) stopped within 5 m. Queue: rule, then waiting longest, then nearest. Skips the ignore list | CANDIDATE → ORIENT |
 | ORIENT | Turns to the track (LiDAR bearing at 10 Hz); the camera must see a person at the track's heading | IN_VIEW (person, ≤ 2.5 m) → ALIGN; FAR → APPROACH; NOT_CONFIRMED (3 s in view, ≤ 5 m, no person: object ignored) → WATCH; LOST → WATCH |
 | APPROACH | Nav2 goal 2 m in front of them, re-sent when they move 0.5 m (at most 1/s); camera keeps checking | REACHED → ALIGN; NOT_CONFIRMED, LEFT (walking away 3 s, or > 5 m from the station), LOST → RETURN |
-| ALIGN | Centres the person in the image (`guide_dog_mission`'s turn-and-pulse control) | ALIGNED → IDENTIFY; LOST_FACE → ORIENT; LOST → RETURN |
+| ALIGN | Centres the person in the image (`guide_dog_patrol`'s turn-and-pulse control) | ALIGNED → IDENTIFY; LOST_FACE → ORIENT; LOST → RETURN |
 | IDENTIFY | Keeps facing them, waits up to 5 s for an enrolled name | IDENTIFIED → GREET; NOT_IDENTIFIED → DECLINE; LOST_FACE → ORIENT; LOST → RETURN |
 | DECLINE | Not an enrolled person (since 2026-11-12, the user's choice): says so through `/speak`, ignores the track while it is tracked | AT_STATION (only turned) → WATCH; AWAY (APPROACH walked) → RETURN |
 | GREET | `/speak`; the name only with `speak_names` (see Privacy); the track is now served. With `greet_wave` (on, being tried since 2026-11-05) it also waves a front paw (sport API Hello) and waits for the robot's reply that the wave is over (~4.7 s, at most `wave_timeout` 8 s) plus `wave_settle` 1 s before GUIDE; on the robot 2026-11-05: 4 of 4 visits, reply after 4.7-4.8 s, the person kept their track ID | SPOKEN / FAILED → GUIDE |
@@ -58,7 +58,7 @@ IDLE → GO_HOME → WATCH → ORIENT → (APPROACH) → ALIGN → IDENTIFY → 
 | ARRIVE | `/speak` goodbye | DONE → RETURN |
 | RETURN | Same as GO_HOME | succeeded → WATCH; aborted → IDLE |
 
-Shared helpers, used by several states: `TrackWatcher` (reads `/lidar_tracker/tracks`: range, bearing, closing speed, distance walked, time slow, per track), `HeadingController` (turns in place to an IMU heading; the ALIGN controller from `guide_dog_mission`), `PersonCamera` (places each `/detected_face` as a heading, so it can be matched with a LiDAR track), `IgnoreList` (served tracks; objects the camera rejected, while they stay where they are).
+Shared helpers, used by several states: `TrackWatcher` (reads `/lidar_tracker/tracks`: range, bearing, closing speed, distance walked, time slow, per track), `HeadingController` (turns in place to an IMU heading; the ALIGN controller from `guide_dog_patrol`), `PersonCamera` (places each `/detected_face` as a heading, so it can be matched with a LiDAR track), `IgnoreList` (served tracks; objects the camera rejected, while they stay where they are).
 
 ## What the robot says
 

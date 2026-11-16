@@ -147,7 +147,7 @@ Every name counts as a person ("Person", "Unknown", an enrolled name). ALIGN and
 
 ## 6. Turning in place
 
-`src/heading_controller.cpp` (the ALIGN controller from `guide_dog_mission`)
+`src/heading_controller.cpp` (the ALIGN controller from `guide_dog_patrol`)
 
 The Go2 does not follow small turn rates: in a turn test through `cmd_vel_bridge` (2026-10-09), 0.4-0.5 rad/s nudged it a few degrees and stopped, 0.6 gave ~0.25 rad/s, 0.8 gave ~0.6 rad/s, starting ~0.35 s after the command and coasting 0-10° after it. So the controller has four modes, one step every 20 ms. With the target heading $h^*$ and the IMU yaw $\psi$:
 

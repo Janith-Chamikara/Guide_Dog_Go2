@@ -1,6 +1,6 @@
 """Full mission with face recognition: robot.launch.py with camera:=true perception:=face.
 
-Like robot_camera.launch.py, but face_recognition_node (guide_dog_perception_extended)
+Like robot_camera.launch.py, but face_recognition_node (guide_dog_face_recognition)
 publishes /detected_face instead of perception_node: PATROL and SCAN stop only
 for people enrolled with enroll_faces, and the detection carries their name.
 Faces that match no one go out as "Unknown", which the FSM ignores.

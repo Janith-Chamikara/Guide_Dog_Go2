@@ -81,7 +81,7 @@ install(DIRECTORY launch config
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
-  # No copyright headers yet (as guide_dog_mission); cpplint off, as in the
+  # No copyright headers yet (as guide_dog_patrol); cpplint off, as in the
   # other guide_dog C++ packages
   set(ament_cmake_copyright_FOUND TRUE)
   set(ament_cmake_cpplint_FOUND TRUE)
