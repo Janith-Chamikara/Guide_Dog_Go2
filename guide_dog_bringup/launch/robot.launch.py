@@ -76,7 +76,7 @@ def generate_launch_description():
             default_value='person',
             choices=['person', 'face'],
             description='With camera:=true: person = stop for any person; face = only for '
-                        'people enrolled with enroll_faces (guide_dog_perception_extended)'),
+                        'people enrolled with enroll_faces (guide_dog_face_recognition)'),
         DeclareLaunchArgument(
             'perception_images',
             default_value='0.0',

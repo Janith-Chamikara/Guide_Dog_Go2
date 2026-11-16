@@ -11,7 +11,7 @@
 #include "guide_dog_host/track_watcher.hpp"
 #include "guide_dog_host/types.hpp"
 
-// What every state gets: the one shared node (as in guide_dog_mission), the
+// What every state gets: the one shared node (as in guide_dog_patrol), the
 // parameters, and the helpers the states share
 struct HostContext
 {

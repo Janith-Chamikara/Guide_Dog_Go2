@@ -31,8 +31,8 @@ def generate_launch_description():
         default_value='person',
         choices=['person', 'face'],
         description='With camera:=true, what publishes /detected_face: person = any '
-                    'person (guide_dog_perception), face = only enrolled people, by name '
-                    '(guide_dog_perception_extended)'
+                    'person (guide_dog_person_detector), face = only enrolled people, by name '
+                    '(guide_dog_face_recognition)'
     )
 
     perception_images_arg = DeclareLaunchArgument(
@@ -76,9 +76,9 @@ def generate_launch_description():
             actions=[
                 # perception:=person: YOLOv8 person detector, any person
                 Node(
-                    package='guide_dog_perception',
+                    package='guide_dog_person_detector',
                     executable='perception_node',
-                    name='guide_dog_perception',
+                    name='guide_dog_person_detector',
                     output='screen',
                     parameters=[{'debug_image_sec': LaunchConfiguration('perception_images')}],
                     condition=LaunchConfigurationEquals('perception', 'person')
@@ -86,12 +86,12 @@ def generate_launch_description():
                 # perception:=face: person detector + face recognition, only
                 # enrolled people (named), unknown faces as "Unknown"
                 Node(
-                    package='guide_dog_perception_extended',
+                    package='guide_dog_face_recognition',
                     executable='face_recognition_node',
                     name='face_recognition_node',
                     output='screen',
                     parameters=[PathJoinSubstitution([
-                        FindPackageShare('guide_dog_perception_extended'),
+                        FindPackageShare('guide_dog_face_recognition'),
                         'config', 'face_recognition_params.yaml'])],
                     condition=LaunchConfigurationEquals('perception', 'face')
                 ),
@@ -116,8 +116,8 @@ def generate_launch_description():
 
         # 6. Start the Yasmin state machine / mission control
         Node(
-            package='guide_dog_mission',
+            package='guide_dog_patrol',
             executable='main_fsm', 
-            name='guide_dog_mission'
+            name='guide_dog_patrol'
         )
     ])

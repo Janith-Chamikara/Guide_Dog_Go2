@@ -10,7 +10,7 @@
 
 // Host mode (src/plan.host_mode.md): the robot waits at a station, finds
 // people with the LiDAR, confirms them with the camera, recognises them and
-// guides them. One node shared by every state, as guide_dog_mission's main_fsm.
+// guides them. One node shared by every state, as guide_dog_patrol's main_fsm.
 class HostMission : public rclcpp::Node
 {
 public:

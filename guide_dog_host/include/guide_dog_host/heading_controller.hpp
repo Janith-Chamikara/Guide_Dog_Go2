@@ -13,7 +13,7 @@
 // a detection (its frame was taken 0.2-0.5 s before it arrives). One
 // instance, shared by ORIENT, APPROACH, ALIGN and IDENTIFY.
 //
-// The control is guide_dog_mission's ALIGN controller, taken out of the state.
+// The control is guide_dog_patrol's ALIGN controller, taken out of the state.
 // The Go2 does not follow small yaw rates (in-place test 2026-10-09, through
 // the cmd_vel bridge): at 0.4-0.5 rad/s it nudges a few degrees and stops;
 // 0.6 gives ~0.25 rad/s, 0.7 ~0.4, 0.8 ~0.6 after about a second. It starts
@@ -53,7 +53,7 @@ private:
   rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_pub_;
   rclcpp::Subscription<unitree_go::msg::SportModeState>::SharedPtr state_sub_;
 
-  // As in ALIGN (guide_dog_mission/align_state.hpp)
+  // As in ALIGN (guide_dog_patrol/align_state.hpp)
   const double k_yaw_ = 1.5;               // rad/s per rad of heading error
   const double min_yaw_rate_ = 0.6;        // rad/s; below ~0.5 the Go2 stops turning
   const double max_yaw_rate_ = 0.8;

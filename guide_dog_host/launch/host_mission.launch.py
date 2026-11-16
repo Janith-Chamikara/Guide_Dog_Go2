@@ -25,7 +25,7 @@ def generate_launch_description():
     share = get_package_share_directory('guide_dog_host')
     bringup_share = get_package_share_directory('guide_dog_bringup')
     tracking_share = get_package_share_directory('guide_dog_tracking')
-    face_share = get_package_share_directory('guide_dog_perception_extended')
+    face_share = get_package_share_directory('guide_dog_face_recognition')
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -78,7 +78,7 @@ def generate_launch_description():
                 get_package_share_directory('realsense2_camera'), 'launch', 'rs_launch.py')),
             launch_arguments={'initial_reset': 'true'}.items()),
         Node(
-            package='guide_dog_perception_extended',
+            package='guide_dog_face_recognition',
             executable='face_recognition_node',
             name='face_recognition_node',
             output='both',
@@ -90,9 +90,9 @@ def generate_launch_description():
             ],
             condition=LaunchConfigurationEquals('perception', 'face')),
         Node(
-            package='guide_dog_perception',
+            package='guide_dog_person_detector',
             executable='perception_node',
-            name='guide_dog_perception',
+            name='guide_dog_person_detector',
             output='both',
             condition=LaunchConfigurationEquals('perception', 'person')),
 

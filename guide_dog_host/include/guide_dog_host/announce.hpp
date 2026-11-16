@@ -5,7 +5,7 @@
 
 #include <string>
 
-// Spoken status lines, as in guide_dog_mission/announce.hpp: tts_node plays
+// Spoken status lines, as in guide_dog_patrol/announce.hpp: tts_node plays
 // them on the Go2 speaker. Fire-and-forget, so a state never waits on speech;
 // tts_node keeps only the newest line while it is busy. Use the /speak service
 // instead when the state must wait for the words (GREET, ARRIVE).

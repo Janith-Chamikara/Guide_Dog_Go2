@@ -13,11 +13,11 @@
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>guide_dog_base</exec_depend>
   <exec_depend>guide_dog_navigation</exec_depend>
-  <exec_depend>guide_dog_mission</exec_depend>
+  <exec_depend>guide_dog_patrol</exec_depend>
   <exec_depend>guide_dog_monitor</exec_depend>
   <exec_depend>guide_dog_audio</exec_depend>
-  <exec_depend>guide_dog_perception</exec_depend>
-  <exec_depend>guide_dog_perception_extended</exec_depend>
+  <exec_depend>guide_dog_person_detector</exec_depend>
+  <exec_depend>guide_dog_face_recognition</exec_depend>
   <exec_depend>go2_description</exec_depend>
   <exec_depend>hesai_ros_driver</exec_depend>
   <exec_depend>realsense2_camera</exec_depend>

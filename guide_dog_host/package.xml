@@ -31,8 +31,8 @@
   <exec_depend>guide_dog_navigation</exec_depend>
   <exec_depend>guide_dog_tracking</exec_depend>
   <exec_depend>guide_dog_audio</exec_depend>
-  <exec_depend>guide_dog_perception</exec_depend>
-  <exec_depend>guide_dog_perception_extended</exec_depend>
+  <exec_depend>guide_dog_person_detector</exec_depend>
+  <exec_depend>guide_dog_face_recognition</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
