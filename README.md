@@ -362,7 +362,7 @@ Sensors: Hesai XT16 LiDAR on the back and Intel RealSense camera in front, both 
 ```
 
 ```bash
-git clone https://github.com/Quad-Kinematics/guide-dog-go2.git ~/unitree_ros_ws/src
+git clone https://github.com/Janith-Chamikara/Guide_Dog_Go2.git ~/unitree_ros_ws/src
 # add the third-party packages to ~/unitree_ros_ws/src (see the table above)
 ```
 
