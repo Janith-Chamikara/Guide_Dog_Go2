@@ -1,5 +1,6 @@
 # Source on the laptop, in every terminal that should talk to the Go2:
-#   source ~/go2_laptop/setup.bash
+#   source <this folder on the laptop>/setup.bash
+# The laptop needs only this laptop/ folder, not the rest of the repository.
 # Sets up ROS 2 (Jazzy unless ROS_DISTRO is already set) with the robot's DDS
 # settings: CycloneDDS, domain 0, on the 192.168.123.x Ethernet interface.
 

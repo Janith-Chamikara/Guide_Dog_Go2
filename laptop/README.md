@@ -1,7 +1,13 @@
 # Laptop side: RViz over the Ethernet cable
 
-Files for the laptop that views the robot. Nothing here runs on the Jetson, and
-this folder is not a ROS package.
+This folder is for watching the robot in RViz from a laptop, outside the robot:
+the laptop's ROS 2 and CycloneDDS settings and the RViz configs. The laptop
+needs only this folder, not the rest of the repository. Nothing here runs on
+the Jetson, and this folder is not a ROS package.
+
+In this approach the laptop and the robot are on the same network, connected
+by an Ethernet cable: the laptop is 192.168.123.100 and the robot
+192.168.123.18.
 
 | File | What |
 |---|---|
@@ -22,17 +28,9 @@ been tested yet.
 # 1. CycloneDDS for ROS 2 (Jazzy ships Fast DDS by default)
 sudo apt install ros-jazzy-rmw-cyclonedds-cpp
 
-# 2. Copy this folder from the robot
-scp -r unitree@192.168.123.18:~/unitree_ros_ws/src/laptop ~/go2_laptop
+# 2. Put this laptop/ folder on the laptop (only this folder), e.g. at ~/laptop
 
-# 3. The Ethernet port needs 192.168.123.100/24 (skip if it already has it)
-ip -4 addr | grep 192.168.123                  # already set?
-nmcli device status                            # find the Ethernet device, e.g. enp3s0
-sudo nmcli con add type ethernet ifname enp3s0 con-name go2 \
-  ipv4.method manual ipv4.addresses 192.168.123.100/24
-sudo nmcli con up go2
-
-# 4. Optional: let CycloneDDS get its 10 MB receive buffer (until reboot)
+# 3. Optional: let CycloneDDS get its 10 MB receive buffer (until reboot)
 sudo sysctl -w net.core.rmem_max=10485760
 ```
 
@@ -51,19 +49,12 @@ ros2 launch guide_dog_tracking lidar_tracker.launch.py     # second terminal
 On the laptop:
 
 ```bash
-source ~/go2_laptop/setup.bash
+cd ~/laptop                                    # where you put this folder
+source setup.bash
 ping -c 2 192.168.123.18
 ros2 topic list | grep -E "lidar_tracker|^/map$"           # robot topics visible?
 ros2 topic hz /lidar_tracker/foreground                    # ~10 Hz while subscribed
-rviz2 -d ~/go2_laptop/rviz/simple.rviz        # or tracking.rviz for everything
-```
-
-After `git pull` or a change on the robot, copy the files again to get new
-configs. Copy the contents, not the folder: step 2 again would put a second
-copy in `~/go2_laptop/laptop`.
-
-```bash
-scp -r 'unitree@192.168.123.18:~/unitree_ros_ws/src/laptop/*' ~/go2_laptop/
+rviz2 -d rviz/simple.rviz                     # or rviz/tracking.rviz for everything
 ```
 
 In RViz, set the robot's pose with "2D Pose Estimate" first. The tracker then
@@ -119,6 +110,7 @@ What the displays show (`tracking.rviz`; the older config has the first part):
   `echo $RMW_IMPLEMENTATION $ROS_DOMAIN_ID` (should be `rmw_cyclonedds_cpp 0`),
   run `ros2 daemon stop`, and check the cable with `ping`.
 - Error about the network interface at startup: no interface has a
-  192.168.123.x address (cable unplugged, or step 3 not done).
+  192.168.123.x address (cable unplugged, or the laptop is not set to
+  192.168.123.100).
 - Topics listed but RViz shows nothing: the fixed frame is `map`, so AMCL must
   have a pose. Check `ros2 topic echo /tf --once` for `map` → `odom`.
