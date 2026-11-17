@@ -105,18 +105,18 @@ The live state is at `http://<jetson-ip>:8000`.
 | `guide_dog_monitor` | Python | `system_monitor`: uptime, load, memory, temperatures, network, Go2 battery and per-node CPU of a run, to CSV | Tool | |
 | `laptop/` | config (not a package) | For the laptop that views the robot: CycloneDDS config, environment script, RViz configs | Tool | [README](laptop/README.md) |
 
-### Third-party packages (not in this repository)
+### Third-party packages (included)
 
-The workspace also needs these in `src/`. They are kept out of git (listed in `.git/info/exclude` on the robot):
+These are copied into this repository as plain files, so one clone has everything the robot builds. Exact versions, licences and local changes: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-| Directory | Source | Version on the robot | Needed for |
+| Directory | Source | Version | Needed for |
 |---|---|---|---|
 | `yasmin/` | https://github.com/uleroboticsgroup/yasmin | 6.1.1 (+1 commit, `0b42c472`) | Both state machines, the viewer |
 | `realsense-ros/` | https://github.com/IntelRealSense/realsense-ros | 4.55.1 | Camera |
 | `HesaiLidar_ROS_2.0/` | https://github.com/HesaiTechnology/HesaiLidar_ROS_2.0 (clone with `--recursive` for the SDK submodule) | v2.0.11 (+6 commits, `96be4a1`) | LiDAR |
 | `unitree_msgs/` | `unitree_api` and `unitree_go` from [unitree_ros2](https://github.com/unitreerobotics/unitree_ros2) (`cyclonedds_ws/src/unitree`) | must match the robot's SDK | Talking to the Go2 |
 | `go2_description/` | Go2 URDF (`xacro/robot_VLP.xacro`), copied from `~/go2_desc_ws` on the robot | | TF, RViz |
-| `nav2_behavior_tree/` | `nav2_behavior_tree/` from [navigation2](https://github.com/ros-navigation/navigation2) tag 0.4.7 (commit `a947ab5`), plus one local patch to `include/nav2_behavior_tree/bt_action_node.hpp` | 0.4.7, patched (the patch is in its own local git repo on the robot: `git -C src/nav2_behavior_tree log -p`) | Correct Nav2 goal results |
+| `nav2_behavior_tree/` | `nav2_behavior_tree/` from [navigation2](https://github.com/ros-navigation/navigation2) tag 0.4.7 (commit `a947ab5`), plus two local patches (`bt_action_node.hpp`, `pipeline_sequence.cpp`; see [THIRD_PARTY.md](THIRD_PARTY.md)) | 0.4.7, patched | Correct Nav2 goal results |
 
 > [!IMPORTANT]
 > Keep the `unitree_msgs` `.msg` files identical to the robot's SDK. DDS matches messages by their type definitions, so any difference breaks communication with the Go2.
@@ -124,7 +124,7 @@ The workspace also needs these in `src/`. They are kept out of git (listed in `.
 <details>
 <summary>Why the patched <code>nav2_behavior_tree</code></summary>
 
-`nav2_behavior_tree` overrides the copy in `/opt/ros/foxy` (same version 0.4.7). The patch, backported from Humble, makes `BtActionNode` ignore results that arrive before the new goal's response. Without it, a late result for the previous goal (a cancelled FollowPath, an unfinished replan) became the new goal's result: Nav2 reported "arrived" at once, and an orphaned FollowPath kept driving the robot while the FSM was IDLE. `guide_dog_navigation` depends on it, so `colcon build --packages-up-to guide_dog_bringup` builds it. `bt_navigator` loads the BT plugins by name through `LD_LIBRARY_PATH`, so the override only applies when the workspace is sourced (the start scripts do this).
+`nav2_behavior_tree` overrides the copy in `/opt/ros/foxy` (same version 0.4.7). The patch, backported from Humble, makes `BtActionNode` ignore results that arrive before the new goal's response. Without it, a late result for the previous goal (a cancelled FollowPath, an unfinished replan) became the new goal's result: Nav2 reported "arrived" at once, and an orphaned FollowPath kept driving the robot while the FSM was IDLE. A second patch makes `PipelineSequence` start again from its first child after a cancel, so the next goal no longer "succeeds" at once on the old path. `guide_dog_navigation` depends on it, so `colcon build --packages-up-to guide_dog_bringup` builds it. `bt_navigator` loads the BT plugins by name through `LD_LIBRARY_PATH`, so the override only applies when the workspace is sourced (the start scripts do this).
 
 </details>
 
@@ -342,7 +342,7 @@ Sensors: Hesai XT16 LiDAR on the back and Intel RealSense camera in front, both 
   sudo apt install ros-foxy-navigation2 ros-foxy-nav2-bringup \
       ros-foxy-nav2-regulated-pure-pursuit-controller ros-foxy-slam-toolbox \
       ros-foxy-pointcloud-to-laserscan ros-foxy-robot-state-publisher ros-foxy-xacro \
-      ros-foxy-cv-bridge ros-foxy-tf2-geometry-msgs
+      ros-foxy-cv-bridge ros-foxy-tf2-geometry-msgs ros-foxy-velodyne-description
   ```
 - System libraries: `libespeak-ng1`, `nlohmann-json3-dev`, `libssl-dev`, and librealsense2
 - Person detection (`perception_node`): ONNX Runtime for the system Python 3.8 (`/usr/bin/python3 -m pip install --user onnxruntime==1.19.2`, the version on the robot). PyTorch and `ultralytics` are not needed.
@@ -357,13 +357,12 @@ Sensors: Hesai XT16 LiDAR on the back and Intel RealSense camera in front, both 
 
 ```
 ~/unitree_ros_ws/
-├── src/        this repository, plus the third-party packages above
+├── src/        this repository (third-party packages included)
 └── venv/       Python venv for gTTS and the WebRTC keepalive (created below)
 ```
 
 ```bash
 git clone https://github.com/Janith-Chamikara/Guide_Dog_Go2.git ~/unitree_ros_ws/src
-# add the third-party packages to ~/unitree_ros_ws/src (see the table above)
 ```
 
 ### Build
@@ -607,7 +606,7 @@ To add a state: a header in `include/<package>/states/`, a source in `src/states
   ```bash
   ament_flake8 src/guide_dog_person_detector && ament_pep257 src/guide_dog_person_detector
   ```
-- **Licences**: most packages do not declare a license yet (`TODO` in `package.xml`). `guide_dog_navigation` is MIT and `guide_dog_face_recognition` Apache-2.0. The third-party packages keep their own licenses; the InsightFace models are non-commercial.
+- **Licences**: most packages do not declare a license yet (`TODO` in `package.xml`). `guide_dog_navigation` is MIT and `guide_dog_face_recognition` Apache-2.0. The third-party packages keep their own licenses ([THIRD_PARTY.md](THIRD_PARTY.md)); the InsightFace models are non-commercial.
 
 ## Documentation
 
