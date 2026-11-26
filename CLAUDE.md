@@ -27,7 +27,7 @@ Tests are the ament lint defaults only (flake8, pep257, copyright for Python pac
 colcon test --packages-select guide_dog_audio && colcon test-result --verbose
 ```
 
-`ros2 launch guide_dog_bringup bringup.launch.py` (args `auto_start:=true`, `viewer:=false`, `mission_delay:=35.0`, `venv:=`, `perception_dir:=`, plus the slam args) runs everything below in one launch. It sets the venv `PYTHONPATH` and the perception CWD itself, and delays `main_fsm` until Nav2 is up.
+`ros2 launch guide_dog_bringup bringup.launch.py` (args `auto_start:=true`, `viewer:=false`, `mission_delay:=35.0`, `venv:=`, `perception_dir:=`, plus the slam args) runs everything below in one launch. Its `world:=` is a `guide_dog_sim_worlds` world name (`hospital`) or a world file, and an empty `map:=` (the default) means that world's own map (a world file from elsewhere needs `map:=`); `resolve_world()` turns them into the paths `slam.launch.py` takes. It sets the venv `PYTHONPATH` and the perception CWD itself, and delays `main_fsm` until Nav2 is up.
 
 Manual bringup (each in its own sourced terminal):
 

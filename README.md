@@ -104,9 +104,14 @@ colcon build --packages-select guide_dog_patrol
 ```bash
 ros2 launch guide_dog_bringup bringup.launch.py               # then: ros2 service call /start_mission std_srvs/srv/Trigger
 ros2 launch guide_dog_bringup bringup.launch.py auto_start:=true
+ros2 launch guide_dog_bringup bringup.launch.py world:=hospital auto_start:=true   # in another world
 ```
 
-This starts `slam.launch.py`, perception, text to speech, the YASMIN viewer (http://localhost:5000) and, after `mission_delay` (35 s), `main_fsm`. It sets the venv `PYTHONPATH` and the perception working directory for you. Other arguments: `world:=`, `map:=`, `params_file:=`, `headless:=true`, `viewer:=false`, `venv:=<path>`, `perception_dir:=<path>`.
+This starts `slam.launch.py`, perception, text to speech, the YASMIN viewer (http://localhost:5000) and, after `mission_delay` (35 s), `main_fsm`. It sets the venv `PYTHONPATH` and the perception working directory for you.
+
+- **`world:=`:** a world name from `guide_dog_sim_worlds` (`room_human_aligned`, the default, `room`, `depot`, `hospital`, `bookstore`, `house` or `office`), or the path to a world file.
+- **`map:=`:** leave it out for a `guide_dog_sim_worlds` world, which then gets its own map. A world file from elsewhere needs `map:=<path>`.
+- **Other arguments:** `params_file:=`, `headless:=true`, `viewer:=false`, `venv:=<path>`, `perception_dir:=<path>`.
 
 **Or one terminal per command**
 
@@ -139,6 +144,8 @@ The short way picks the world's map for you:
 ```bash
 ros2 launch guide_dog_sim_worlds world.launch.py world:=hospital   # add headless:=true for no Gazebo GUI or RViz
 ```
+
+For the whole mission in that world, use the all-in-one launch above with the same name: `ros2 launch guide_dog_bringup bringup.launch.py world:=hospital`.
 
 Or give `slam.launch.py` the world and its map yourself, always as a pair from the same world:
 

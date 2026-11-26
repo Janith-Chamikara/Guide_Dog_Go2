@@ -58,11 +58,11 @@ Common to all five:
   - The GUIDE destination (8.5, -3.2) is on open floor, reachable round her (an 11.7–11.8 m walk in every world).
   - Of the three patrol waypoints, the depot and hospital have all three on open floor, the office two, the bookstore and house one. The robot sees Sophie as the patrol starts, which cancels it.
   - Each generator checks the points against the map (`building.check_mission_points`).
-- **Running the mission in one:**
+- **Running the mission in one:** give `guide_dog_bringup` the world's name; it picks the world's map too.
   ```bash
-  share=$(ros2 pkg prefix guide_dog_sim_worlds)/share/guide_dog_sim_worlds
-  ros2 launch guide_dog_bringup bringup.launch.py world:=$share/worlds/hospital.sdf map:=$share/maps/hospital.yaml
+  ros2 launch guide_dog_bringup bringup.launch.py world:=hospital
   ```
+  A world file and map path also work: `world:=$share/worlds/hospital.sdf map:=$share/maps/hospital.yaml`, with `share=$(ros2 pkg prefix guide_dog_sim_worlds)/share/guide_dog_sim_worlds`.
 
 ### depot
 
