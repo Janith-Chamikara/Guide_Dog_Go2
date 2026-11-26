@@ -5,7 +5,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription,
-    OpaqueFunction, TimerAction)
+    OpaqueFunction, SetLaunchConfiguration, TimerAction)
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -16,6 +16,46 @@ def workspace_root():
     # <ws>/install/guide_dog_person_detector/share/guide_dog_person_detector -> <ws>
     share = get_package_share_directory("guide_dog_person_detector")
     return os.path.abspath(os.path.join(share, "..", "..", "..", ".."))
+
+
+def resolve_world(context):
+    """Turns world:= and map:= into the files slam.launch.py needs.
+
+    world:= is a world file, or the name of one in guide_dog_sim_worlds (depot gives
+    worlds/depot.sdf, or .world). Without map:=, a guide_dog_sim_worlds world gets its own
+    map (maps/<name>.yaml); another world file needs map:=.
+    """
+    worlds_pkg = get_package_share_directory("guide_dog_sim_worlds")
+    worlds_dir = os.path.join(worlds_pkg, "worlds")
+    world = LaunchConfiguration("world").perform(context)
+    world_map = LaunchConfiguration("map").perform(context)
+
+    if os.path.isfile(world):
+        world = os.path.abspath(world)
+        in_pkg = (os.path.realpath(os.path.dirname(world))
+                  == os.path.realpath(worlds_dir))
+        name = os.path.splitext(os.path.basename(world))[0] if in_pkg else None
+    else:
+        name = world
+        world = next((os.path.join(worlds_dir, name + ext) for ext in (".sdf", ".world")
+                      if os.path.isfile(os.path.join(worlds_dir, name + ext))), None)
+        if world is None:
+            known = sorted({os.path.splitext(w)[0] for w in os.listdir(worlds_dir)})
+            raise RuntimeError(
+                f"world {name!r}: no such file, and guide_dog_sim_worlds has no "
+                f"worlds/{name}.sdf or .world (worlds: {', '.join(known)})")
+
+    if not world_map:
+        if name is None:
+            raise RuntimeError(
+                f"world {world!r} is not one of guide_dog_sim_worlds' worlds: give its map "
+                "with map:=")
+        world_map = os.path.join(worlds_pkg, "maps", name + ".yaml")
+        if not os.path.isfile(world_map):
+            raise RuntimeError(f"world {name!r}: no map {world_map}; give one with map:=")
+
+    return [SetLaunchConfiguration("world", world),
+            SetLaunchConfiguration("map", world_map)]
 
 
 def launch_app_nodes(context):
@@ -73,7 +113,6 @@ def generate_launch_description():
     slam_launch = os.path.join(
         get_package_share_directory("unitree_go2_slam"), "launch", "slam.launch.py")
     slam_pkg = get_package_share_directory("unitree_go2_slam")
-    worlds_pkg = get_package_share_directory("guide_dog_sim_worlds")
 
     slam = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(slam_launch),
@@ -87,10 +126,11 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument(
-            "world",
-            default_value=os.path.join(worlds_pkg, "worlds", "room_human_aligned.world")),
+            "world", default_value="room_human_aligned",
+            description="World name in guide_dog_sim_worlds (depot, hospital, ...) or a world file"),
         DeclareLaunchArgument(
-            "map", default_value=os.path.join(worlds_pkg, "maps", "room_human_aligned.yaml")),
+            "map", default_value="",
+            description="Nav2 map; empty: the guide_dog_sim_worlds world's own map"),
         DeclareLaunchArgument(
             "params_file",
             default_value=os.path.join(slam_pkg, "config", "nav2", "nav2_params.yaml")),
@@ -107,6 +147,7 @@ def generate_launch_description():
                               description="Seconds to wait for Nav2 before starting main_fsm"),
         DeclareLaunchArgument("auto_start", default_value="false",
                               description="Call /start_mission after main_fsm starts"),
+        OpaqueFunction(function=resolve_world),  # before slam: it reads world and map
         slam,
         OpaqueFunction(function=launch_app_nodes),
     ])
