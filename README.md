@@ -17,7 +17,7 @@ This repository holds the ROS packages only. Clone it **as the `src/` folder** o
 
 ```bash
 mkdir -p ~/guide-dog-go2_ws
-git clone -b simulation <repo-url> ~/guide-dog-go2_ws/src
+git clone -b sim-debian/gazebo <repo-url> ~/guide-dog-go2_ws/src
 cd ~/guide-dog-go2_ws
 ```
 
