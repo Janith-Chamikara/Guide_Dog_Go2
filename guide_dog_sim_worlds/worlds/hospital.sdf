@@ -8,7 +8,7 @@
   - The robot spawns at the origin facing +x (slam.launch.py): in the lobby, facing the
     lifts. The building is at (-7.3, -2.9) turned -90 deg, so its own
     point (-2.9, 7.3) is the origin and its +y is +x. This placement fits
-    guide_dog_mission's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
+    guide_dog_patrol's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
     destination (8.5, -3.2) in front of the lift landing.
   - From hospital.world: everything but its ground plane and sun (this world has its own)
     and the ceiling (removed so that the GUI can look in), and the people AWS placed. Patients

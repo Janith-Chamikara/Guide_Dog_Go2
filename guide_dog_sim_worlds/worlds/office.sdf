@@ -6,7 +6,7 @@
 
   - The robot spawns at the origin facing +x (slam.launch.py). The office is at
     (3.9, -1.3) turned -90 deg, so its own point (-1.3, -3.9) is the
-    origin and its +y is +x. This placement fits guide_dog_mission's hardcoded points:
+    origin and its +y is +x. This placement fits guide_dog_patrol's hardcoded points:
     Sophie 3.5 m ahead of the robot, and the GUIDE destination (8.5, -3.2).
   - The mesh is visual only. As collision (clearpath_simulator's worlds/office.sdf uses
     the mesh itself, floor included) the Go2 stood but could not walk on it. Collisions

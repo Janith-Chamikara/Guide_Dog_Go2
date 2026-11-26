@@ -40,7 +40,7 @@ ros2 launch guide_dog_sim_worlds world.launch.py world:=office headless:=true   
 
 ### room_human_aligned (the mission's world)
 
-The 20 x 20 m arena: four walls, a red box, a yellow box, a green wall and blue and purple cylinders. Sophie, a HUMOTO person (see [Actors](#actors)), stands at (3.5, 0) facing the robot and drinks from a mug in a loop. It's the world the mission (`guide_dog_mission`) is built for: the robot sees her at once, turns to her, greets her and guides her.
+The 20 x 20 m arena: four walls, a red box, a yellow box, a green wall and blue and purple cylinders. Sophie, a HUMOTO person (see [Actors](#actors)), stands at (3.5, 0) facing the robot and drinks from a mug in a loop. It's the world the mission (`guide_dog_patrol`) is built for: the robot sees her at once, turns to her, greets her and guides her.
 - **Map:** `maps/room_human_aligned.yaml`, the arena map (image `arena_map.pgm`, made with `map_saver_cli` while driving the robot).
 - **Mission test, 2026-11-07:** with the YOLO perception and the gTTS voice, the robot detected her, aligned, greeted her, guided past her and arrived (`guide_dog_bringup`).
 
@@ -53,7 +53,7 @@ The same arena with the Fuel Mingfei actor at (5, 5), which plays the script tha
 Common to all five:
 - **GUI view:** roofs and ceilings are removed so the GUI can look in from above.
 - **People:** only Sophie, standing 3.5 m ahead of the robot and facing it, as in `room_human_aligned`. The Fuel people the worlds had (actors walking scripted loops, and standing or sitting models) were removed on 2026-11-07. The hospital's patients lying in beds stay, because each is one model with its bed.
-- **Placement for the mission:** `guide_dog_mission`'s points are hardcoded for the arena. So each building is turned by a multiple of 90° and moved until they fit:
+- **Placement for the mission:** `guide_dog_patrol`'s points are hardcoded for the arena. So each building is turned by a multiple of 90° and moved until they fit:
   - Sophie stands on open floor 3.5 m ahead of the robot, with a clear line of sight.
   - The GUIDE destination (8.5, -3.2) is on open floor, reachable round her (an 11.7–11.8 m walk in every world).
   - Of the three patrol waypoints, the depot and hospital have all three on open floor, the office two, the bookstore and house one. The robot sees Sophie as the patrol starts, which cancels it.
@@ -63,7 +63,6 @@ Common to all five:
   share=$(ros2 pkg prefix guide_dog_sim_worlds)/share/guide_dog_sim_worlds
   ros2 launch guide_dog_bringup bringup.launch.py world:=$share/worlds/hospital.sdf map:=$share/maps/hospital.yaml
   ```
-  `guide_dog_mission_eval` runs it in every world and reports the results.
 
 ### depot
 
@@ -126,7 +125,7 @@ Unknown cells are stored as 205, and `free_thresh` is 0.196, as in the arena map
 
 ### Tested
 
-On 2026-11-04 and 05, on a laptop with Intel UHD 620 graphics, headless. These tests ran with the people the worlds had then, and before the buildings were moved for the mission. For the mission in each world, see `guide_dog_mission_eval`.
+On 2026-11-04 and 05, on a laptop with Intel UHD 620 graphics, headless. These tests ran with the people the worlds had then, and before the buildings were moved for the mission.
 
 | Check | depot | hospital | bookstore | house | office |
 |---|---|---|---|---|---|

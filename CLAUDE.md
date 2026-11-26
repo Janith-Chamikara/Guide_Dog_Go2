@@ -15,7 +15,7 @@ Run from the workspace root (`~/dog_v1_ws`), not `src/`:
 ```bash
 source /opt/ros/jazzy/setup.bash
 colcon build                                        # all packages
-colcon build --packages-select guide_dog_mission    # single package
+colcon build --packages-select guide_dog_patrol    # single package
 source install/setup.bash
 ```
 
@@ -34,9 +34,9 @@ Manual bringup (each in its own sourced terminal):
 ```bash
 ros2 launch unitree_go2_slam slam.launch.py          # Gazebo + CHAMP + EKF + Nav2 (with saved map) + RViz
                                                      # args: world:=, map:=, params_file:=, headless:=true (no GUI/RViz)
-ros2 run guide_dog_perception perception_node        # needs ultralytics; loads yolov8n.pt from the CWD
+ros2 run guide_dog_person_detector perception_node        # needs ultralytics; loads yolov8n.pt from the CWD
 ros2 run guide_dog_audio tts_node                    # gTTS (venv PYTHONPATH), plays with pw-play; -p play:=false for no sound
-ros2 run guide_dog_mission main_fsm
+ros2 run guide_dog_patrol main_fsm
 ros2 service call /start_mission std_srvs/srv/Trigger   # IDLE -> PATROL
 ```
 
@@ -56,22 +56,22 @@ AMCL starts at the spawn pose (map origin) via `set_initial_pose` in the Nav2 pa
 - The physical robot runs ROS 2 Foxy, whose Nav2 has none of the rotation shim, velocity smoother, collision monitor, `IsPathValid`/`GlobalUpdatedGoal` BT nodes or plugin-style AMCL motion models used here; this params file needs a Foxy port before it can run on the robot.
 
 **Mission layer** (`guide_dog_*`):
-- `guide_dog_mission`: C++ YASMIN state machine in `main_fsm.cpp`. The transition table is defined in `setup_state_machine()`. One state class per file in `src/states/` plus a header in `include/guide_dog_mission/states/`; new states must also be added to `add_executable` in `CMakeLists.txt`. All states share one node (a non-owning `shared_ptr` to `this`). `main()` spins a `MultiThreadedExecutor` on a separate thread while `run()` blocks on `sm->execute()`, so state subscriptions receive callbacks during blocking execution. Monitor with `yasmin_viewer` (FSM name `Guide_Dog_FSM`).
+- `guide_dog_patrol`: C++ YASMIN state machine in `main_fsm.cpp`. The transition table is defined in `setup_state_machine()`. One state class per file in `src/states/` plus a header in `include/guide_dog_patrol/states/`; new states must also be added to `add_executable` in `CMakeLists.txt`. All states share one node (a non-owning `shared_ptr` to `this`). `main()` spins a `MultiThreadedExecutor` on a separate thread while `run()` blocks on `sm->execute()`, so state subscriptions receive callbacks during blocking execution. Monitor with `yasmin_viewer` (FSM name `Guide_Dog_FSM`).
 - Flow: `IDLE` (`/start_mission` Trigger service) → `PATROL` (Nav2 `NavigateToPose` over hardcoded waypoints in `patrol_state.cpp`; a `/detected_face` message cancels the goal, giving `CANCEL` → `ALIGN`) → `SCAN` (360° spin on `/cmd_vel`, using `/odom` yaw) → `ALIGN` (P-controller on `center_offset_x`) → `GREET` (`/speak`) → `GUIDE` (Nav2 to the goal) → `ARRIVE` → `IDLE`.
 - State subscriptions are created in constructors and stay alive for the whole run. `PatrolState` uses an `is_active_` flag so `/detected_face` is ignored when it is not executing; other states do not yet, so they still receive callbacks while inactive.
 - `guide_dog_interfaces`: `msg/DetectedFace` (name, confidence, normalized `center_offset_x/y` in [-0.5, 0.5]) and `srv/Speak` (text → success).
-- `guide_dog_perception`: subscribes `/d455/image` and publishes `/detected_face` for the highest-confidence COCO "person" (class 0, conf > 0.5). Despite the message name, it detects people, not faces.
+- `guide_dog_person_detector`: subscribes `/d455/image` and publishes `/detected_face` for the highest-confidence COCO "person" (class 0, conf > 0.5). Despite the message name, it detects people, not faces.
 - `guide_dog_audio`: `tts_node` speaks with Google TTS (gTTS, imported from the venv) on this computer's speakers (`pw-play`).
   - **Interface:** a `/speak` service (returns once played) and an `/announce` topic (host mode's status lines).
   - **Network:** gTTS needs internet and sends every phrase to Google.
   - **Simpler than the robot's node** on `feat/host_mode` by design: no WAV conversion, audio-hub upload or phrase cache, as those exist only for the Go2's speaker. It just plays each phrase locally.
 - `guide_dog_host`: the host-mode mission (`host_fsm`), copied from `feat/host_mode` @ `670295e` together with that branch's `guide_dog_interfaces` (`DetectedFace` gained a `std_msgs/Header`). It builds here but needs `unitree_go` (source `~/unitree_ros2/install/local_setup.bash` first). Its launch files are for the robot (RealSense, Cyclone DDS, `guide_dog_tracking`, `guide_dog_perception_extended`, which are not on this branch).
 
-Some state dependencies (`std_srvs`, `nav_msgs`) are used in code but not declared in `guide_dog_mission`'s `package.xml`/`CMakeLists.txt`. Declare them if you touch those files.
+Some state dependencies (`std_srvs`, `nav_msgs`) are used in code but not declared in `guide_dog_patrol`'s `package.xml`/`CMakeLists.txt`. Declare them if you touch those files.
 
 ## Worlds (`guide_dog_sim_worlds`)
 
-`ros2 launch guide_dog_sim_worlds world.launch.py [world:=room_human_aligned|room|depot|hospital|bookstore|house|office] [headless:=true]` runs `slam.launch.py` with `worlds/<world>.sdf` (or `.world`) and its map `maps/<world>.yaml`. The package holds every world: the mission's arena worlds (`room_human_aligned`, the default, and `room`), the actors (`actors/`), and five test worlds. The test worlds are hand-made, each a ready-made Gazebo environment (from Fuel or a pinned third-party repo). Since 2026-11-07 their only person is Sophie, and the mission runs in all of them (`guide_dog_mission_eval`). They are not the eval's generated worlds. See `guide_dog_sim_worlds/README.md`.
+`ros2 launch guide_dog_sim_worlds world.launch.py [world:=room_human_aligned|room|depot|hospital|bookstore|house|office] [headless:=true]` runs `slam.launch.py` with `worlds/<world>.sdf` (or `.world`) and its map `maps/<world>.yaml`. The package holds every world: the mission's arena worlds (`room_human_aligned`, the default, and `room`), the actors (`actors/`), and five test worlds. The test worlds are hand-made, each a ready-made Gazebo environment (from Fuel or a pinned third-party repo). Since 2026-11-07 their only person is Sophie, and the mission runs in all of them. They are not `guide_dog_sim_eval`'s generated worlds. See `guide_dog_sim_worlds/README.md`.
 - **Worlds and speed with the robot on this laptop** (`room.world`: 0.60; measured with the people the worlds had then):
   - `depot`: the Fuel Depot. 0.55.
   - `hospital`: AWS RoboMaker hospital. 0.48.
@@ -79,7 +79,7 @@ Some state dependencies (`std_srvs`, `nav_msgs`) are used in code but not declar
   - `house`: AWS small house, via EasyNavigation. 0.46.
   - `office`: Clearpath's office. 0.44.
   - Each building is placed so that the robot, spawned at the origin facing +x, starts somewhere sensible.
-  - Since 2026-11-07 each building is turned (by a multiple of 90°) and moved to fit `guide_dog_mission`'s hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE destination (8.5, -3.2) on open floor. So the mission runs in each, with `bringup.launch.py world:=<share>/worlds/<world>.sdf map:=<share>/maps/<world>.yaml`. Only some patrol waypoints fit; seeing Sophie at the start cancels the patrol. `building.py` has `MISSION_POINTS`, `sophie_sdf` and `check_mission_points`; `tools/move_map.py` moves a map with its building.
+  - Since 2026-11-07 each building is turned (by a multiple of 90°) and moved to fit `guide_dog_patrol`'s hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE destination (8.5, -3.2) on open floor. So the mission runs in each, with `bringup.launch.py world:=<share>/worlds/<world>.sdf map:=<share>/maps/<world>.yaml`. Only some patrol waypoints fit; seeing Sophie at the start cancels the patrol. `building.py` has `MISSION_POINTS`, `sophie_sdf` and `check_mission_points`; `tools/move_map.py` moves a map with its building.
   - The D455 (level, about 0.30 m up) shows a whole head only from about 2.1 m, and host mode's `stop_range` is 2.5 m: keep that in mind when placing people.
 - **Third-party assets:** they come from `fetch_world_assets` (pinned in `config/assets.yaml`, with sparse paths and text fixes, cloned to `~/.cache/guide_dog_sim_worlds`). An env hook adds their model folders to `GZ_SIM_RESOURCE_PATH` on `source install/setup.bash`, so plain `gz sim` finds them too.
 - **Generators:** `tools/make_<world>_world.py` writes each world, with helpers in `tools/worldgen.py` and `tools/building.py` (which still have the actor helpers, for adding people again). Build the map first, then regenerate: the depot's and office's boxes are fitted to it, and every generator checks the mission's points against it.
@@ -95,15 +95,6 @@ Some state dependencies (`std_srvs`, `nav_msgs`) are used in code but not declar
   - Check the Mixamo and HUMOTO licences before sharing these files outside the team.
   - The exported actors face -y, so to face a direction θ use yaw θ + 90°. They need `<interpolate_x>false</interpolate_x>`.
 - **Actors:** use `<interpolate_x>` only on walk clips with real root motion (the Mingfei walk). On the OpenRobotics Male visitor walk (1.5 cm per cycle), it stalled gz-sim 8 whenever a sensor rendered. Without it, gz-sim drops the clip's root (hip) height, so that actor's z is raised by 0.88 m. Check new actors' feet in a side-on render.
-
-## Mission evaluation (`guide_dog_mission_eval`)
-
-`ros2 run guide_dog_mission_eval run_missions --out <eval_dir> [--worlds ...] [--runs 3]` runs the whole mission (`guide_dog_bringup`, headless, `auto_start:=true`) in each `guide_dog_sim_worlds` world, records it (`mission_recorder`: ground-truth `/odom`, `/amcl_pose`, the FSM's state from `/fsm_viewer`, `/detected_face`, `/rosout`, CPU), and writes per-run `metrics.yaml`, `path.png` (the robot's path on the map, coloured by FSM state) and `timeline.png`, then `<eval_dir>/report/`. See its README.
-- **Isolation:** each run has its own `GZ_PARTITION` and `ROS_DOMAIN_ID`. Afterwards every process with that partition in its environment is SIGKILLed, since `gz sim -s` survives SIGINT.
-- **Stop conditions:** a run stops on ARRIVE (plus 12 s for the speech), a fall (tilt over 60° for 2 s), 300 s of sim time after PATROL, or 1200 s of wall time.
-- **Mission copies:** `config/mission.yaml` copies the mission's hardcoded destination and patrol points. Keep them in step with `guide_state.cpp` and `patrol_state.cpp`.
-- **Display:** perception's OpenCV window needs a display. The venv's OpenCV has only the Qt `xcb` plugin, and with `QT_QPA_PLATFORM=offscreen` the node crashed.
-- **Data:** keep `<eval_dir>` outside the repo; `export_mission_results` copies the small files into `results/`.
 
 ## Simulation results
 

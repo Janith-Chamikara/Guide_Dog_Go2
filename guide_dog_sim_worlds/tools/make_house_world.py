@@ -6,7 +6,7 @@ gym) with its furniture, and Sophie standing in the living room for the mission.
       [maps/house.yaml]
 
 Everything small_house.world includes is kept as placed, except the ceiling (removed so
-that the GUI can look in). The building is turned and moved so that guide_dog_mission's
+that the GUI can look in). The building is turned and moved so that guide_dog_patrol's
 hardcoded points fit: the robot, which slam.launch.py spawns at the origin facing +x,
 starts on the open floor by the front door facing the living room, where Sophie stands
 3.5 m ahead (as in room_human_aligned.world), and the GUIDE destination (8.5, -3.2) is
@@ -42,7 +42,7 @@ def main():
   - The robot spawns at the origin facing +x (slam.launch.py): on the open floor by the front
     door, facing the living room. The house is at ({B_X:g}, {B_Y:g}) turned {math.degrees(B_YAW):g} deg,
     so its own point ({B0[0]:g}, {B0[1]:g}) is the origin and its -x is +x. This placement
-    fits guide_dog_mission's hardcoded points: Sophie 3.5 m ahead of the robot, and the
+    fits guide_dog_patrol's hardcoded points: Sophie 3.5 m ahead of the robot, and the
     GUIDE destination (8.5, -3.2) at the gym end of the living room.
   - From small_house.world: everything but the ceiling (removed so that the GUI can look in).
   - Collisions: every model's own collision shapes, moved into the one link of

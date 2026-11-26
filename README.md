@@ -61,12 +61,12 @@ cd ..
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-> Missing YASMIN causes this build error in `guide_dog_mission`:
+> Missing YASMIN causes this build error in `guide_dog_patrol`:
 > `Could not find a package configuration file provided by "yasmin"`.
 
 ## 3. Python dependencies (perception and audio)
 
-`guide_dog_perception` needs `ultralytics` (YOLOv8), and `guide_dog_audio` needs `gTTS` (Google TTS, the voice the robot uses on `feat/host_mode`). Install them in one venv at the workspace root (outside the repo). First install `python3.12-venv`, which Ubuntu leaves out. Use `--system-site-packages` so the venv can still see `rclpy` and `cv_bridge`:
+`guide_dog_person_detector` needs `ultralytics` (YOLOv8), and `guide_dog_audio` needs `gTTS` (Google TTS, the voice the robot uses on `feat/host_mode`). Install them in one venv at the workspace root (outside the repo). First install `python3.12-venv`, which Ubuntu leaves out. Use `--system-site-packages` so the venv can still see `rclpy` and `cv_bridge`:
 
 ```bash
 sudo apt install -y python3.12-venv
@@ -94,7 +94,7 @@ source install/setup.bash
 To build a single package:
 
 ```bash
-colcon build --packages-select guide_dog_mission
+colcon build --packages-select guide_dog_patrol
 ```
 
 ## 5. Run
@@ -156,9 +156,9 @@ ros2 launch unitree_go2_slam slam.launch.py world:=$share/worlds/hospital.sdf ma
 The node loads `yolov8n.pt` from the current directory, and the venv must be on `PYTHONPATH`:
 
 ```bash
-cd src/guide_dog_perception
+cd src/guide_dog_person_detector
 export PYTHONPATH=$PWD/../../venv/lib/python3.12/site-packages:$PYTHONPATH
-ros2 run guide_dog_perception perception_node
+ros2 run guide_dog_person_detector perception_node
 ```
 
 **Terminal 3: text to speech**
@@ -171,7 +171,7 @@ ros2 run guide_dog_audio tts_node
 **Terminal 4: mission state machine**
 
 ```bash
-ros2 run guide_dog_mission main_fsm
+ros2 run guide_dog_patrol main_fsm
 ```
 
 **Terminal 5: start the mission**
@@ -251,7 +251,7 @@ colcon test-result --verbose
 | `unitree_go2_slam` | Main bringup: Gazebo, CHAMP, EKF, Nav2, map, worlds, debug tools |
 | `champ`, `champ_base`, `champ_msgs` | Vendored CHAMP quadruped controller |
 | `guide_dog_interfaces` | `DetectedFace` message and `Speak` service |
-| `guide_dog_perception` | YOLOv8 person detection on `/d455/image` |
+| `guide_dog_person_detector` | YOLOv8 person detection on `/d455/image` |
 | `guide_dog_audio` | `/speak` text to speech service |
-| `guide_dog_mission` | YASMIN state machine for the mission |
+| `guide_dog_patrol` | YASMIN state machine for the mission |
 | `guide_dog_bringup` | One launch file that starts everything above |

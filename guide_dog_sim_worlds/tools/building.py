@@ -1,7 +1,7 @@
 """Worlds made from a third-party building world (AWS RoboMaker style): its model
 includes, placed by a parent pose, with every collision merged into one link, and the
 robot spawning at the origin facing +x (slam.launch.py). Also the mission's person
-(Sophie) and the check that guide_dog_mission's hardcoded points fit a world."""
+(Sophie) and the check that guide_dog_patrol's hardcoded points fit a world."""
 import math
 import os
 import re
@@ -166,7 +166,7 @@ def deg(rad):
     return f'{math.degrees(rad):g}'
 
 
-# guide_dog_mission's hardcoded points, in the world frame: the spawn point (slam.launch.py),
+# guide_dog_patrol's hardcoded points, in the world frame: the spawn point (slam.launch.py),
 # Sophie standing 3.5 m ahead of the robot (as in room_human_aligned.world) and the GUIDE
 # destination (guide_state.cpp). The test worlds' buildings are placed so that these fit. The
 # patrol waypoints (patrol_state.cpp) fit only some worlds; the robot sees Sophie as the

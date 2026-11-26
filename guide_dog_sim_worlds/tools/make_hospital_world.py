@@ -8,7 +8,7 @@ Everything the AWS world includes is kept as AWS placed it, except its ground pl
 and sun (this world has its own) and the ceiling (removed so that the GUI can look in).
 Its OpenRobotics models come from Gazebo Fuel at pinned versions; its own aws_robomaker
 models from the AWS repo (fetch_world_assets). The building is turned and moved so
-that guide_dog_mission's hardcoded points fit (building.MISSION_POINTS): the robot,
+that guide_dog_patrol's hardcoded points fit (building.MISSION_POINTS): the robot,
 which slam.launch.py spawns at the origin facing +x, starts in the lobby facing the
 lifts. With a map of this world, those points are checked against it.
 """
@@ -58,7 +58,7 @@ def main():
   - The robot spawns at the origin facing +x (slam.launch.py): in the lobby, facing the
     lifts. The building is at ({B_X:g}, {B_Y:g}) turned {math.degrees(B_YAW):g} deg, so its own
     point ({B0[0]:g}, {B0[1]:g}) is the origin and its +y is +x. This placement fits
-    guide_dog_mission's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
+    guide_dog_patrol's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
     destination (8.5, -3.2) in front of the lift landing.
   - From hospital.world: everything but its ground plane and sun (this world has its own)
     and the ceiling (removed so that the GUI can look in), and the people AWS placed. Patients

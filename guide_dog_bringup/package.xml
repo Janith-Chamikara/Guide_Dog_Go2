@@ -13,9 +13,9 @@
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>unitree_go2_slam</exec_depend>
   <exec_depend>guide_dog_sim_worlds</exec_depend>
-  <exec_depend>guide_dog_perception</exec_depend>
+  <exec_depend>guide_dog_person_detector</exec_depend>
   <exec_depend>guide_dog_audio</exec_depend>
-  <exec_depend>guide_dog_mission</exec_depend>
+  <exec_depend>guide_dog_patrol</exec_depend>
   <exec_depend>yasmin_viewer</exec_depend>
   <exec_depend>std_srvs</exec_depend>
 

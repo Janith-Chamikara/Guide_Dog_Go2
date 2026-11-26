@@ -5,7 +5,7 @@ map, and Sophie standing in the hall for the mission.
 
 The map must be of this world's static content (scripts/build_world_map). The
 collisions only see the map, so rebuilding the map first and then this world
-keeps them in step. The Depot is placed so that guide_dog_mission's hardcoded points fit
+keeps them in step. The Depot is placed so that guide_dog_patrol's hardcoded points fit
 (building.MISSION_POINTS); they are checked against the map.
 """
 import math
@@ -39,7 +39,7 @@ def main():
 
   - The robot spawns at the origin facing +x (slam.launch.py), in the open west half of
     the hall, facing west. The Depot is at ({D_X:g}, {D_Y:g}) turned {math.degrees(D_YAW):g} deg. This
-    placement fits guide_dog_mission's hardcoded points: Sophie 3.5 m ahead of the robot,
+    placement fits guide_dog_patrol's hardcoded points: Sophie 3.5 m ahead of the robot,
     and the GUIDE destination (8.5, -3.2) further into the open half.
   - The Depot's own collision is only its floor plane. depot_collision adds invisible
     boxes fitted to maps/depot.yaml: the four walls and one box per pillar, rack, shelf

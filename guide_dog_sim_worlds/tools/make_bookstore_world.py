@@ -6,7 +6,7 @@ and info desk, and Sophie standing in it for the mission.
 
 Everything bookstore.world includes is kept as AWS placed it, except the ceiling
 (removed so that the GUI can look in). The building is turned and moved so that
-guide_dog_mission's hardcoded points fit (building.MISSION_POINTS): the robot, which
+guide_dog_patrol's hardcoded points fit (building.MISSION_POINTS): the robot, which
 slam.launch.py spawns at the origin facing +x, starts in an aisle between the
 bookshelves. With a map of this world, those points are checked against it.
 """
@@ -39,7 +39,7 @@ def main():
   - The robot spawns at the origin facing +x (slam.launch.py), in an aisle between the
     bookshelves. The building is at ({B_X:g}, {B_Y:g}) turned {math.degrees(B_YAW):g} deg,
     so its own point ({B0[0]:g}, {B0[1]:g}) is the origin and its -y is +x. This placement fits
-    guide_dog_mission's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
+    guide_dog_patrol's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
     destination (8.5, -3.2).
   - From bookstore.world: everything but the ceiling (removed so that the GUI can look in).
   - Collisions: every model's own collision shapes, moved into the one link of

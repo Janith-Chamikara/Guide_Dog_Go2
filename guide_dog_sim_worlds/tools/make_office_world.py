@@ -8,7 +8,7 @@ worlds/office.sdf uses the mesh as collision too, floor included: the Go2 stood 
 it but could not walk (Nav2 "failed to make progress", the spin recovery timed
 out). Here the mesh is visual only; the collisions are boxes fitted to the map
 (the LiDAR sees the visuals, so the map is made without them) and a ground plane
-at the floor's height. The building is turned and moved so that guide_dog_mission's
+at the floor's height. The building is turned and moved so that guide_dog_patrol's
 hardcoded points fit (building.MISSION_POINTS); they are checked against the map.
 """
 import math
@@ -37,7 +37,7 @@ def main():
 
   - The robot spawns at the origin facing +x (slam.launch.py). The office is at
     ({B_X:g}, {B_Y:g}) turned {math.degrees(B_YAW):g} deg, so its own point ({B0[0]:g}, {B0[1]:g}) is the
-    origin and its +y is +x. This placement fits guide_dog_mission's hardcoded points:
+    origin and its +y is +x. This placement fits guide_dog_patrol's hardcoded points:
     Sophie 3.5 m ahead of the robot, and the GUIDE destination (8.5, -3.2).
   - The mesh is visual only. As collision (clearpath_simulator's worlds/office.sdf uses
     the mesh itself, floor included) the Go2 stood but could not walk on it. Collisions

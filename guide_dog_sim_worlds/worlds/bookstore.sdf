@@ -7,7 +7,7 @@
   - The robot spawns at the origin facing +x (slam.launch.py), in an aisle between the
     bookshelves. The building is at (2.3, -0.1) turned 90 deg,
     so its own point (0.1, 2.3) is the origin and its -y is +x. This placement fits
-    guide_dog_mission's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
+    guide_dog_patrol's hardcoded points: Sophie 3.5 m ahead of the robot, and the GUIDE
     destination (8.5, -3.2).
   - From bookstore.world: everything but the ceiling (removed so that the GUI can look in).
   - Collisions: every model's own collision shapes, moved into the one link of

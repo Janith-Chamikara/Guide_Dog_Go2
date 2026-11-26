@@ -87,9 +87,9 @@ def generate_launch_description():
             ],
             condition=LaunchConfigurationEquals('perception', 'face')),
         Node(
-            package='guide_dog_perception',
+            package='guide_dog_person_detector',
             executable='perception_node',
-            name='guide_dog_perception',
+            name='guide_dog_person_detector',
             output='screen',
             condition=LaunchConfigurationEquals('perception', 'person')),
 

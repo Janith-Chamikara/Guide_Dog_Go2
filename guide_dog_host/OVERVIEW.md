@@ -80,7 +80,7 @@ Two rules shape the graph:
 
 ## 3. How the code is laid out
 
-The same structure as `guide_dog_mission`: one header and one source per state, and a few shared helpers.
+The same structure as `guide_dog_patrol`: one header and one source per state, and a few shared helpers.
 
 ```
 guide_dog_host/
@@ -89,7 +89,7 @@ guide_dog_host/
 │   ├── context.hpp             HostContext: what every state gets
 │   ├── types.hpp               plain structs: HostConfig, HostTrack, CameraPerson, ...; blackboard keys
 │   ├── quotes.hpp              every line the robot says
-│   ├── announce.hpp            /announce helpers (as in guide_dog_mission)
+│   ├── announce.hpp            /announce helpers (as in guide_dog_patrol)
 │   ├── track_watcher.hpp       LiDAR tracks relative to the robot
 │   ├── heading_controller.hpp  turning in place (ALIGN's controller)
 │   ├── person_camera.hpp       camera detections as headings
@@ -154,7 +154,7 @@ It also gives every position in the `map` frame (the station and the ignore list
 
 ### HeadingController: turning in place
 
-Turns the robot to a heading in the IMU's yaw frame (`/sportmodestate`). It is `guide_dog_mission`'s ALIGN controller taken out of the state, so ORIENT, APPROACH, ALIGN and IDENTIFY all turn the same way. The Go2 does not follow small turn rates (below ~0.5 rad/s it nudges and stops), so it turns in three ways:
+Turns the robot to a heading in the IMU's yaw frame (`/sportmodestate`). It is `guide_dog_patrol`'s ALIGN controller taken out of the state, so ORIENT, APPROACH, ALIGN and IDENTIFY all turn the same way. The Go2 does not follow small turn rates (below ~0.5 rad/s it nudges and stops), so it turns in three ways:
 
 ```cpp
 if (now < pulse_end_) {
@@ -410,7 +410,7 @@ The states hand information on through yasmin's blackboard. The keys are in `typ
 rclcpp::on_shutdown([node]() {node->stop();});   // stop() calls sm_->cancel_state_machine()
 ```
 
-and `run()` starts it with `(*sm_)(blackboard)`, not `sm_->execute(blackboard)`: yasmin only marks a state machine as running, which cancelling needs, when it is started with `operator()`. `main_fsm` in `guide_dog_mission` uses `execute()`.
+and `run()` starts it with `(*sm_)(blackboard)`, not `sm_->execute(blackboard)`: yasmin only marks a state machine as running, which cancelling needs, when it is started with `operator()`. `main_fsm` in `guide_dog_patrol` uses `execute()`.
 
 **Nav2 goals in APPROACH.** A new goal makes Nav2 abort the previous one, and that abort arrives as a result too. So results are stored by goal ID and only the current goal's result counts:
 

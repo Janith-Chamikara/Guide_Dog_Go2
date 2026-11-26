@@ -13,8 +13,8 @@ from launch_ros.actions import Node
 
 
 def workspace_root():
-    # <ws>/install/guide_dog_perception/share/guide_dog_perception -> <ws>
-    share = get_package_share_directory("guide_dog_perception")
+    # <ws>/install/guide_dog_person_detector/share/guide_dog_person_detector -> <ws>
+    share = get_package_share_directory("guide_dog_person_detector")
     return os.path.abspath(os.path.join(share, "..", "..", "..", ".."))
 
 
@@ -31,7 +31,7 @@ def launch_app_nodes(context):
             site_packages + [os.environ.get("PYTHONPATH", "")])
 
     perception = Node(
-        package="guide_dog_perception",
+        package="guide_dog_person_detector",
         executable="perception_node",
         output="screen",
         cwd=perception_dir,  # the node loads yolov8n.pt from the CWD
@@ -51,7 +51,7 @@ def launch_app_nodes(context):
     )
     # Nav2 comes up about 30 s after slam.launch.py starts.
     mission = TimerAction(period=mission_delay, actions=[Node(
-        package="guide_dog_mission",
+        package="guide_dog_patrol",
         executable="main_fsm",
         output="screen",
     )])
@@ -69,7 +69,7 @@ def launch_app_nodes(context):
 
 def generate_launch_description():
     ws_root = workspace_root()
-    perception_dir = os.path.join(ws_root, "src", "guide_dog_perception")
+    perception_dir = os.path.join(ws_root, "src", "guide_dog_person_detector")
     slam_launch = os.path.join(
         get_package_share_directory("unitree_go2_slam"), "launch", "slam.launch.py")
     slam_pkg = get_package_share_directory("unitree_go2_slam")
