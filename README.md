@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#architecture">Architecture</a> ·
   <a href="#setup">Setup</a> ·
   <a href="#running">Running</a>
 </p>
@@ -43,6 +44,7 @@ Everything runs on the Go2's onboard Jetson (aarch64, Ubuntu 20.04, ROS 2 Foxy).
 ## Contents
 
 - [What it does](#what-it-does)
+- [Architecture](#architecture)
 - [Quick start](#quick-start)
 - [What is in this repository](#what-is-in-this-repository)
 - [How it works](#how-it-works)
@@ -65,6 +67,28 @@ There are two missions. Only one runs at a time (both offer `/start_mission` and
 | **Patrol** | `guide_dog_patrol` (`main_fsm`) | Walks three waypoints, spins 360° at each one looking for a person with the camera, turns to them, greets and guides them to a fixed destination |
 
 Why two: the camera only sees ±35°, so with the camera alone the robot has to walk and spin to find anyone (patrol). With the LiDAR tracker it can stand still and see who comes from any direction (host mode).
+
+## Architecture
+
+The system in three [C4](https://c4model.com/) levels, each one zooming into the previous.
+
+**Level 1: system context.** Who and what the robot deals with: the visitor, the operator, the Go2's body and Google Text-to-Speech.
+
+<p align="center">
+  <img src="assets/1_context_flow.gif" alt="C4 level 1, system context: the visitor and the operator interact with the ROS 2 workspace on the Go2's Jetson, which reads the Hesai XT16 LiDAR and the RealSense camera, drives the Unitree Go2 through its sport API and gets speech from Google Text-to-Speech." width="100%">
+</p>
+
+**Level 2: containers.** The ROS 2 nodes on the Jetson and the topics, services and actions between them.
+
+<p align="center">
+  <img src="assets/2_containers_flow.gif" alt="C4 level 2, containers: scan slices, Nav2 and AMCL, lidar_tracker, face_recognition_node, host_fsm, cmd_vel_bridge and tts_node, with the topics, services, actions and Go2 API calls between them." width="100%">
+</p>
+
+**Level 3: components.** Inside `host_fsm`: the 13 states of the host mission and the outcomes that move between them. Each state is described in [Host mode state machine](#host-mode-state-machine).
+
+<p align="center">
+  <img src="assets/3_components_flow.gif" alt="C4 level 3, inside host_fsm: the 13 states from IDLE through GO_HOME, WATCH, ORIENT, APPROACH, ALIGN, IDENTIFY, GREET, GUIDE, WAIT_FOR_PERSON, ARRIVE, DECLINE and RETURN, with the main flow, recoveries and the outcomes that end a visit." width="100%">
+</p>
 
 ## Quick start
 
