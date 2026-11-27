@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>System monitor for the robot's Jetson and the Go2: uptime, load, memory, temperatures, network, battery and per-node CPU, logged to CSV for each run</description>
   <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
   <depend>unitree_go</depend>

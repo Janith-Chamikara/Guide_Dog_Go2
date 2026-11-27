@@ -20,8 +20,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='oxy',
-    maintainer_email='janithc@wso2.com',
+    maintainer='janith',
+    maintainer_email='janithchamikara13@gmail.com',
     description='Face recognition and enrollment for the guide dog (publishes /detected_face)',
     license='Apache-2.0',
     extras_require={

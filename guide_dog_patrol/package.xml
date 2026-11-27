@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Patrol mission (main_fsm, YASMIN): walks waypoints, scans for a person with the camera, greets them and guides them to a destination</description>
   <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

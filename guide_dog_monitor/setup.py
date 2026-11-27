@@ -16,7 +16,7 @@ setup(
     maintainer='janith',
     maintainer_email='janithchamikara13@gmail.com',
     description='System monitor for the Jetson and the Go2, logged to CSV for each run',
-    license='TODO: License declaration',
+    license='Apache-2.0',
     extras_require={
         'test': [
             'pytest',

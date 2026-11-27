@@ -56,6 +56,7 @@ Everything runs on the Go2's onboard Jetson (aarch64, Ubuntu 20.04, ROS 2 Foxy).
 - [Troubleshooting](#troubleshooting)
 - [Known limitations](#known-limitations)
 - [Documentation](#documentation)
+- [License](#license)
 
 ## What it does
 
@@ -630,7 +631,7 @@ To add a state: a header in `include/<package>/states/`, a source in `src/states
   ```bash
   ament_flake8 src/guide_dog_person_detector && ament_pep257 src/guide_dog_person_detector
   ```
-- **Licences**: most packages do not declare a license yet (`TODO` in `package.xml`). `guide_dog_navigation` is MIT and `guide_dog_face_recognition` Apache-2.0. The third-party packages keep their own licenses ([THIRD_PARTY.md](THIRD_PARTY.md)); the InsightFace models are non-commercial.
+- **Licences**: the YOLOv8n person model is AGPL-3.0 and the InsightFace face models are non-commercial; see [License](#license).
 
 ## Documentation
 
@@ -644,6 +645,12 @@ To add a state: a header in `include/<package>/states/`, a source in `src/states
 | [guide_dog_tracking/README.md](guide_dog_tracking/README.md), [OVERVIEW.md](guide_dog_tracking/OVERVIEW.md), [ALGORITHMS.md](guide_dog_tracking/ALGORITHMS.md) | The LiDAR tracker: pipeline and parameters with measurements, the plain-language story, the maths |
 | [guide_dog_face_recognition/README.md](guide_dog_face_recognition/README.md), [GPU.md](guide_dog_face_recognition/GPU.md) | Face recognition, enrolling, the GPU engines |
 | [laptop/README.md](laptop/README.md) | The operator laptop's setup |
+
+## License
+
+The `guide_dog_*` packages are licensed under the [Apache License 2.0](LICENSE).
+
+The third-party folders keep their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Acknowledgements
 
