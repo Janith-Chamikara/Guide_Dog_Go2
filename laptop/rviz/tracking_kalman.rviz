@@ -1,8 +1,8 @@
 # Candidates only: the map, the walls the LiDAR sees, and the "Kalman
 # overlay" for each candidate track (person-shaped, what the LiDAR proposes):
-# a sphere in its ID colour, its 99 % gate (circle), velocity (arrow to where
-# it will be in 1 s), and prediction (orange dot) against measurement (grey
-# dot). The overlay comes from a laptop-side node (kf_viz.py) that reads
+# a standing figure in its ID colour, its 99 % gate (circle), velocity (arrow
+# to where it will be in 1 s), and prediction (orange dot) against measurement
+# (grey dot). The overlay comes from a laptop-side node (kf_viz.py) that reads
 # /lidar_tracker/tracks; without it that display just stays empty.
 # Clusters (by label), Candidates (green), Tracks (colour = ID) and Track
 # trails show every track, so they are off: tick them in Displays to see

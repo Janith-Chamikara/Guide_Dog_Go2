@@ -16,7 +16,7 @@ by an Ethernet cable: the laptop is 192.168.123.100 and the robot
 | `rviz/simple.rviz` | **Start here.** Just the map, the walls the LiDAR sees (grey), a ball per tracked object (same colour = same ID) and a green square under each candidate (person-shaped; the camera has to confirm it is a person) |
 | `rviz/tracking.rviz` | The full view for debugging: also clusters by label, moving, trails, the mask, a 1 m grid around the robot |
 | `rviz/lidar_tracker.rviz` | The older, smaller view: map, foreground mask, clusters, candidates |
-| `rviz/tracking_kalman.rviz` | Candidates only: the map, the walls, and the Kalman overlay from `kf_viz.py` for each candidate track (sphere in its ID colour, 99 % gate, velocity, prediction against measurement). The displays that show every track (clusters, green squares, spheres, trails) are off; tick them in Displays to see everything |
+| `rviz/tracking_kalman.rviz` | Candidates only: the map, the walls, and the Kalman overlay from `kf_viz.py` for each candidate track (standing figure in its ID colour, 99 % gate, velocity, prediction against measurement). The displays that show every track (clusters, green squares, spheres, trails) are off; tick them in Displays to see everything |
 | `kf_viz.py` | Laptop-side node for the Kalman overlay: reads `/lidar_tracker/tracks`, publishes `/lidar_tracker_viz/markers`. Draws only candidates (person-shaped tracks the LiDAR proposes); `-p candidates_only:=false` draws moving tracks too and labels the rest. Its constants must match `guide_dog_tracking/config/lidar_tracker.yaml` |
 | `replay_rviz.sh` | Replays a recorded bag through `lidar_tracker` on the laptop, shown in `tracking_kalman.rviz`. Isolated from the robot (see [Replaying a bag](#replaying-a-bag)) |
 
@@ -74,6 +74,21 @@ To see the Kalman overlay live, also run `python3 kf_viz.py` (in a terminal
 where `setup.bash` was sourced) and open `rviz/tracking_kalman.rviz`. It
 publishes its `MarkerArray` on the laptop itself, so the Foxy/Jazzy marker
 problem under [Do not](#do-not) does not apply.
+
+What the Kalman overlay shows, per candidate track (a human-shaped candidate is
+what the LiDAR proposes; only the camera can say it is a person):
+
+| Mark | Meaning |
+|---|---|
+| Standing figure | The candidate, in its ID colour. A symbol, not its real size |
+| `#3` | Track ID. When someone's number and colour change, the tracker lost them and started a new track |
+| `human-shaped candidate` | Its cluster was person-shaped (footprint and height) in at least 60 % of its last 20 detections |
+| `moving` | Faster than 0.3 m/s for 1 s, or moved 0.5 m within 2 s |
+| `coasting` | Not seen in this scan: its position is predicted. Deleted after 1 s of coasting. The gate circle is drawn thicker |
+| `0.80 m/s` | Its speed, from the Kalman filter |
+| `gate 0.60 m`, circle | Where the next scan's detection has to land (99 %) to stay this track. Grows while coasting, at most 1.5 m |
+| Arrow | Velocity: the tip is where it will be in 1 s |
+| Orange dot, grey dot, orange line | Where the filter predicted it, where the LiDAR saw it, and the correction between them. Short line: the filter is tracking well |
 
 What the displays show (`tracking.rviz`; the older config has the first part):
 

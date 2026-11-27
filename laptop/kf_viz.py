@@ -14,8 +14,8 @@ track_initial_speed_std, track_gate, track_max_distance, track_still_*).
 Still mode is not published, so it is worked out here as tracker.cpp does;
 it can start a few scans late, as tracks are only published once confirmed.
 By default only candidate tracks (person-shaped: what the LiDAR proposes for
-the camera to confirm) are drawn: a sphere in the ID colour, label, gate,
-velocity and innovation. With
+the camera to confirm) are drawn: a standing figure in the ID colour, label,
+gate, velocity and innovation. With
 candidates_only:=false, moving tracks get them too and every other track is
 labelled. All tracks are followed either way, so a track that becomes a
 candidate gets the right gate at once.
@@ -153,9 +153,11 @@ class KfViz(Node):
             txt.pose.position = Point(x=float(x), y=float(y), z=2.1 if active else 1.6)
             txt.scale.z = 0.22 if active else 0.14
             if active:
-                flags = ' '.join(f for f, on in ((flag, candidate > 0.5), ('moving', moving > 0.5),
-                                                ('still', still), ('coasting', int(st) == 2)) if on)
-                txt.text = f'#{tid} {flags}\n{speed:.2f} m/s  gate {rg:.2f} m'
+                # "Human-shaped candidate", not "person": only the camera can confirm a person
+                flags = ', '.join(f for f, on in (('human-shaped candidate', candidate > 0.5),
+                                                  ('moving', moving > 0.5), ('still', still),
+                                                  ('coasting', int(st) == 2)) if on)
+                txt.text = f'#{tid} {flags}\n{speed:.2f} m/s, gate {rg:.2f} m'
                 txt.color = col
             else:
                 txt.text = f'#{tid} still' if still else f'#{tid}'
@@ -165,11 +167,25 @@ class KfViz(Node):
                 continue
             # The track itself, in its ID colour like the tracker's own spheres
             # (that display shows every track, so tracking_kalman.rviz has it off)
-            sph = marker(Marker.SPHERE, 'track')
-            sph.pose.position = Point(x=float(x), y=float(y), z=float(z))
-            sph.scale.x = sph.scale.y = sph.scale.z = 0.3
-            sph.color = col
-            out.markers.append(sph)
+            if candidate > 0.5:
+                # A standing figure, a symbol and not to scale: body and head from
+                # the floor (odom z = 0). See-through, so the dots below show.
+                body = marker(Marker.CYLINDER, 'figure')
+                body.pose.position = Point(x=float(x), y=float(y), z=0.65)
+                body.scale.x = body.scale.y = 0.35
+                body.scale.z = 1.3
+                body.color = self.color(tid, 0.35)
+                head = marker(Marker.SPHERE, 'figure')
+                head.pose.position = Point(x=float(x), y=float(y), z=1.5)
+                head.scale.x = head.scale.y = head.scale.z = 0.28
+                head.color = self.color(tid, 0.6)
+                out.markers += [body, head]
+            else:
+                sph = marker(Marker.SPHERE, 'track')
+                sph.pose.position = Point(x=float(x), y=float(y), z=float(z))
+                sph.scale.x = sph.scale.y = sph.scale.z = 0.3
+                sph.color = col
+                out.markers.append(sph)
             cx, cy = x + vx * 0.1, y + vy * 0.1
             ring = marker(Marker.LINE_STRIP, 'gate')
             ring.scale.x = 0.025 if int(st) == 1 else 0.05
