@@ -14,7 +14,8 @@ track_initial_speed_std, track_gate, track_max_distance, track_still_*).
 Still mode is not published, so it is worked out here as tracker.cpp does;
 it can start a few scans late, as tracks are only published once confirmed.
 By default only candidate tracks (person-shaped: what the LiDAR proposes for
-the camera to confirm) are drawn: label, gate, velocity and innovation. With
+the camera to confirm) are drawn: a sphere in the ID colour, label, gate,
+velocity and innovation. With
 candidates_only:=false, moving tracks get them too and every other track is
 labelled. All tracks are followed either way, so a track that becomes a
 candidate gets the right gate at once.
@@ -162,6 +163,13 @@ class KfViz(Node):
             out.markers.append(txt)
             if not active:
                 continue
+            # The track itself, in its ID colour like the tracker's own spheres
+            # (that display shows every track, so tracking_kalman.rviz has it off)
+            sph = marker(Marker.SPHERE, 'track')
+            sph.pose.position = Point(x=float(x), y=float(y), z=float(z))
+            sph.scale.x = sph.scale.y = sph.scale.z = 0.3
+            sph.color = col
+            out.markers.append(sph)
             cx, cy = x + vx * 0.1, y + vy * 0.1
             ring = marker(Marker.LINE_STRIP, 'gate')
             ring.scale.x = 0.025 if int(st) == 1 else 0.05

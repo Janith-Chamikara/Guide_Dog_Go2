@@ -16,7 +16,7 @@ by an Ethernet cable: the laptop is 192.168.123.100 and the robot
 | `rviz/simple.rviz` | **Start here.** Just the map, the walls the LiDAR sees (grey), a ball per tracked object (same colour = same ID) and a green square under each candidate (person-shaped; the camera has to confirm it is a person) |
 | `rviz/tracking.rviz` | The full view for debugging: also clusters by label, moving, trails, the mask, a 1 m grid around the robot |
 | `rviz/lidar_tracker.rviz` | The older, smaller view: map, foreground mask, clusters, candidates |
-| `rviz/tracking_kalman.rviz` | `tracking.rviz` with the trails on, plus the Kalman overlay from `kf_viz.py`: each candidate track's 99 % gate, its velocity, and prediction against measurement |
+| `rviz/tracking_kalman.rviz` | Candidates only: the map, the walls, and the Kalman overlay from `kf_viz.py` for each candidate track (sphere in its ID colour, 99 % gate, velocity, prediction against measurement). The displays that show every track (clusters, green squares, spheres, trails) are off; tick them in Displays to see everything |
 | `kf_viz.py` | Laptop-side node for the Kalman overlay: reads `/lidar_tracker/tracks`, publishes `/lidar_tracker_viz/markers`. Draws only candidates (person-shaped tracks the LiDAR proposes); `-p candidates_only:=false` draws moving tracks too and labels the rest. Its constants must match `guide_dog_tracking/config/lidar_tracker.yaml` |
 | `replay_rviz.sh` | Replays a recorded bag through `lidar_tracker` on the laptop, shown in `tracking_kalman.rviz`. Isolated from the robot (see [Replaying a bag](#replaying-a-bag)) |
 
