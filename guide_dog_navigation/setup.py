@@ -18,11 +18,10 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='unitree',
-    maintainer_email='unitree@todo.todo',
-    description='Go2 localization, Nav2 and SLAM: launch files, params, maps and helper nodes '
-                '(moved from ~/SLAM go2_mapping)',
-    license='MIT',
+    maintainer='janith',
+    maintainer_email='janithchamikara13@gmail.com',
+    description='Go2 localization, Nav2 and SLAM: launch files, params, maps and helper nodes ',
+    license='Apache-2.0',
     entry_points={
         'console_scripts': [
             'odom_to_tf = guide_dog_navigation.odom_to_tf:main',

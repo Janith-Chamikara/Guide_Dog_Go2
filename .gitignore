@@ -5,3 +5,4 @@ __pycache__/
 # Keeps colcon from building this copy when it sits next to src/ in ros2_jazzy_ws
 # (local only: a clone used as a workspace src/ must not have it)
 COLCON_IGNORE
+.DS_Store

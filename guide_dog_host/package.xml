@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Host mode mission: wait at a station, find people with the LiDAR, confirm them with the camera, recognise them, guide them (src/plan.host_mode.md)</description>
   <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

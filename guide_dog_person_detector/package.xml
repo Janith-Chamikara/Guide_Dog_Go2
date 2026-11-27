@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>YOLOv8n person detector on ONNX Runtime (CPU): publishes the most confident person on /detected_face, without names</description>
   <maintainer email="janithchamikara13@gmail.com">janith</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
   <depend>guide_dog_interfaces</depend>
