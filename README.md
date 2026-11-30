@@ -474,6 +474,38 @@ Example: `NAV2_CONTROLLER=rpp ros2 run guide_dog_bringup start_robot.sh camera:=
 
 Two launch files fix the `camera` option, for use with `ros2 launch` (unlike `start_robot.sh`, they don't check for conflicting processes): `robot_patrol.launch.py` (patrol and 360° scans, no camera) and `robot_camera.launch.py` (the full patrol mission). The other `robot.launch.py` options pass through.
 
+### Navigation only
+
+To use Nav2 without a mission (send goals from RViz, drive with the remote, record a bag, run the LiDAR tracker, try a new map), start only the base and navigation:
+
+```bash
+ros2 run guide_dog_bringup start_robot.sh app:=false
+```
+
+These are steps 1 and 2 of the list above: the Hesai driver, TF, `cmd_vel_bridge`, the scan slices, the map server, AMCL and Nav2. Nothing that speaks, waves or moves on its own. `NAV2_CONTROLLER=rpp`, `map:=` and `monitor:=true` work as above; `camera:=true` does not, because the camera belongs to the app layer. Start it on its own if needed: `ros2 launch realsense2_camera rs_launch.py initial_reset:=true`.
+
+Then, in RViz on the laptop ([laptop/README.md](laptop/README.md)):
+
+1. **"2D Pose Estimate"** first: AMCL starts without a pose.
+2. **"2D Goal Pose"** to send the robot somewhere: `goal_pose_relay` turns RViz's `/goal_pose` into a Nav2 `navigate_to_pose` goal.
+
+Or from a terminal:
+
+```bash
+# Go to x = 2.0, y = 1.0 on the map
+ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
+  "{pose: {header: {frame_id: map}, pose: {position: {x: 2.0, y: 1.0}, orientation: {w: 1.0}}}}"
+
+# Stop: cancel the current goal
+ros2 topic pub --once /stop_navigation std_msgs/msg/Empty "{}"
+```
+
+Good to know:
+
+- Top speed is 0.5 m/s. A goal counts as reached within 0.45 m and at any heading (`yaw_goal_tolerance: 3.14`, for the patrol's 360° scans), so the robot does not turn to face the goal's arrow.
+- While no goal is active, nothing publishes `/cmd_vel`, `cmd_vel_bridge` goes quiet, and the Unitree remote drives the robot as usual.
+- To add a mission later without restarting, launch its app layer next to it: `host_mission.launch.py` for host mode ([Host mode](#host-mode)), or the patrol's from [Parts on their own](#parts-on-their-own). Only one mission at a time.
+
 ### Start a mission
 
 AMCL starts without an initial pose (`set_initial_pose: false`), so set one with RViz's "2D Pose Estimate" on the laptop first. Then:

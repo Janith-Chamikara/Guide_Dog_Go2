@@ -70,6 +70,28 @@ click again more carefully.
 
 The tracker logs `Foreground on` / `Foreground off: <reason>` when that changes.
 
+What the displays show (`tracking.rviz`; the older config has the first part):
+
+| Display | Meaning |
+|---|---|
+| Tracks, spheres | One per tracked object, one colour per ID: when someone's colour changes, their ID changed. Click one with the Select tool to read `id`, `vx`, `vy`, `state` (1 confirmed, 2 coasting), `candidate`, `moving` |
+| Candidates (green square) | Under each candidate track: person-shaped in most recent scans. Not a confirmed person; only the camera can say that |
+| Moving (orange square, off) | Under each track that is moving |
+| Track trails (off) | Where the tracks were in the last 5 s |
+| 1 m grid around the robot | Moves with the robot; 6 m to each side, the range the mission will act on |
+| Scan (AMCL slice, off) | The 2D scan AMCL and the map match use |
+| Clusters, green | person-shaped: candidate, the camera still has to confirm |
+| Clusters, orange | too low for a person at that range (chairs, tables, boxes) |
+| Clusters, blue | footprint too large (> 1.0 x 0.8 m) |
+| Clusters, purple | footprint too thin (< 0.15 m): edges of pillars and walls |
+| Clusters, yellow | floating: lowest point above 0.8 m (on top of mapped furniture, door frames) |
+| Clusters, grey | foreground too sparse to be a cluster |
+| Candidates | arrow at the top of each candidate, pointing away from the robot |
+| Background | everything else (all points while foreground is off) |
+| Foreground mask | where foreground is possible: clear; walls and the 0.2 m around them tinted |
+
+## Kalman overlay
+
 To see the Kalman overlay live, also run `python3 kf_viz.py` (in a terminal
 where `setup.bash` was sourced) and open `rviz/tracking_kalman.rviz`. It
 publishes its `MarkerArray` on the laptop itself, so the Foxy/Jazzy marker
@@ -90,25 +112,51 @@ what the LiDAR proposes; only the camera can say it is a person):
 | Arrow | Velocity: the tip is where it will be in 1 s |
 | Orange dot, grey dot, orange line | Where the filter predicted it, where the LiDAR saw it, and the correction between them. Short line: the filter is tracking well |
 
-What the displays show (`tracking.rviz`; the older config has the first part):
+### After the LiDAR: the camera checks
 
-| Display | Meaning |
-|---|---|
-| Tracks, spheres | One per tracked object, one colour per ID: when someone's colour changes, their ID changed. Click one with the Select tool to read `id`, `vx`, `vy`, `state` (1 confirmed, 2 coasting), `candidate`, `moving` |
-| Candidates (green square) | Under each candidate track: person-shaped in most recent scans. Not a confirmed person; only the camera can say that |
-| Moving (orange square, off) | Under each track that is moving |
-| Track trails (off) | Where the tracks were in the last 5 s |
-| 1 m grid around the robot | Moves with the robot; 6 m to each side, the range the mission will act on |
-| Scan (AMCL slice, off) | The 2D scan AMCL and the map match use |
-| Clusters, green | person-shaped: candidate, the camera still has to confirm |
-| Clusters, orange | too low for a person at that range (chairs, tables, boxes) |
-| Clusters, blue | footprint too large (> 1.0 x 0.8 m) |
-| Clusters, purple | footprint too thin (< 0.15 m): edges of pillars and walls |
-| Clusters, yellow | floating: lowest point above 0.8 m (on top of mapped furniture, door frames) |
-| Clusters, grey | foreground too sparse to be a cluster |
-| Candidates | arrow at the top of each candidate, pointing away from the robot |
-| Background | everything else (all points while foreground is off) |
-| Foreground mask | where foreground is possible: clear; walls and the 0.2 m around them tinted |
+A human-shaped candidate is only a proposal: a coat stand can be one. In host
+mode, `host_fsm` checks a candidate with the camera before it acts on it:
+
+1. **WATCH** decides whom to look at, with the LiDAR only. A candidate counts
+   only if it is **within 6 m** and has got **at least 1 m from where its
+   track started**, in any direction.
+   Furniture never moves, so it never counts (nor does someone who was
+   already standing there, until they move). A candidate that counts is
+   picked when one of these happens:
+   - **It stopped close**: within 2.5 m, stopped for 1 s.
+   - **It walks straight at the robot**: within 4 m, for 0.5 s. "Straight at"
+     means: extend the direction it is walking now as a straight line; that
+     line passes within 1 m of the robot, and it gets closer faster than
+     0.3 m/s. Someone walking past also gets closer for a while, but their
+     line misses the robot by more, so they are left alone.
+   - **It stopped further away**: within 5 m, stopped for 2 s.
+
+   The two stop rules only look at where they stopped, not which way they
+   walked: towards the robot, away from it or sideways all count. Only the
+   middle rule needs them coming towards the robot. All three work all around
+   the robot, behind it too; ORIENT then turns the robot to face them. People
+   the robot has just served, or who walked away during a visit, are ignored
+   while their track lasts.
+
+   If several are picked at once: the first rule above wins, then whoever
+   waited longest, then the nearest.
+2. **ORIENT** turns the robot to the track and asks "Is someone there?". The
+   camera (YOLOv8n person boxes, InsightFace faces) has to see a person at the
+   track's heading, within 10°. Then:
+   - **A person, within 2.5 m**: ALIGN, IDENTIFY (face), then GREET and GUIDE,
+     or DECLINE if they are not enrolled.
+   - **A person further away, or more than 5 m away** (too small in the image
+     to say no yet): APPROACH walks closer and the camera keeps looking.
+   - **Within 5 m, in view for 3 s, no person**: not a person. Its track and
+     its spot on the map go on the ignore list, and the robot goes back to
+     WATCH. If the same object gets a new track ID, it stays ignored; the spot
+     is forgotten once nothing has been there for 30 s.
+   - **Track gone for 2 s**: back to WATCH.
+
+The overlay shows only what the LiDAR proposes, not the camera's verdict; the
+current state shows in the YASMIN viewer. Details:
+[guide_dog_host/OVERVIEW.md](../guide_dog_host/OVERVIEW.md) (WATCH, ORIENT,
+IgnoreList).
 
 ## Replaying a bag
 
