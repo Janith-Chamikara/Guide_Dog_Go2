@@ -76,6 +76,9 @@ Everything runs on the Go2's onboard Jetson (aarch64, Ubuntu 20.04, ROS 2 Foxy).
   </a>
 </p>
 
+> [!IMPORTANT]
+> **Running in your own area:** the demo uses the pre-recorded `floor_15` map. Before running in a new space, record your area with **SLAM Toolbox** (`ros2 run guide_dog_bringup start_mapping.sh`), save the generated `<name>.pgm` and `<name>.yaml` map files into `guide_dog_navigation/maps/`, and update the map path and mission coordinates in the navigation/host configs (`guide_dog_navigation/launch/navigation.launch.py` or `map:=<path>.yaml`, `guide_dog_navigation/config/`, and `guide_dog_host/config/host_mission.yaml`) — see [Building a new map](#building-a-new-map).
+
 ## What it does
 
 There are two missions. Only one runs at a time (both offer `/start_mission` and both drive the robot).
@@ -527,7 +530,7 @@ Open http://192.168.123.18:8000 from the laptop. The viewer must bind to an addr
 | What | Command |
 |---|---|
 | Patrol app layer, base and Nav2 already running | `ros2 launch guide_dog_bringup guide_dog.launch.py viewer_host:=0.0.0.0 viewer_port:=8000` |
-| LiDAR tracker, base and Nav2 already running (`start_robot.sh app:=false`) | `ros2 launch guide_dog_tracking lidar_tracker.launch.py`; RViz config: `laptop/rviz/lidar_tracker.rviz` |
+| LiDAR tracker, base and Nav2 already running (`start_robot.sh app:=false`) | `ros2 launch guide_dog_tracking lidar_tracker.launch.py`; RViz configs: `laptop/rviz/simple.rviz` or `laptop/rviz/tracking.rviz` |
 | Face recognition with the camera | `ros2 launch guide_dog_face_recognition face_recognition.launch.py` (add `camera:=false debug_image:=true` next to a running camera) |
 | Person detection only | `ros2 launch realsense2_camera rs_launch.py initial_reset:=true`, then `ros2 run guide_dog_person_detector perception_node` |
 
@@ -604,14 +607,14 @@ ros2 run guide_dog_face_recognition enroll_faces remove "Alex"
 ros2 run guide_dog_bringup start_mapping.sh
 ```
 
-This starts the base and SLAM Toolbox on `/scan_loc`, the same LiDAR slice AMCL uses. Walk the robot through the floor with the remote, then save the map from another shell:
+This starts the base and SLAM Toolbox on `/scan_loc`, the same LiDAR slice AMCL uses. Walk the robot through the floor with the remote, then save `<name>.pgm` and `<name>.yaml` into `guide_dog_navigation/maps/` from another shell:
 
 ```bash
 cd ~/unitree_ros_ws/src/guide_dog_navigation/maps
 ros2 run guide_dog_navigation save_map <name>
 ```
 
-Rebuild `guide_dog_navigation` to install the new map, or pass `map:=<path to yaml>` to the launch. Then update the points that are in map coordinates: the station and destination in `guide_dog_host/config/host_mission.yaml`, and the patrol waypoints and guide destination of `guide_dog_patrol` (see [Configuration](#configuration)). The LiDAR tracker uses the same map, so a map that matches the floor well also matters for it.
+Rebuild `guide_dog_navigation` (`colcon build --packages-select guide_dog_navigation`) to install the new `.pgm` and `.yaml` files, then pass `map:=<path to yaml>` at launch (or update the default `floor_15.yaml` path in `guide_dog_navigation/launch/navigation.launch.py` and `robot_host.launch.py` / `robot.launch.py`; Nav2 parameters live in `guide_dog_navigation/config/`). Finally, update the points that are in map coordinates: the station and destination in `guide_dog_host/config/host_mission.yaml`, and the patrol waypoints and guide destination of `guide_dog_patrol` (see [Configuration](#configuration)). The LiDAR tracker uses the same map, so a map that matches the floor well also matters for it.
 
 ## Configuration
 

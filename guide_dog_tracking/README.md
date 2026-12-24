@@ -28,7 +28,7 @@ Then set the robot's pose with "2D Pose Estimate" in RViz. As soon as AMCL's pos
 
 Launch arguments: `tracker_params_file` (default `config/lidar_tracker.yaml`; not `params_file`, which Nav2's `navigation.launch.py` also sets: on Foxy launch arguments are global across includes, so inside `guide_dog_host`'s launch the Nav2 yaml won), `use_sim_time` (for bags played with `--clock`).
 
-RViz runs on the laptop, not on the Jetson: see [`laptop/README.md`](../laptop/README.md) for the DDS setup and `laptop/rviz/lidar_tracker.rviz`.
+RViz runs on the laptop, not on the Jetson: see [`laptop/README.md`](../laptop/README.md) for the DDS setup and the RViz configs (`laptop/rviz/simple.rviz`, `laptop/rviz/tracking.rviz`).
 
 ## Pipeline
 
