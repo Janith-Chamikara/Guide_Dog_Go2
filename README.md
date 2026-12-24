@@ -2,7 +2,7 @@
 
 ROS 2 Jazzy + Gazebo Harmonic workspace for a Unitree Go2 "guide dog". The robot patrols waypoints, detects a person with YOLOv8, turns to face them, greets them through text to speech, and guides them to a goal with Nav2.
 
-This README covers the [`sim-debian/gazebo`](https://github.com/Janith-Chamikara/Guide_Dog_Go2/tree/sim-debian/gazebo) branch. The [`main`](https://github.com/Janith-Chamikara/Guide_Dog_Go2/tree/main) branch targets the real robot.
+This README covers the [`sim-debian/gazebo`](https://github.com/Janith-Chamikara/Unitree-Go2-Guide-Dog/tree/sim-debian/gazebo) branch. The [`main`](https://github.com/Janith-Chamikara/Unitree-Go2-Guide-Dog/tree/main) branch targets the real robot.
 
 ## Demo
 
@@ -77,7 +77,7 @@ This repository holds the ROS packages only. Clone it **as the `src/` folder** o
 
 ```bash
 mkdir -p ~/guide-dog-go2_ws
-git clone -b sim-debian/gazebo https://github.com/Janith-Chamikara/Guide_Dog_Go2.git ~/guide-dog-go2_ws/src
+git clone -b sim-debian/gazebo https://github.com/Janith-Chamikara/Unitree-Go2-Guide-Dog.git ~/guide-dog-go2_ws/src
 cd ~/guide-dog-go2_ws
 ```
 
