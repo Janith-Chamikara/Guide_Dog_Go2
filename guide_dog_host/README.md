@@ -80,32 +80,3 @@ All lines are in [`include/guide_dog_host/quotes.hpp`](include/guide_dog_host/qu
 | WAIT_FOR_PERSON | On stopping, in turn: "Psst, this way!" / "Hey, follow me, not the other way round!". After 8 s: "Come on, I do not bite!" Back: "Great, let's go!" Giving up: "Okay, maybe next time!" (shortened 2026-11-12) |
 | ARRIVE | "We have arrived at {destination}. Have a nice day! I am going back to my station." |
 | RETURN | "I am going back to my station." |
-
-States without a line of their own clear the waiting one, so an old line never plays late.
-
-## Privacy
-
-- **`speak_names` is on** (2026-11-03): the robot greets enrolled people by name. `tts_node`'s default voice (gTTS) **sends each new line's text to Google**, so the greeting with the name goes to Google the first time it is said for that person. The clip then stays on the robot, and `tts_node` logs the text it speaks (`Speaking: 'Hello <name>! ...'`). Enrolment consent should cover this. To keep names on the robot: `tts_node`'s offline voice (`engine:=espeak`), or `speak_names: false` (greets without names).
-- `host_fsm` itself writes no names to its log ("IDENTIFY: an enrolled person"). The face node's per-frame log (names with times) is off in this launch.
-- Face embeddings are biometric data: enrol only people who agreed (`enroll_faces`). The face models (InsightFace `buffalo_l`) have a non-commercial licence; see the plan, section 14.
-
-## Tested so far (2026-11-03)
-
-Only **WATCH**, offline: the real `lidar_tracker` on synthetic scenes (`tools/host/watch_sim.sh`, domain 77, outside the repo), `host_fsm` with `watch_only`:
-
-| Scene | WATCH |
-|---|---|
-| `walkup`: walks towards the robot and stops ~2 m away | "is coming towards me" at 3.0 m, then "walked up and stopped" at 2.2 m |
-| `farstop`: walks in and stops ~4 m away | "stopped further away" at 3.9 m |
-| `queue`: one stops at 3.9 m, then a second walks up | the second ranks first ("walked up and stopped" over "stopped further away"); both queued |
-| `passby`: walks back and forth across the view at ~2.4 m | never engaged. The first rule ("more towards the robot than sideways") engaged them at the start of each pass; replaced by "the straight path passes within 1 m of the robot" (`approach_miss`) |
-| `static`: someone already standing there | never engaged (has not walked 1 m: by design) |
-
-**On the robot:** every state ran on 2026-11-03 except APPROACH (2 complete visits, from the front and from +106°); APPROACH ran once on 2026-11-05 and walked to the person, but GUIDE then "arrived" without walking because of a Foxy Nav2 bug, fixed in the patched `src/nav2_behavior_tree` and not yet retried. Runs, numbers and open problems: [STATION.md](STATION.md).
-
-## Not built yet
-
-- Groups as one visit (plan 7.2): each candidate is served on its own
-- Walking slower than Nav2's 0.5 m/s in APPROACH (`/guide/speed_scale` in `cmd_vel_bridge`)
-- Resting the camera in WATCH; several stations
-- `/tracked_objects` messages: `TrackWatcher` reads `/lidar_tracker/tracks` directly

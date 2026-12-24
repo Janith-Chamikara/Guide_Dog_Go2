@@ -1,10 +1,6 @@
 # guide_dog_tracking
 
-New here? [OVERVIEW.md](OVERVIEW.md) explains the approach and what was found and changed, in plain words; [ALGORITHMS.md](ALGORITHMS.md) gives the maths and algorithms of each step, built and planned.
-
-Finds people all around the Go2 with the Hesai XT16 LiDAR, using geometry only (no learned model). The LiDAR only proposes **candidates** in 360°: clusters and tracks that are person-shaped (footprint and height). It never calls anything a person; the camera (`guide_dog_person_detector`) is what confirms that a candidate is a person (state ORIENT, planned).
-
-Status: steps 1-5 of the plan in [`plan.new.md`](../plan.new.md) (section 3) are implemented in one node, `lidar_tracker`; step 5, tracking, follows [`plan.tracking.md`](../plan.tracking.md) and is tested on synthetic scenes only so far. The outputs are debug topics for RViz; nothing in the mission uses them yet.
+Finds people all around the Go2 with the Hesai XT16 LiDAR, using geometry only (no learned model). The LiDAR only proposes **candidates** in 360°: clusters and tracks that are person-shaped (footprint and height). It never calls anything a person; the camera (`guide_dog_person_detector`) is what confirms that a candidate is a person.
 
 ## Contents
 
@@ -16,13 +12,8 @@ Status: steps 1-5 of the plan in [`plan.new.md`](../plan.new.md) (section 3) are
   - [Step 3b: split merged clusters](#step-3b-split-merged-clusters-clustersplitter)
   - [Step 4: shape filter](#step-4-shape-filter-shapefilter)
   - [Step 5: track](#step-5-track-tracker)
-- [Outputs](#outputs)
-- [Logs](#logs)
 - [Parameters](#parameters)
-- [Measured results](#measured-results)
-- [Known limitations](#known-limitations)
 - [Code layout](#code-layout)
-- [Next steps](#next-steps)
 
 ## Running
 
@@ -186,17 +177,6 @@ There is no `MarkerArray`: `visualization_msgs/Marker` gained fields after Foxy,
 
 Inputs: `/lidar_points` (newest cloud only), `/map`, `/amcl_pose` (its covariance, for the status line only), and TF (`base_link → hesai_lidar`; `odom → base_link` every 10 ms over the scan, waiting up to `tf_timeout` for the last point's time; the latest `map → odom`).
 
-## Logs
-
-- At start: the main settings. When the map arrives: the mask size and build time (~9 ms for `floor_15`).
-- `Foreground on (map match: ...)` / `Foreground off: <reason>`, each time it changes.
-- Every 10 s, per cloud on average: points in, points left after each step (range and body, height band, voxels, foreground), clusters, candidates, processing time (mean and max) and the AMCL std. Then:
-  - `Deskewed N clouds: the robot moved up to X m and Y deg in one`: how much deskewing had to correct.
-  - `Map match ok in N of M clouds (K started from the last match): ...`: match points, hit fraction at the corrected pose and at the start pose, how far the corrected pose is from AMCL's (mean and max), and the match's time.
-  - `Tracking: ...`: tracks per cloud (all, confirmed or coasting, still, candidate tracks, moving candidate tracks), tracks started and ended, clusters split, the oldest candidate track, and the time for the split and tracking.
-  - If foreground was off: in how many clouds and why.
-- `Cloud time went backwards or jumped (bag restarted?): N tracks dropped` when the clouds' time jumps more than 2 s or goes back.
-
 ## Parameters
 
 All in [`config/lidar_tracker.yaml`](config/lidar_tracker.yaml), which also says why each value was chosen.
@@ -243,66 +223,6 @@ All in [`config/lidar_tracker.yaml`](config/lidar_tracker.yaml), which also says
 | `track_candidate_window`, `track_candidate_fraction`, `track_candidate_min_votes` | 20, 0.6, 5 | Candidate vote |
 | `track_moving_speed`, `track_moving_speed_time`, `track_moving_distance`, `track_moving_window` | 0.3 m/s, 1.0 s, 0.5 m, 2.0 s | Moving |
 
-## Measured results
-
-Live on 2026-10-20, robot standing, AMCL std 0.12 m / 1.9°:
-
-- A person walking a full loop around the robot at 1.0-3.5 m was a candidate in **124 of 129 scans (96 %)**; 4 too low, 1 too large.
-- About 2 candidates per scan in total: the person, plus mostly one static object ~8 m away.
-- 64,000 points per cloud, 3-5 ms per cloud (max ~11 ms), at 10 Hz.
-
-Map match and deskewing (2026-10-20):
-
-- **Live, robot standing** after a walk, AMCL std frozen at 0.20 m / 6.2° (the old gate had foreground off): match ok in 199 of 199 clouds, 63 % of ~665 points on walls (45 % at AMCL's pose), AMCL's pose corrected by 0.11 m and 2.5°; 6.4-6.8 ms per cloud, 2.8 ms of it the match; no clouds skipped for TF.
-- **Recorded scans with the map moved** (bag replayed on an isolated domain): every injected error came back on top of the correction AMCL needed anyway (0.11 m, −1.2°): map moved 0.30 m → 0.35 m corrected; turned 3° → +1.8°; −0.2 m and −2° → −3.2°. Moved 1.0 m (outside the window): best pose on the edge in every cloud, foreground off. Hits were 63-64 % when matched, 43 % with the map 1 m off.
-- **Synthetic turn at 0.9 rad/s** (scene raycast from `floor_15`, one person, AMCL-style error 0.14 m / 1.5°): with deskew and match, 1.0 cluster and 1.0 candidate per scan (the person), 97 % hits, error recovered exactly; without deskew, 8 clusters and 3.6 candidates; without either, 19 clusters and 9 candidates.
-- **Live walk, 15:58** (before the start pose was carried over; 76 s, 759 scans): with the robot standing or walking straight, foreground was off in 11 % of the scans, all of them while it walked at ~0.6 m/s (26-44 % in those 10 s windows, AMCL lagging 0.3-0.4 m); turning at 20-60 °/s, 5 %; turning at 60-119 °/s (up to ~2 rad/s), 4 %. When foreground was on, a candidate was within 4 m in 88 % of the scans. Match 3.0-4.2 ms.
-- **Synthetic AMCL lag** (AMCL's x error swinging 0.1 ± 0.45 m over 10 s): starting from AMCL, match ok in 64 % of the scans and the person a candidate in 52-64 %; carrying the last match, 100 % and 100 %. Map off by 1.0 m from the start: refused in every scan, nothing carried. Error swinging to 1.35 m: followed up to 0.99 m from AMCL, then back to AMCL's pose and refused until the error came back.
-- **Not yet run on the robot while it walks with the start pose carried over.**
-
-Tracking (2026-10-21, synthetic scenes from `tools/lidar_tracker/run_sim.sh`, 20-30 s each, scored against the scene's true positions with a 0.5 m radius):
-
-| Scene | Each true person covered by a candidate track | IDs | Notes |
-|---|---|---|---|
-| One person walking a 1.5 m loop at 1 m/s | 99 % of clouds | 1, no switches | Mean position error 0.14 m (the centre of the visible side, not of the body) |
-| Two people walking past each other 0.8 m apart | 99 % each | 1 each, no switches | |
-| Loop, person hidden 0.8 s, later 1.5 s | 98 % of visible clouds | 2 | Same ID after 0.8 s (under the 1 s coast), new ID after 1.5 s, as designed |
-| Loop, robot turning at 0.9 rad/s, AMCL lag ±0.45 m | 99 % | 1, no switches | |
-| One person standing | 99 % | 1 | Never flagged moving |
-| Loop past two chair-sized objects (not in the map), 0.1 m from the person as they pass | 99 % | 1, no switches | **Before still mode: 94 %, 3 IDs, 3 switches** (the chairs' tracks took the person) |
-| Loop along a row of three chair-sized objects, merged ~1.3 s per pass | 99 % | 1, no switches | Still mode was enough here |
-| Two people side by side (0.05 m apart) for ~1.3 s per pass | 99 % each | 1 each, no switches, in 5 of 7 runs | **Before the split (2026-10-22): 72-79 %, 11-13 IDs and ~25 switches each.** Re-run 2026-11-03 (7 runs, the code before and after the person → candidate rename): in 2 runs, one on each build, the two swapped IDs 4 times at 35.6-36.2 s and one got a new ID (97-99 %); same times and counts both times, so it depends on how the scans fall on the scene, not on the rename. Not investigated yet |
-
-No false candidate tracks (candidate tracks away from every true person) in any of them. The scenes before still mode gave the same results with it.
-
-Tracking on recorded bags (2026-10-21, `tools/lidar_tracker/replay_bag.sh`; map match ok in every logged cloud of all four, including two 20 m walks):
-
-| Bag | Robot | What happened |
-|---|---|---|
-| `follow` (78 s) | Walked 20 m, turned ~690° in total | The person following ~1-3 m behind kept **one ID for 67 s** |
-| `walk_around` (59 s) | Standing | The person walking around it got **3 IDs**: twice a static object's track (a chair 1.5 m away, another at 2.9 m) took their detections as they passed close by, while their own track coasted on with an overshot velocity (2.1 m/s) and ended. With still mode and the velocity limits: **2 IDs**, the first track holding 45 s instead of 18 s; the second break came where they walked through several objects close together 2-3 m behind the robot (see Known limitations). Other people walking past 5-10 m away were tracked too |
-| `hide` (33 s) | Standing | Hidden 5.4 s and 3.0 s behind objects: a new ID after each, as designed (1 s coasting) |
-| `empty` (101 s) | Walked 19 m | 22 candidate tracks, all static objects, almost all 7-11 m away (within 6 m: 2 scans); 7 % of scans had one flagged moving, none within 6 m. With still mode: 20 and 6 % |
-
-`follow` and `hide` were unchanged by still mode (the follower kept one ID for 67 s).
-
-With the split (2026-10-22): the person in `walk_around` kept **one ID for the whole 59 s**; a still person-sized object ~2.9 m behind-right of the robot, which before only flickered as a candidate track when the walker passed it, now keeps a candidate track. `follow`, `hide` and `empty` were unchanged (within 6 m in `empty`: still 2 scans with a candidate track).
-
-Offline, the steps were checked with synthetic Hesai-format clouds on the real `floor_15` map and an isolated DDS domain, including a robot pitched 5.2° with an AMCL-style `map → odom`. Those scripts are not in the repository; `colcon test` runs the linters only.
-
-## Known limitations
-
-- **Static person-sized objects are candidates**, and so candidate tracks: a coat stand, a panel, sparse clusters next to walls far away. They are not flagged moving, but a person standing still is not either; that is why the camera has to confirm.
-- **The split needs the tracks first**: people who were already merged when the robot first saw them (arriving together, someone standing against a cabinet) stay one cluster. Dense groups stay hard. Beyond 6 m nothing is split.
-- **Far static objects become candidate tracks** (bag `empty`: ~13 per minute while walking, 7-11 m away; almost none within 6 m).
-- **Moving is decided per track only** (Kalman speed, distance moved). While the robot walked, static objects were flagged moving in 7 % of scans, all of them more than 6 m away; LV-DOT's point-by-point displacement vote would catch these. Not added yet: within 6 m it did not happen.
-- **A person hidden longer than 1 s gets a new ID**; keeping it needs re-identification.
-- **A track's position is the centre of the visible side** of a person, about 0.14 m towards the robot from the centre of the body.
-- **Where the LiDAR cannot see high** (near the robot, or ahead while the robot leans nose-down), a ~0.75 m table looks like a person's lower body. Footprint cannot separate them: a walking person's cluster was 0.63 x 0.39 m (median), 90 % within 0.75 x 0.58 m; a table was 0.92 x 0.55 m.
-- **A person within 0.2 m of a wall** falls into the mask's margin, and **a person within 0.25 m of furniture** joins its cluster (often "too large").
-- **No foreground without a map match**, by design: to start, AMCL's pose has to be within 0.4 m and 5° of the truth; after that the match carries itself, as long as AMCL stays within 1 m and 10°. Where the scan sees few walls in the 0.5-1.0 m band (open areas, glass), the hit fraction may fall under 30 %; the threshold was set from one place on floor 15 only. Along a corridor with no features, the match cannot see an error along it and keeps AMCL's value there.
-- **Deskewing uses odometry**, which drifts slowly; it only matters within one 0.1 s scan.
-
 ## Code layout
 
 | File | Contents |
@@ -318,14 +238,3 @@ Offline, the steps were checked with synthetic Hesai-format clouds on the real `
 | `tracker.hpp/.cpp` | Step 5, `Tracker` |
 | `config/lidar_tracker.yaml` | Parameters |
 | `launch/lidar_tracker.launch.py` | Starts the node with the robot's DDS settings |
-
-Conventions: no C++ namespace (the package is the scope), plain structs in `types.hpp`, one class per header/source pair, ROS 2 (uncrustify) style. The package builds as `Release` unless a build type is given, because colcon passes none here (`-O0`).
-
-## Next steps
-
-From [`plan.new.md`](../plan.new.md):
-
-1. **Tracking on real bags**: tune on the bags in [`plan.tracking.md`](../plan.tracking.md) section 9; decide whether a point-displacement check is needed for "moving".
-2. **Static objects**: a saved background layer from an empty walk-through, and a "not a person" list in map coordinates for what the camera rejected.
-3. **`/tracked_objects`**: new messages in `guide_dog_interfaces`, with range, bearing and radial velocity relative to the robot.
-4. **Mission**: new states ORIENT (turn to a LiDAR candidate so the camera can confirm) and WAIT_FOR_PERSON (GUIDE lost the person), started with `tracking:=true`.
