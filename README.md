@@ -134,7 +134,7 @@ The live state is at `http://<jetson-ip>:8000`.
 
 ## Simulation
 
-A full Gazebo simulation lives on the [`sim-debian/gazebo`](https://github.com/Janith-Chamikara/Guide_Dog_Go2/tree/sim-debian/gazebo) branch, targeting **Ubuntu 24.04**, **ROS 2 Jazzy** and **Gazebo Harmonic** (no Unitree hardware required):
+A full Gazebo simulation lives on the [`sim-debian/gazebo`](https://github.com/Janith-Chamikara/Unitree-Go2-Guide-Dog/tree/sim-debian/gazebo) branch, targeting **Ubuntu 24.04**, **ROS 2 Jazzy** and **Gazebo Harmonic** (no Unitree hardware required):
 
 - **Quadruped simulation and navigation:** the Go2 model with simulated 3D LiDAR, RealSense camera and IMU, driven by the vendored [CHAMP](https://github.com/chvmp/champ) quadruped controller through `gz_ros2_control`, an EKF (`robot_localization`) and Nav2.
 - **Mission stack:** YOLOv8 person detection (`guide_dog_person_detector`), speech output through the host speakers (`guide_dog_audio`), the YASMIN mission state machine and live web viewer, and a single `bringup.launch.py` entry point.
@@ -145,10 +145,10 @@ Clone the simulation branch into its own workspace:
 
 ```bash
 mkdir -p ~/guide-dog-go2_ws
-git clone -b sim-debian/gazebo https://github.com/Janith-Chamikara/Guide_Dog_Go2.git ~/guide-dog-go2_ws/src
+git clone -b sim-debian/gazebo https://github.com/Janith-Chamikara/Unitree-Go2-Guide-Dog.git ~/guide-dog-go2_ws/src
 ```
 
-Full setup instructions, multi-world launch commands and the [simulation demo video](https://youtu.be/eWjkhkPrbl4?si=TRnIZPEfM5Kh16-V) are in the [`sim-debian/gazebo` README](https://github.com/Janith-Chamikara/Guide_Dog_Go2/tree/sim-debian/gazebo#readme).
+Full setup instructions, multi-world launch commands and the [simulation demo video](https://youtu.be/eWjkhkPrbl4?si=TRnIZPEfM5Kh16-V) are in the [`sim-debian/gazebo` README](https://github.com/Janith-Chamikara/Unitree-Go2-Guide-Dog/tree/sim-debian/gazebo#readme).
 
 ## What is in this repository
 
@@ -426,7 +426,7 @@ Sensors: Hesai XT16 LiDAR on the back and Intel RealSense camera in front, both 
 ```
 
 ```bash
-git clone https://github.com/Janith-Chamikara/Guide_Dog_Go2.git ~/unitree_ros_ws/src
+git clone https://github.com/Janith-Chamikara/Unitree-Go2-Guide-Dog.git ~/unitree_ros_ws/src
 ```
 
 ### Build
