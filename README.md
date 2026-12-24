@@ -2,7 +2,67 @@
 
 ROS 2 Jazzy + Gazebo Harmonic workspace for a Unitree Go2 "guide dog". The robot patrols waypoints, detects a person with YOLOv8, turns to face them, greets them through text to speech, and guides them to a goal with Nav2.
 
-This README covers the `simulation` branch. The `hardware` branch targets the real robot.
+This README covers the [`sim-debian/gazebo`](https://github.com/Janith-Chamikara/Guide_Dog_Go2/tree/sim-debian/gazebo) branch. The [`main`](https://github.com/Janith-Chamikara/Guide_Dog_Go2/tree/main) branch targets the real robot.
+
+## Demo
+
+<p align="center">
+  <a href="https://youtu.be/eWjkhkPrbl4?si=TRnIZPEfM5Kh16-V" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.youtube.com/vi/eWjkhkPrbl4/maxresdefault.jpg" alt="Guide Dog Go2: Gazebo simulation demo (click to watch on YouTube)" width="85%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/eWjkhkPrbl4?si=TRnIZPEfM5Kh16-V" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/YouTube-Watch%20Simulation%20Demo-FF0000?logo=youtube&logoColor=white" alt="Watch Simulation Demo on YouTube">
+  </a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/sim_01_depot_gazebo.jpg" alt="Unitree Go2 approaching a visitor in the Gazebo Depot warehouse world" width="100%">
+      <br>
+      <b>Quadruped locomotion (<code>depot</code>)</b> — CHAMP quadruped controller driving the Go2 toward a visitor via <code>gz_ros2_control</code>.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/sim_02_split_gazebo_rviz.jpg" alt="Synchronized Gazebo and RViz split view with Nav2 path and local costmap" width="100%">
+      <br>
+      <b>Synchronized Gazebo &amp; RViz</b> — Live simulation paired with 3D LiDAR rings, local costmap inflation and the Nav2 global plan.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/sim_03_nav2_obstacle_avoidance.jpg" alt="RViz 3D LiDAR returns and Nav2 local costmap obstacle avoidance" width="100%">
+      <br>
+      <b>3D LiDAR &amp; obstacle avoidance</b> — Point cloud returns and costmap inflation routing the Nav2 trajectory around people and pillars.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/sim_04_tf_sensor_fusion.jpg" alt="Go2 full-body TF tree and 3D LiDAR scan rings in RViz" width="100%">
+      <br>
+      <b>Full-body TF &amp; sensor fusion</b> — Leg joint transforms, IMU body-tilt compensation (<code>body_tilt_tf</code>) and EKF odometry.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/sim_05_bookstore_yolov8.jpg" alt="3-panel view in Bookstore world with Gazebo, RViz and YOLOv8 person detection" width="100%">
+      <br>
+      <b>Multi-panel perception (<code>bookstore</code>)</b> — Gazebo world, RViz map and RealSense D455 feed with YOLOv8 person detection and alignment.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/sim_06_tight_aisle_costmap.jpg" alt="Go2 navigating tight bookstore aisles in RViz costmap" width="100%">
+      <br>
+      <b>Tight-aisle navigation</b> — High-density LiDAR shelf returns and clearance-aware costmap navigation between narrow aisles.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <img src="assets/sim_07_gazebo_and_yasmin_viewer.png" alt="Gazebo simulation alongside the real-time YASMIN FSM browser viewer on http://localhost:5000" width="100%">
+      <br>
+      <b>Real-time FSM web viewer (<code>http://localhost:5000</code>)</b> — Gazebo running side-by-side with the live <code>Guide_Dog_FSM</code> state graph and transitions in the browser.
+    </td>
+  </tr>
+</table>
 
 ## Requirements
 
@@ -17,7 +77,7 @@ This repository holds the ROS packages only. Clone it **as the `src/` folder** o
 
 ```bash
 mkdir -p ~/guide-dog-go2_ws
-git clone -b sim-debian/gazebo <repo-url> ~/guide-dog-go2_ws/src
+git clone -b sim-debian/gazebo https://github.com/Janith-Chamikara/Guide_Dog_Go2.git ~/guide-dog-go2_ws/src
 cd ~/guide-dog-go2_ws
 ```
 
@@ -113,6 +173,9 @@ This starts `slam.launch.py`, perception, text to speech, the YASMIN viewer (htt
 - **`map:=`:** leave it out for a `guide_dog_sim_worlds` world, which then gets its own map. A world file from elsewhere needs `map:=<path>`.
 - **Other arguments:** `params_file:=`, `headless:=true`, `viewer:=false`, `venv:=<path>`, `perception_dir:=<path>`.
 
+> [!TIP]
+> **View the FSM live in your browser:** open **[http://localhost:5000](http://localhost:5000)** while the simulation is running to watch `Guide_Dog_FSM` (`IDLE`, `PATROL`, `SCAN`, `ALIGN`, `GREET`, `GUIDE`, `ARRIVE`) and its active state transitions in real time (`bringup.launch.py` starts `yasmin_viewer` on port `5000` automatically unless `viewer:=false`).
+
 **Or one terminal per command**
 
 Open one terminal per command. Start each terminal with:
@@ -187,10 +250,15 @@ ros2 run guide_dog_patrol main_fsm
 ros2 service call /start_mission std_srvs/srv/Trigger
 ```
 
-The state machine goes `IDLE → PATROL → (person detected) → ALIGN → GREET → GUIDE → ARRIVE → IDLE`. To watch it live:
+### View the FSM in real time (browser)
+
+The mission state machine (`Guide_Dog_FSM`: `IDLE → PATROL ↔ SCAN → ALIGN → GREET → GUIDE → ARRIVE → IDLE`) streams its live state graph and active transitions to the YASMIN web UI on port **`5000`**:
+
+- **With `bringup.launch.py`:** `yasmin_viewer` starts automatically — open **[http://localhost:5000](http://localhost:5000)** in your browser.
+- **With separate terminals:** start the viewer node in another terminal, then open **[http://localhost:5000](http://localhost:5000)** (override the port with `--ros-args -p port:=<port>` if `5000` is in use):
 
 ```bash
-ros2 run yasmin_viewer yasmin_viewer_node    # then open http://localhost:5000
+ros2 run yasmin_viewer yasmin_viewer_node
 ```
 
 ## Other tools
