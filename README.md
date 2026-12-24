@@ -65,13 +65,13 @@ Everything runs on the Go2's onboard Jetson (aarch64, Ubuntu 20.04, ROS 2 Foxy).
 ## Demo
 
 <p align="center">
-  <a href="https://youtu.be/V0BD3xujQf0?si=BCTBi37wfzLZYuz5">
+  <a href="https://youtu.be/V0BD3xujQf0?si=BCTBi37wfzLZYuz5" target="_blank" rel="noopener noreferrer">
     <img src="https://img.youtube.com/vi/V0BD3xujQf0/maxresdefault.jpg" alt="Guide Dog Go2: real robot demo on the Unitree Go2 (click to watch on YouTube)" width="85%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/V0BD3xujQf0?si=BCTBi37wfzLZYuz5">
+  <a href="https://youtu.be/V0BD3xujQf0?si=BCTBi37wfzLZYuz5" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/YouTube-Watch%20Real%20Robot%20Demo-FF0000?logo=youtube&logoColor=white" alt="Watch Real Robot Demo on YouTube">
   </a>
 </p>
