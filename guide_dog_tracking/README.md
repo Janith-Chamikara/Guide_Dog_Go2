@@ -145,7 +145,7 @@ The filter also stores, per cluster, how high the LiDAR sees at its range (`ring
 
 ### Step 5: track (`Tracker`)
 
-Follows every cluster over scans, so the same object (a walking person, a chair) keeps an ID and gets a velocity. The design, with worked examples, is in [`plan.tracking.md`](../plan.tracking.md). Each scan:
+Follows every cluster over scans, so the same object (a walking person, a chair) keeps an ID and gets a velocity. Each scan:
 
 1. **Predict** every track to the cloud's time with a nearly-constant-velocity Kalman filter (x and y independent; `track_accel_noise` 1.5 m/s² for how quickly people change velocity). The velocity fades towards zero (time constant `track_velocity_decay_time`, 1.5 s) and is capped at `track_max_speed` (2 m/s), so a track that is not seen slows down instead of running off. A track not seen for a while gets more uncertain, so its search area grows.
 2. **Score** every track-cluster pair: the squared position distance in units of the track's uncertainty, plus `(Δlength / 0.20 m)²`, `(Δwidth / 0.15 m)²`, and `(Δtop / 0.25 m)²` when both tops were fully visible. Each feature is divided by how much it normally varies.

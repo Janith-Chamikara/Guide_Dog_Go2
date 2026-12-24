@@ -35,7 +35,7 @@ The face models are InsightFace's `buffalo_l` pack in `~/.insightface/models/buf
 PYENV_VERSION=system /usr/bin/python3 -c "from insightface.app import FaceAnalysis; FaceAnalysis(name='buffalo_l', providers=['CPUExecutionProvider'])"
 ```
 
-**Licence:** InsightFace's code is MIT, but its pretrained models are for non-commercial research use only (check the current terms). Using them outside research needs a review first (`src/plan.host_mode.md`, section 14).
+**Licence:** InsightFace's code is MIT, but its pretrained models are for non-commercial research use only (check the current terms). Using them outside research needs a review first.
 
 ## Enrolling a person
 

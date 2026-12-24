@@ -154,20 +154,20 @@ Full setup instructions, multi-world launch commands and the [simulation demo vi
 
 ### Packages
 
-| Package | Language | What it is | Used by | Docs |
-|---|---|---|---|---|
-| `guide_dog_host` | C++ | `host_fsm`: the host mission (13 states, YASMIN) | Host mode | [README](guide_dog_host/README.md), [OVERVIEW](guide_dog_host/OVERVIEW.md), [STATION](guide_dog_host/STATION.md), [ALGORITHMS](guide_dog_host/ALGORITHMS.md), [NAV2_GOALS](guide_dog_host/NAV2_GOALS.md) |
-| `guide_dog_tracking` | C++ | `lidar_tracker`: 360° person-shaped candidates and tracks from the Hesai LiDAR, by geometry and the known map; no machine learning, 6-7 ms per scan | Host mode | [README](guide_dog_tracking/README.md), [OVERVIEW](guide_dog_tracking/OVERVIEW.md), [ALGORITHMS](guide_dog_tracking/ALGORITHMS.md) |
-| `guide_dog_face_recognition` | Python | `face_recognition_node` (YOLOv8n person boxes, InsightFace faces; TensorRT on the Jetson's GPU by default) and `enroll_faces` | Host mode (default); patrol optional | [README](guide_dog_face_recognition/README.md), [GPU](guide_dog_face_recognition/GPU.md) |
-| `guide_dog_person_detector` | Python | `perception_node`: YOLOv8n person detector on ONNX Runtime, CPU (model `yolov8n_384x640.onnx`), no names | Patrol; host mode with `perception:=person` | |
-| `guide_dog_patrol` | C++ | `main_fsm`: the patrol mission (YASMIN) | Patrol | |
-| `guide_dog_audio` | C++ / Python | `tts_node` (speech on the Go2's speaker), `go2_rtc_keepalive`, venv setup script | Both | |
-| `guide_dog_interfaces` | msg / srv | `DetectedFace.msg`, `Speak.srv` | Both | |
-| `guide_dog_base` | C++ | `cmd_vel_bridge`: `/cmd_vel` → Go2 sport API Move, with acceleration smoothing | Both | |
-| `guide_dog_navigation` | Python / config | AMCL, Nav2 and SLAM launch files, Nav2 params (DWB and RPP), the `floor_15` map, helper nodes (`odom_to_tf`, `lowstate_to_joint_states`, `goal_pose_relay`, `save_map`, `rviz_click_logger`, `amcl_settle`) | Both | |
-| `guide_dog_bringup` | launch / scripts | `robot.launch.py`, `base.launch.py`, `mapping.launch.py`, `guide_dog.launch.py`, start scripts, Hesai and CycloneDDS config | Both | |
-| `guide_dog_monitor` | Python | `system_monitor`: uptime, load, memory, temperatures, network, Go2 battery and per-node CPU of a run, to CSV | Tool | |
-| `laptop/` | config (not a package) | For the laptop that views the robot: CycloneDDS config, environment script, RViz configs | Tool | [README](laptop/README.md) |
+| Package | Language | What it is | Used by |
+|---|---|---|---|
+| `guide_dog_host` | C++ | `host_fsm`: the host mission (13 states, YASMIN) | Host mode |
+| `guide_dog_tracking` | C++ | `lidar_tracker`: 360° person-shaped candidates and tracks from the Hesai LiDAR, by geometry and the known map; no machine learning, 6-7 ms per scan | Host mode |
+| `guide_dog_face_recognition` | Python | `face_recognition_node` (YOLOv8n person boxes, InsightFace faces; TensorRT on the Jetson's GPU by default) and `enroll_faces` | Host mode (default); patrol optional |
+| `guide_dog_person_detector` | Python | `perception_node`: YOLOv8n person detector on ONNX Runtime, CPU (model `yolov8n_384x640.onnx`), no names | Patrol; host mode with `perception:=person` |
+| `guide_dog_patrol` | C++ | `main_fsm`: the patrol mission (YASMIN) | Patrol |
+| `guide_dog_audio` | C++ / Python | `tts_node` (speech on the Go2's speaker), `go2_rtc_keepalive`, venv setup script | Both |
+| `guide_dog_interfaces` | msg / srv | `DetectedFace.msg`, `Speak.srv` | Both |
+| `guide_dog_base` | C++ | `cmd_vel_bridge`: `/cmd_vel` → Go2 sport API Move, with acceleration smoothing | Both |
+| `guide_dog_navigation` | Python / config | AMCL, Nav2 and SLAM launch files, Nav2 params (DWB and RPP), the `floor_15` map, helper nodes (`odom_to_tf`, `lowstate_to_joint_states`, `goal_pose_relay`, `save_map`, `rviz_click_logger`, `amcl_settle`) | Both |
+| `guide_dog_bringup` | launch / scripts | `robot.launch.py`, `base.launch.py`, `mapping.launch.py`, `guide_dog.launch.py`, start scripts, Hesai and CycloneDDS config | Both |
+| `guide_dog_monitor` | Python | `system_monitor`: uptime, load, memory, temperatures, network, Go2 battery and per-node CPU of a run, to CSV | Tool |
+| `laptop/` | config (not a package) | For the laptop that views the robot: CycloneDDS config, environment script, RViz configs | Tool |
 
 ### Third-party packages (included)
 
@@ -354,7 +354,7 @@ flowchart LR
   F --> G["Kalman tracking,<br/>Hungarian pairing:<br/>IDs and velocities"]
 ```
 
-It never calls anything a person: a track whose shape fits a person is a **candidate**, and the camera decides. The steps, parameters and measurements are in [guide_dog_tracking/README.md](guide_dog_tracking/README.md); and the maths in [guide_dog_tracking/ALGORITHMS.md](guide_dog_tracking/ALGORITHMS.md).
+It never calls anything a person: a track whose shape fits a person is a **candidate**, and the camera decides. The steps, parameters and measurements are in [guide_dog_tracking/README.md](guide_dog_tracking/README.md).
 
 ### Perception
 
@@ -676,12 +676,8 @@ To add a state: a header in `include/<package>/states/`, a source in `src/states
 
 | Document | What |
 |---|---|
-| [guide_dog_host/README.md](guide_dog_host/README.md) | Host mode: running, states, every spoken line, privacy |
-| [guide_dog_host/OVERVIEW.md](guide_dog_host/OVERVIEW.md) | How the host code works, state by state |
-| [guide_dog_host/STATION.md](guide_dog_host/STATION.md) | How the robot behaves at the station, and what it did on the robot |
-| [guide_dog_host/ALGORITHMS.md](guide_dog_host/ALGORITHMS.md) | The host maths: track geometry, miss distance, camera-LiDAR matching, turning, APPROACH |
-| [guide_dog_host/NAV2_GOALS.md](guide_dog_host/NAV2_GOALS.md) | Why APPROACH and GUIDE run their own Nav2 goal loop |
-| [guide_dog_tracking/README.md](guide_dog_tracking/README.md), [OVERVIEW.md](guide_dog_tracking/OVERVIEW.md), [ALGORITHMS.md](guide_dog_tracking/ALGORITHMS.md) | The LiDAR tracker: pipeline and parameters with measurements, the plain-language story, the maths |
+| [guide_dog_host/README.md](guide_dog_host/README.md) | Host mode: running, states, every spoken line |
+| [guide_dog_tracking/README.md](guide_dog_tracking/README.md) | The LiDAR tracker: pipeline, parameters and measurements |
 | [guide_dog_face_recognition/README.md](guide_dog_face_recognition/README.md), [GPU.md](guide_dog_face_recognition/GPU.md) | Face recognition, enrolling, the GPU engines |
 | [laptop/README.md](laptop/README.md) | The operator laptop's setup |
 

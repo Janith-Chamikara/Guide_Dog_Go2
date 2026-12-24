@@ -1,8 +1,6 @@
 # guide_dog_host: host mode
 
-The robot waits at a **station**, finds people with the **LiDAR**, lets the **camera** confirm that they are people, **recognises** enrolled faces, and **guides** them to a fixed destination. Then it walks back and waits again. The design is in [`src/plan.host_mode.md`](../plan.host_mode.md); this package is its first version.
-
-How the code works, state by state, with the key code: [OVERVIEW.md](OVERVIEW.md). How the robot behaves at the station, and what it did in the first runs on the robot: [STATION.md](STATION.md). The maths (track geometry, the miss distance, camera-LiDAR matching, turning, the APPROACH goal): [ALGORITHMS.md](ALGORITHMS.md). Why APPROACH and GUIDE run their own Nav2 loop instead of yasmin's `ActionState`: [NAV2_GOALS.md](NAV2_GOALS.md).
+The robot waits at a **station**, finds people with the **LiDAR**, lets the **camera** confirm that they are people, **recognises** enrolled faces, and **guides** them to a fixed destination. Then it walks back and waits again.
 
 It has the same structure as `guide_dog_patrol`: one `yasmin` state machine, one shared node, one header and one source per state, spoken lines through `/announce` and `/speak`. It runs **instead of** `guide_dog_patrol` (both offer `/start_mission`), never next to it.
 

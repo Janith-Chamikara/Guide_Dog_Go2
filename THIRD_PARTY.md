@@ -15,7 +15,7 @@ These packages are copied into this repository as plain files, without their git
 
 The robot overrides the Foxy copy of `nav2_behavior_tree` (same version, 0.4.7) with this patched one. `bt_navigator` loads the plugins through `LD_LIBRARY_PATH`, so the patches only apply when the workspace is sourced (the start scripts do this).
 
-Both patches fix the same symptom: **after a goal was cancelled, Nav2 reported the next goal as reached at once, although the robot had not moved.** Host mode hits this often, because APPROACH and GUIDE cancel and resend Nav2 goals (`guide_dog_host/NAV2_GOALS.md`).
+Both patches fix the same symptom: **after a goal was cancelled, Nav2 reported the next goal as reached at once, although the robot had not moved.** Host mode hits this often, because APPROACH and GUIDE cancel and resend Nav2 goals.
 
 How the parts fit: for each navigation goal, Nav2 runs a behavior tree. Its core is a `PipelineSequence` of two steps: ComputePathToPose (plan a path), then FollowPath (drive it). Each step is a `BtActionNode`, which sends a goal to an action server and waits for its result.
 
